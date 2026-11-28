@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-11-28T03:24:36+00:00",
+ "updated_at": "2026-11-28T14:22:11+00:00",
  "articles": [
+  {
+   "id": "1107570584",
+   "title": "2026年1-10月汽车行业利润率3.2%、收入增1.9%、成本增3.2%、利润降26%",
+   "published_at": "2026-11-28T12:13+08:00",
+   "url": "https://www.sohu.com/a/1107570584_115312",
+   "topic": "profit",
+   "topic_label": "利益・収益",
+   "path": "cds/articles/2026/11/1107570584",
+   "image_count": 13,
+   "images_saved": 13,
+   "text_chars": 4032,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  一、核心数据观点  1—10月份，规模以上工业企业实现营业收入118.41万亿元，同比增长6.7%；发生营业成本100.72万亿元，增长6.2%；营业收入利润率为5.69%，同比提高0.45个百分点,实现利润总额67373.6亿元，同比增长16.0%。2026年",
+   "content_method": "pc:lxml:#mp-editor",
+   "thumb": "cds/articles/2026/11/1107570584/img/01.jpg",
+   "fetched_at": "2026-11-28T14:22:10+00:00"
+  },
   {
    "id": "1107256295",
    "title": "2026年10月中国汽车进口2.3万辆降48%",

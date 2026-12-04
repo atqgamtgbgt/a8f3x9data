@@ -343,6 +343,7 @@ footer b{color:var(--ink2)}
   <br><b>分母について：</b>「全車基準」=対象全車を分母にし、仕様表に項目が載っていない車種は非搭載扱い。「掲載車基準」=その装備項目が仕様表に載っている車種だけを分母にする（＝未掲載車を判定から除外）。
   モーダルでは「全グレード標準／一部グレードのみ標準／OPのみ／非搭載／未掲載」を分けて表示。
   <br><b>メーカー別（全車種）について：</b>汽车之家の車系月販ランキング（全件・約650車系）で最新月に販売実績がある車種のうち、販売台数で市場の約95%を占める主要メーカー（汽车之家のブランド単位・約50ブランド）のもの。停售（販売終了）の車系は除く。仕様表を取得できた車種だけで集計する。
+  メーカーの選択肢は、中国ブランドを企業グループ（BYD・吉利など）、海外ブランドを国ごとにまとめて月販の多い順に並べ、「▸ グループ全体」を選ぶとそのグループのブランドをまとめて集計する。
   エネルギーは車系の中のグレードに含まれる種類で判定（ICEとHEVのグレードがある車系は両方に数える）。縦線は、同じボディ・エネルギー条件で全メーカーの車種をまとめた装着率。
   <br><b>数え方：</b>「車種数」＝車種の数で数える。「販売台数」＝各車種の月販台数で重み付けし、売れた台数のうち何%に付いているかを出す（メーカー別・総合ランキングで使える）。
   <br><b>推移について：</b>2025年9月から。各月に販売実績のある車種（総合ランキングは各月の上位N位）を、その月の翌月中旬に近い時点の仕様表で判定。
@@ -475,7 +476,7 @@ function loadHist(){
 function histTopN(){ return isMaker()?0:(state.scope===999?100:state.scope); }
 function histCars(kind){
   if(isMaker()){
-    if(kind==='sel') return HIST.cars.filter(c=>c.bid===state.brand&&(!state.mk||c.mk===state.mk)&&carPasses(c));
+    if(kind==='sel'){ const set=selBidSet(); return HIST.cars.filter(c=>set.has(c.bid)&&(!state.mk||c.mk===state.mk)&&carPasses(c)); }
     const major=new Set(HIST.majorBrands||[]);
     return HIST.cars.filter(c=>major.has(c.bid)&&carPasses(c));
   }
@@ -619,6 +620,51 @@ let MAIN=null, LINEUP=null, lineupPromise=null, lineupError='';
 let baseCache={key:'',val:null};
 const PASSENGER_BODIES=['sedan','suv','mpv','sports'];
 const MEN_LABELS={all:'すべて',ICE:'ICE車',EV:'電動車（BEV・PHEV・EREV）',BEV:'BEV',PHEV:'PHEV',EREV:'EREV',HEV:'HEV'};
+
+// ---- メーカー（ブランド）のプルダウン：中国ブランドは企業グループ、海外ブランドは国でまとめる ----
+// キーは汽车之家のブランド名（原語 b.zh）。ここに無いブランドは「その他のブランド」。
+// 2ブランド以上あるグループは「グループ全体」も選べる（state.brand = 'g:キー'）
+const BRAND_GROUPS=[
+  {key:'byd',     label:'BYDグループ',      cn:1, zh:['比亚迪','方程豹','腾势','仰望']},
+  {key:'geely',   label:'吉利グループ',     cn:1, zh:['吉利银河','吉利汽车','极氪','领克','smart','路特斯','睿蓝汽车','雷达汽车']},
+  {key:'nev',     label:'新興EVメーカー',   cn:1, zh:['零跑汽车','小米汽车','小鹏','理想汽车','蔚来','乐道','firefly萤火虫','哪吒汽车','极越']},
+  {key:'saic',    label:'上汽グループ',     cn:1, zh:['五菱汽车','MG','荣威','宝骏','智己汽车','华境','飞凡汽车','上汽大通MAXUS']},
+  {key:'changan', label:'長安グループ',     cn:1, zh:['长安启源','深蓝汽车','长安','阿维塔','长安凯程','长安欧尚']},
+  {key:'chery',   label:'奇瑞グループ',     cn:1, zh:['奇瑞','奇瑞风云','捷途','奇瑞QQ','星途','iCAR','奇瑞新能源']},
+  {key:'huawei',  label:'ファーウェイ系（鴻蒙智行）', cn:1, zh:['AITO 问界','问界','智界','享界','尊界','尚界']},
+  {key:'gwm',     label:'長城汽車',         cn:1, zh:['哈弗','坦克','魏牌','欧拉','长城']},
+  {key:'gac',     label:'広汽グループ',     cn:1, zh:['埃安','广汽传祺','昊铂']},
+  {key:'baic',    label:'北汽グループ',     cn:1, zh:['ARCFOX极狐','北京越野','北京汽车','北京']},
+  {key:'faw',     label:'一汽グループ',     cn:1, zh:['红旗','奔腾']},
+  {key:'dongfeng',label:'東風グループ',     cn:1, zh:['岚图汽车','东风奕派','东风风神','东风风行','猛士','东风']},
+  {key:'jp',      label:'日本ブランド',     zh:['丰田','本田','日产','马自达','三菱','雷克萨斯','斯巴鲁','英菲尼迪','讴歌','铃木']},
+  {key:'de',      label:'ドイツブランド',   zh:['大众','宝马','奥迪','奔驰','保时捷','捷达','MINI']},
+  {key:'us',      label:'アメリカブランド', zh:['特斯拉','别克','雪佛兰','凯迪拉克','福特','林肯','Jeep']},
+  {key:'kr',      label:'韓国ブランド',     zh:['现代','起亚','捷尼赛思']},
+  {key:'eu',      label:'その他の欧州ブランド', zh:['沃尔沃','极星','路虎','捷豹','标致','雪铁龙','DS','玛莎拉蒂','保时捷中国']},
+];
+const BRAND_GROUP_OF=(()=>{const m={}; BRAND_GROUPS.forEach(g=>g.zh.forEach(z=>{m[z]=g.key;})); return m;})();
+// 表示名が中国語のままだったり分かりにくかったりするブランドだけ、ここで直す
+const BRAND_NAME_JA={'极氪':'ZEEKR（極氪）','岚图汽车':'VOYAH（嵐図）','智己汽车':'IM（智己）','智界':'LUXEED（智界）','坦克':'TANK（坦克）'};
+// 製造会社（合弁会社など）の日本語表記
+const MAKER_JA={'一汽丰田':'一汽トヨタ','广汽丰田':'広汽トヨタ','上汽大众':'上汽VW','一汽-大众':'一汽VW','大众安徽':'VW安徽',
+  '一汽-大众捷达':'一汽VW（ジェッタ）','东风本田':'東風ホンダ','广汽本田':'広汽ホンダ','东风日产':'東風日産','长安马自达':'長安マツダ',
+  '华晨宝马':'華晨BMW','北京奔驰':'北京ベンツ','福建奔驰':'福建ベンツ','一汽奥迪':'一汽アウディ','上汽奥迪':'上汽アウディ',
+  '上汽通用别克':'上汽GM（ビュイック）','上汽通用五菱':'上汽GM五菱','特斯拉中国':'テスラ中国','沃尔沃亚太':'ボルボ・アジア太平洋',
+  '吉利汽车':'吉利汽車','长安汽车':'長安汽車','长安启源':'長安啓源','奇瑞汽车':'奇瑞汽車','奇瑞新能源':'奇瑞新能源','长城汽车':'長城汽車',
+  '一汽红旗':'一汽紅旗','一汽奔腾':'一汽奔騰','北汽新能源':'北汽新能源','上汽集团':'上汽集団'};
+function mkName(m){ return MAKER_JA[m]||m; }
+function brandName(b){ return b?(BRAND_NAME_JA[b.zh]||b.name||''):''; }
+function brandGroupOf(b){ return BRAND_GROUP_OF[b&&b.zh]||'other'; }
+function isGroupSel(v){ return typeof v==='string'&&v.startsWith('g:'); }
+function groupDef(key){ return BRAND_GROUPS.find(g=>g.key===key)||{key:'other',label:'その他のブランド'}; }
+function selBrands(){   // 選んでいるブランド（グループ全体なら複数）
+  if(!LINEUP) return [];
+  if(isGroupSel(state.brand)){ const k=state.brand.slice(2); return LINEUP.brands.filter(b=>b.n_cfg>0&&brandGroupOf(b)===k); }
+  const b=LINEUP.brands.find(x=>x.bid===state.brand); return b?[b]:[];
+}
+function selBidSet(){ return new Set(selBrands().map(b=>b.bid)); }
+function fmtSales(u){ return u>=10000?(u/10000).toFixed(1)+'万台':Number(u||0).toLocaleString('ja-JP')+'台'; }
 function isMaker(){return state.primary==='maker';}
 function carPasses(c){
   if(state.body==='passenger'){ if(!PASSENGER_BODIES.includes(c.body)) return false; }
@@ -630,7 +676,8 @@ function carPasses(c){
 }
 function makerCars(){
   if(!LINEUP) return [];
-  return LINEUP.cars.filter(c=>c.bid===state.brand && (!state.mk||c.mk===state.mk) && carPasses(c));
+  const set=selBidSet();
+  return LINEUP.cars.filter(c=>set.has(c.bid) && (!state.mk||c.mk===state.mk) && carPasses(c));
 }
 function curCars(){ return isMaker()? makerCars() : curDS().cars.slice(0,state.scope); }
 function baseline(){
@@ -639,7 +686,13 @@ function baseline(){
   if(baseCache.key!==key) baseCache={key,val:tally(LINEUP.cars.filter(carPasses),useUnits())};
   return baseCache.val;
 }
-function curBrand(){ return LINEUP? LINEUP.brands.find(b=>b.bid===state.brand)||null : null; }
+function curBrand(){
+  const bs=selBrands(); if(!bs.length) return null;
+  if(!isGroupSel(state.brand)) return bs[0];
+  const sum=k=>bs.reduce((t,b)=>t+(b[k]||0),0);
+  return {bid:state.brand, group:true, name:groupDef(state.brand.slice(2)).label+'全体', members:bs.map(brandName),
+          n:sum('n'), n_cfg:sum('n_cfg'), sales:sum('sales'), top100:sum('top100'), makers:[...new Set(bs.flatMap(b=>b.makers||[]))]};
+}
 function bodyLabel(v){
   if(v==='all') return 'すべてのボディ';
   if(v==='passenger') return '乗用車（セダン・SUV・MPV・スポーツ）';
@@ -647,7 +700,7 @@ function bodyLabel(v){
 }
 function makerLabel(){
   const b=curBrand(); if(!b) return 'メーカー別（全車種）';
-  return `${b.name}${state.mk?'・'+state.mk:''}（全車種）`;
+  return `${b.group?b.name:brandName(b)}${state.mk?'・'+mkName(state.mk):''}（全車種）`;
 }
 function viewLabel(){ return isMaker()? makerLabel() : datasetLabel(); }
 
@@ -671,7 +724,7 @@ function renderNote(total){
     +(missing>0?` <span class="warn">（残り ${missing} 車系は次回の取得待ち）</span>`:'')
     +(b.sales?` ・ 月販 ${b.sales.toLocaleString('ja-JP')}台`:'')
     +(b.top100?`（Top100入り ${b.top100} 車系）`:'')
-    +(b.makers&&b.makers.length>1?` ・ 製造会社: ${b.makers.map(esc).join('／')}`:'')
+    +(b.group?` ・ ブランド: ${b.members.map(esc).join('／')}`:(b.makers&&b.makers.length>1?` ・ 製造会社: ${b.makers.map(m=>esc(mkName(m))).join('／')}`:''))
     +(day?` ・ データ ${esc(day)} 時点`:'');
   mnote.style.display='';
 }
@@ -858,8 +911,12 @@ function specLnk(c){
 function carTags(c){
   if(!isMaker()) return ` <span class="mk">${esc(c.maker)}</span>`;
   const en=(c.en||[]).join('/'), b=curBrand();
+  if(b&&b.group){   // グループ全体：どのブランドの車かを出す
+    const cb=LINEUP.brands.find(x=>x.bid===c.bid);
+    return (cb?` <span class="mk">${esc(brandName(cb))}</span>`:'')+(c.lv?`<span class="mtag">${esc(c.lv)}</span>`:'')+(en?`<span class="mtag">${esc(en)}</span>`:'');
+  }
   const showMk=!state.mk&&c.mk&&b&&b.makers&&b.makers.length>1;   // 製造会社が複数あるブランドだけ表示
-  return (showMk?` <span class="mk">${esc(c.mk)}</span>`:'')
+  return (showMk?` <span class="mk">${esc(mkName(c.mk))}</span>`:'')
     +(c.lv?`<span class="mtag">${esc(c.lv)}</span>`:'')+(en?`<span class="mtag">${esc(en)}</span>`:'');
 }
 function carRow(c,right,dim){
@@ -976,7 +1033,8 @@ function buildCattabs(){
 }
 function applyParam(){
   const p=new URLSearchParams(location.search), ds=p.get('ds');
-  const b=parseInt(p.get('brand')||'',10); if(b>0) state.brand=b;
+  const braw=p.get('brand')||'';
+  if(/^g:[a-z]+$/.test(braw)) state.brand=braw; else { const b=parseInt(braw,10); if(b>0) state.brand=b; }
   if(p.get('mode')==='maker') state.primary='maker';   // 単体ページでメーカー別から開く
   if(ds){
     const hdr=document.querySelector('header.top'); if(hdr) hdr.style.display='none';
@@ -1031,17 +1089,27 @@ function loadLineup(){
 }
 
 function brandOption(b){
-  const zh=(b.zh&&!/[一-鿿]/.test(b.name))?`（${b.zh}）`:'';
-  return `<option value="${b.bid}">${esc(b.name+zh)} … ${b.n_cfg}${b.n_cfg<b.n?'/'+b.n:''}車種</option>`;
+  // 原語は、表示名が英字だけのときに添える（「MG（MG）」のような重複や「〜汽车」は省く）
+  const nm=brandName(b), z=String(b.zh||'').replace(/汽车$/,''), zh=(z&&/[一-鿿]/.test(z)&&!/[一-鿿]/.test(nm))?`（${z}）`:'';
+  return `<option value="${b.bid}">${esc(nm+zh)} … ${b.n_cfg}${b.n_cfg<b.n?'/'+b.n:''}車種${b.sales>0?'・月販'+fmtSales(b.sales):''}</option>`;
 }
 function initMakerControls(){
   const sel=document.getElementById('brandSel');
   const brands=LINEUP.brands.filter(b=>b.n_cfg>0);
-  const ranked=brands.filter(b=>b.sales>0);
-  const others=brands.filter(b=>!(b.sales>0)).sort((a,b)=>b.n_cfg-a.n_cfg||String(a.name).localeCompare(String(b.name),'ja'));
-  sel.innerHTML=(ranked.length?`<optgroup label="主要メーカー（月販台数の多い順）">${ranked.map(brandOption).join('')}</optgroup>`:'')
-    +(others.length?`<optgroup label="その他のメーカー（車種数順）">${others.map(brandOption).join('')}</optgroup>`:'');
-  if(!brands.some(b=>b.bid===state.brand)) state.brand=brands.length?brands[0].bid:null;
+  // 中国ブランドは企業グループ、海外ブランドは国ごとに、月販の多いグループ順（中国→海外→その他）。グループ内も月販の多い順
+  const by={}; brands.forEach(b=>{ const k=brandGroupOf(b); (by[k]=by[k]||[]).push(b); });
+  const sales=bs=>bs.reduce((t,b)=>t+(b.sales||0),0);
+  const keys=Object.keys(by), cn=k=>!!groupDef(k).cn;
+  const gorder=keys.filter(k=>k!=='other'&&cn(k)).sort((a,b)=>sales(by[b])-sales(by[a]))
+    .concat(keys.filter(k=>k!=='other'&&!cn(k)).sort((a,b)=>sales(by[b])-sales(by[a])), keys.includes('other')?['other']:[]);
+  sel.innerHTML=gorder.map(k=>{
+    const g=groupDef(k), bs=by[k].sort((a,b)=>(b.sales||0)-(a.sales||0)||b.n_cfg-a.n_cfg);
+    const n=bs.reduce((t,b)=>t+b.n_cfg,0);
+    const all=(k!=='other'&&bs.length>1)?`<option value="g:${k}">▸ ${esc(g.label)}全体（${bs.length}ブランド） … ${n}車種・月販${fmtSales(sales(bs))}</option>`:'';
+    return `<optgroup label="${escAttr(cn(k)?g.label:(k==='other'?g.label:g.label+'（合弁・輸入）'))}">${all}${bs.map(brandOption).join('')}</optgroup>`;
+  }).join('');
+  const valid=isGroupSel(state.brand)?selBrands().length>1:brands.some(b=>b.bid===state.brand);
+  if(!valid){ const first=gorder.length?by[gorder[0]][0]:null; state.brand=first?first.bid:null; }
   sel.value=String(state.brand);
   const bodySel=document.getElementById('bodySel');
   const present=[...new Set(LINEUP.cars.map(c=>c.body).filter(Boolean))];
@@ -1055,20 +1123,21 @@ function initMakerControls(){
 }
 function updateMakerSel(){
   const ms=document.getElementById('makerSel');
+  if(isGroupSel(state.brand)){ ms.style.display='none'; ms.innerHTML=''; state.mk=''; return; }   // グループ全体はブランドの選び直しで絞る
   const cnt={};
   (LINEUP?LINEUP.cars:[]).forEach(c=>{if(c.bid===state.brand&&c.mk) cnt[c.mk]=(cnt[c.mk]||0)+1;});
   const mks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
   if(mks.length<2){ms.style.display='none'; ms.innerHTML=''; state.mk=''; return;}
   if(state.mk&&!cnt[state.mk]) state.mk='';
   ms.innerHTML='<option value="">製造会社：すべて</option>'
-    +mks.map(m=>`<option value="${escAttr(m)}">${esc(m)}（${cnt[m]}）</option>`).join('');
+    +mks.map(m=>`<option value="${escAttr(m)}">${esc(mkName(m))}（${cnt[m]}）</option>`).join('');
   ms.value=state.mk; ms.style.display='';
 }
 function rememberBrand(){
   try{const u=new URL(location.href); u.searchParams.set('brand',String(state.brand)); history.replaceState(null,'',u);}catch(e){}
 }
 document.getElementById('brandSel').addEventListener('change',e=>{
-  state.brand=parseInt(e.target.value,10); state.mk=''; updateMakerSel(); rememberBrand(); render();});
+  const v=e.target.value; state.brand=isGroupSel(v)?v:parseInt(v,10); state.mk=''; updateMakerSel(); rememberBrand(); render();});
 document.getElementById('makerSel').addEventListener('change',e=>{state.mk=e.target.value; render();});
 document.getElementById('bodySel').addEventListener('change',e=>{state.body=e.target.value; render();});
 document.getElementById('cmpToggle').addEventListener('click',e=>{

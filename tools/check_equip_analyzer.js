@@ -72,4 +72,29 @@ if (html.includes('燃油車</button>') || html.includes('新能源</button>') |
   throw new Error('Untranslated control labels or missing original-name toggle');
 }
 
-console.log('Equipment analyzer: JavaScript syntax OK; price tests passed; ' + checked + ' prices checked.');
+// メーカー別（全車種）のデータ（private 側の build_equip_data.py が作る。まだ無ければ省略）
+const lineupPath = path.join(root, 'output/pipeline/equip/equip_lineup.json');
+let lineupMsg = '';
+if (fs.existsSync(lineupPath)) {
+  const lu = JSON.parse(fs.readFileSync(lineupPath, 'utf8'));
+  if (!Array.isArray(lu.cars) || !Array.isArray(lu.brands) || !Array.isArray(lu.features) ||
+      !Array.isArray(lu.distFeatures) || !Array.isArray(lu.cats)) {
+    throw new Error('equip_lineup.json: unexpected shape');
+  }
+  const F = lu.features.length, D = lu.distFeatures.length;
+  const brandIds = new Set(lu.brands.map(b => b.bid));
+  for (const car of lu.cars) {
+    for (const k of ['s', 'ns', 'no', 'fs']) {
+      if (typeof car[k] !== 'string' || car[k].length !== F) throw new Error('Lineup ' + k + ' length mismatch: ' + car.name);
+    }
+    if (typeof car.dc !== 'string' || car.dc.length !== D) throw new Error('Lineup dc length mismatch: ' + car.name);
+    if (car.price && !/^\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?万$/.test(car.price)) {
+      throw new Error('Unexpected lineup price format: ' + JSON.stringify(car.price));
+    }
+    if (!brandIds.has(car.bid)) throw new Error('Lineup car without brand entry: ' + car.name);
+    if (!Array.isArray(car.en)) throw new Error('Lineup energy list missing: ' + car.name);
+  }
+  lineupMsg = ' Lineup: ' + lu.cars.length + ' cars / ' + lu.brands.length + ' brands checked.';
+}
+
+console.log('Equipment analyzer: JavaScript syntax OK; price tests passed; ' + checked + ' prices checked.' + lineupMsg);

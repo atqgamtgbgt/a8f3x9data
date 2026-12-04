@@ -1,0 +1,20 @@
+{
+ "generated": "2026-12-04T04:21:55.919815+00:00",
+ "month": "2026-10",
+ "months_for_brand_share": [
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "brand_share": 0.95,
+ "source": "汽车之家 车系月销榜（全件）+ 品牌车系一览（grade/carhtml）",
+ "series_with_sales": 656,
+ "series_written": 632,
+ "dropped": {
+  "停售": 24
+ },
+ "brands_total": 112,
+ "brands_major": 50,
+ "series_major": 446,
+ "major_share_pct": 95.0
+}

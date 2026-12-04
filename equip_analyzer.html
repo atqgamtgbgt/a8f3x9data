@@ -216,6 +216,29 @@ footer b{color:var(--ink2)}
 <style>
 .fname .bk{font-size:10px;font-weight:600;color:var(--std2);text-decoration:none;border:1px solid rgba(59,130,246,.25);border-radius:5px;padding:1px 5px;margin-left:6px;white-space:nowrap;vertical-align:middle}
 .fname .bk:hover{background:rgba(59,130,246,.1);border-color:var(--std)}
+.fname .fl{display:flex;align-items:center;min-width:0}
+.fname .fnm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fname .fl>.distag,.fname .fl>.bk{flex-shrink:0}
+.fname button.bk{font:inherit;font-size:10px;font-weight:700;line-height:1.5;cursor:pointer;background:rgba(59,130,246,.08);color:var(--std2)}
+.fname button.bk:hover{background:rgba(59,130,246,.18)}
+.fname button.bk:focus-visible,.exin:focus-visible,.exgo:focus-visible{outline:3px solid var(--std);outline-offset:2px}
+.exwrap{padding:8px 10px 6px}
+.exfig{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;margin:4px 0 12px}
+.exfig svg{display:block;width:100%;max-width:560px;height:auto;max-height:44vh;margin:0 auto;overflow:hidden;font-family:inherit}
+.extext{font-size:14px;line-height:1.85;color:var(--ink);margin:0 4px 8px}
+.exnote{font-size:12.5px;line-height:1.7;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;margin:4px 4px 10px}
+.excats{list-style:none;margin:4px 4px 10px;display:flex;flex-direction:column;gap:7px}
+.excats li{display:grid;grid-template-columns:12px auto minmax(0,1fr);gap:2px 8px;align-items:start;font-size:13px;line-height:1.6}
+.excats li i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-top:6px}
+.excats li b{white-space:nowrap;color:#0f172a}
+.excats li span{color:var(--ink2)}
+.exfoot{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink3);margin:10px 4px 8px;line-height:1.6}
+.exfoot a{color:var(--std2);font-weight:700;text-decoration:none;white-space:nowrap}
+.exfoot a:hover{text-decoration:underline}
+.exgo{display:block;width:calc(100% - 8px);margin:6px 4px 2px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--std2);font:inherit;font-size:13px;font-weight:700;padding:9px 12px;cursor:pointer}
+.exgo:hover{background:#e2e8f0}
+.exin{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:6px;color:var(--std2);font:inherit;font-size:11px;font-weight:700;padding:1px 7px;cursor:pointer;margin-left:2px}
+@media(max-width:640px){.fname .fl{flex-wrap:wrap;row-gap:3px}.fname .fnm{white-space:normal;overflow-wrap:anywhere}.excats li{grid-template-columns:12px minmax(0,1fr)}.excats li span{grid-column:2}.exfig{padding:6px}.extext{font-size:13.5px}}
 </style>
 <div class="dsbar" id="dsbar">
   <div class="seg big" id="dsSeg">
@@ -304,7 +327,7 @@ footer b{color:var(--ink2)}
   <span><i class="sw opt"></i>オプション設定（○：標準にはないが選択可）</span>
   <span id="baseLegend" style="display:none"><i class="sw base"></i>全メーカー平均（同じボディ・エネルギー条件の全車種）</span>
   <span id="sparkLegend" style="display:none">小さな折れ線＝直近12か月の搭載率の推移（クリックで拡大）</span>
-  <span style="color:var(--ink3)">各行右側に「全N中 標準X・OPY」を表示（N=分母の車種数）。「掲載」=その装備が仕様表に載っている車種数。バーをクリックで車種一覧。</span>
+  <span style="color:var(--ink3)">各行右側に「全N中 標準X・OPY」を表示（N=分母の車種数）。「掲載」=その装備が仕様表に載っている車種数。バーをクリックで車種一覧。装備名の横の「図解」で説明と図を表示。</span>
 </div>
 
 <div class="cattabs" id="cattabs"></div>
@@ -319,6 +342,7 @@ footer b{color:var(--ink2)}
   <br><b>数え方：</b>「車種数」＝車種の数で数える。「販売台数」＝各車種の月販台数で重み付けし、売れた台数のうち何%に付いているかを出す（メーカー別・総合ランキングで使える）。
   <br><b>推移について：</b>直近12か月（汽车之家の月販ランキングが公開している範囲）。各月に販売実績のある車種（総合ランキングは各月の上位N位）を、その月の翌月中旬に近い時点の仕様表で判定。
   当時ランキング圏外だった車種は過去の仕様表が無いことがあり、古い月は主に売れ筋の車種で集計している（販売台数ベースでは販売の8〜9割以上をカバー）。今後は毎月の蓄積で12か月より前にも延びる。
+  <br><b>図解について：</b>「図解」を押すと、その装備の日本語の説明と簡単な図を表示（図は機能のイメージで、検知範囲や作動条件は車種によって違う）。いまは安全・運転支援の装備に対応。それ以外の装備は「解説↗」から汽车之家の用語解説（中国語）を開ける。
 </footer>
 </div><!-- /wrap -->
 
@@ -332,6 +356,7 @@ footer b{color:var(--ink2)}
     <div class="mbody" id="mBody"></div>
   </div>
 </div>
+<script src="js/equip_explain.js" defer></script>
 <script>
 const CAT_COLORS={'安全・運転支援':'var(--safe)','快適・利便':'var(--comf)','コネクト・スマート':'var(--conn)','外装・灯火':'var(--light)','パワートレイン・足回り':'var(--power)','スペック・構造':'#0891b2','その他':'var(--misc)'};
 const SEG_COLORS=['#bfdbfe','#93c5fd','#60a5fa','#3b82f6','#2563eb','#1e40af','#0e7490','#0891b2','#7c3aed','#9333ea','#db2777','#e11d48','#ea580c','#d97706','#ca8a04','#65a30d','#16a34a','#059669','#0d9488','#6366f1']; // 多区分でも区別できる拡張パレット
@@ -623,7 +648,7 @@ function binRow(r){
   const baseMark=hasBase?`<i class="basemark" style="left:${Math.min(100,r.base).toFixed(1)}%"></i>`:'';
   const basePart=hasBase?` <span class="cbase" title="全メーカー平均（標準＋OP）">全体${Math.round(r.base)}%</span>`:'';
   return `<div class="frow" data-bi="${r.i}" role="button" tabindex="0" aria-label="${escAttr(r.f.item)}の搭載内訳を表示">
-    <div class="fname">${esc(r.f.item)}${bkLink(r.f)}${originalName(r.f)}</div>
+    <div class="fname"><span class="fl"><span class="fnm" title="${escAttr(r.f.item)}">${esc(r.f.item)}</span>${exLink(r.f,'b'+r.i)}</span>${originalName(r.f)}</div>
     <div class="track"><div class="fill-std" style="width:${r.stdP.toFixed(1)}%"></div><div class="fill-opt" style="width:${r.optP.toFixed(1)}%"></div>${baseMark}</div>
     ${sparkCell('b',r.i)}
     <div class="pct" title="${escAttr(covTitle)}"><span class="num">${Math.round(r.stdP)}%${r.opt?`<small>+${Math.round(r.optP)}%</small>`:''}</span>
@@ -647,7 +672,7 @@ function distRow(r){
   if(hasBase) tip+=`<div class="tiprow"><i style="background:#0f172a;width:3px"></i><span>全メーカー平均（あり）</span><b>${Math.round(r.base)}%</b></div>`;
   const baseMark=hasBase?`<i class="basemark" style="left:${Math.min(100,r.base).toFixed(1)}%"></i>`:'';
   return `<div class="frow distrow" data-di="${r.j}" role="button" tabindex="0" aria-label="${escAttr(r.f.item)}の分布内訳を表示">
-    <div class="fname">${esc(r.f.item)}<span class="distag">分布</span>${bkLink(r.f)}${originalName(r.f)}</div>
+    <div class="fname"><span class="fl"><span class="fnm" title="${escAttr(r.f.item)}">${esc(r.f.item)}</span><span class="distag">分布</span>${exLink(r.f,'d'+r.j)}</span>${originalName(r.f)}</div>
     <div class="segbar">${seg}${baseMark}<template class="tpl">${tip}</template></div>
     ${sparkCell('d',r.j)}
     <div class="pct"><span class="num">${Math.round(r.have/total*100)}%</span>
@@ -675,6 +700,9 @@ function renderSections({all}){
     el.addEventListener('click',go);
     el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); go(e);} });
   });
+  host.querySelectorAll('.exbtn[data-ex]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation(); const k=b.dataset.ex; openExplain(k[0],+k.slice(1));
+  }));
   host.querySelectorAll('.frow[data-bi]').forEach(el=>el.onclick=()=>openBin(+el.dataset.bi));
   host.querySelectorAll('.frow[data-di]').forEach(el=>el.onclick=()=>openDist(+el.dataset.di));
   host.querySelectorAll('.frow').forEach(el=>el.addEventListener('keydown',e=>{
@@ -757,6 +785,29 @@ function safeExternalUrl(raw){
 }
 const lnk=c=>{const url=safeExternalUrl(c.link);return url?`<a class="ext" href="${url}" target="_blank" rel="noopener noreferrer" title="Autohomeで開く">↗</a>`:'';};
 const bkLink=f=>{const url=safeExternalUrl(f.u);return url?` <a class="bk" href="${url}" target="_blank" rel="noopener noreferrer" title="Autohomeの用語解説" onclick="event.stopPropagation()">解説↗</a>`:'';};
+// ---- 装備の図解（js/equip_explain.js）。読み込めた装備だけ「図解」ボタンを出し、他は従来の「解説↗」 ----
+function exOf(f){ const X=window.EQUIP_EXPLAIN; try{ return X&&f?X.get(f):null; }catch(e){ return null; } }
+const exLink=(f,key)=>exOf(f)?` <button type="button" class="bk exbtn" data-ex="${key}" title="この装備の説明と図">図解</button>`:bkLink(f);
+const exInline=(f,key)=>exOf(f)?` <button type="button" class="exin" data-ex="${key}">図解を見る</button>`:'';
+function openExplain(kind,idx){
+  const f=kind==='b'?FEATS[idx]:DISTFEATS[idx], ex=exOf(f); if(!f||!ex) return;
+  let fig=''; try{ fig=window.EQUIP_EXPLAIN.svg(f); }catch(e){ fig=''; }
+  document.getElementById('mTitle').textContent=f.item;
+  document.getElementById('mSub').innerHTML=`${esc(f.cat)}${originalModalLabel(f)} ・ 図解`;
+  let cats='';
+  if(kind==='d'&&ex.cats){
+    let li='';
+    f.cats.forEach((c,i)=>{ const t=ex.cats[c]; if(t) li+=`<li><i style="background:${segColor(i+1,f.cats)}"></i><b>${esc(distributionLabel(c))}</b><span>${esc(t)}</span></li>`; });
+    if(li) cats=`<ul class="excats">${li}</ul>`;
+  }
+  const url=safeExternalUrl(f.u);
+  showModal(`<div class="exwrap">${fig?`<div class="exfig">${fig}</div>`:''}
+    <p class="extext">${esc(ex.t)}</p>${cats}${ex.n?`<p class="exnote">${esc(ex.n)}</p>`:''}
+    <div class="exfoot"><span>図は機能のイメージです。検知できる範囲や働く条件は車種によって違います。</span>${url?`<a href="${url}" target="_blank" rel="noopener noreferrer">Autohomeの解説（中国語）↗</a>`:''}</div>
+    <button type="button" class="exgo">この装備が付いている車種を見る →</button></div>`);
+  const go=document.querySelector('#mBody .exgo');
+  if(go) go.onclick=()=>{ if(kind==='b') openBin(idx); else openDist(idx); };
+}
 const SOURCE_MAP={overall:'autohome',hezi:'hezi',energy:'energy'};
 let SPEC_OK=false;
 function specAvailable(){ try{return window.parent&&window.parent!==window&&typeof window.parent.showConfigCsv==='function';}catch(e){return false;} }
@@ -801,7 +852,7 @@ function openBin(fi){
   }
   document.getElementById('mSub').innerHTML=`${esc(f.cat)}${originalModalLabel(f)} ・ ${esc(viewLabel())} ${cars.length}車種　|　`
     +`<b style="color:var(--std2)">標準あり ${stdCars}台</b>（${Math.round(stdCars/denom*100)}%）= 全グレード ${allStd.length} ＋ 一部 ${partStd.length}`
-    +` ・ <b style="color:#d97706">OPのみ ${optOnly.length}</b> ・ 非搭載 ${absent.length} ・ 未掲載 ${unlisted.length}`+uShare;
+    +` ・ <b style="color:#d97706">OPのみ ${optOnly.length}</b> ・ 非搭載 ${absent.length} ・ 未掲載 ${unlisted.length}`+uShare+exInline(f,'b'+fi);
   const gr=(rec,type)=>{if(!rec.t)return '';
     const nsT=(rec.ns===35&&rec.t>35)?(rec.full?rec.t:'35+'):rec.ns, noT=(rec.no===35&&rec.t>35)?'35+':rec.no;
     if(type==='std')return `<span class="grade"><b class="g-std">標準 ${nsT}/${rec.t}</b>${rec.no?` <span class="g-opt">OP ${noT}</span>`:''}</span>`;
@@ -821,7 +872,7 @@ function openDist(j){
   document.getElementById('mTitle').textContent=f.item+'（分布）';
   const parts=[]; for(let k=K;k>=1;k--) if(groups[k].length) parts.push(`${distributionLabel(f.cats[k-1])} ${groups[k].length}`);
   parts.push(`なし/未掲載 ${groups[0].length}`);
-  document.getElementById('mSub').innerHTML=`${esc(f.cat)}${originalModalLabel(f)} ・ ${esc(viewLabel())} ${cars.length}車種　|　`+parts.map(esc).join(' ・ ');
+  document.getElementById('mSub').innerHTML=`${esc(f.cat)}${originalModalLabel(f)} ・ ${esc(viewLabel())} ${cars.length}車種　|　`+parts.map(esc).join(' ・ ')+exInline(f,'d'+j);
   let h='';
   for(let k=K;k>=1;k--){const col=segColor(k,f.cats);
     if(groups[k].length) h+=`<div class="mcol"><h4><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};margin-right:5px"></span>${esc(distributionLabel(f.cats[k-1]))} — ${groups[k].length}台</h4>`
@@ -831,10 +882,12 @@ function openDist(j){
 }
 let modalPreviousFocus=null;
 function showModal(h){
-  modalPreviousFocus=document.activeElement;
+  const bg=document.getElementById('modalBg');
+  if(!bg.classList.contains('show')) modalPreviousFocus=document.activeElement;
   const b=document.getElementById('mBody');b.innerHTML=h||'<div class="empty">該当なし</div>';b.scrollTop=0;
   b.querySelectorAll('.speclink').forEach(a=>a.onclick=e=>{e.preventDefault();openSpecParent(a.dataset.carid,a.dataset.name);});
-  document.getElementById('modalBg').classList.add('show');
+  document.querySelectorAll('#mSub .exin[data-ex]').forEach(x=>x.onclick=()=>{const k=x.dataset.ex; openExplain(k[0],+k.slice(1));});
+  bg.classList.add('show');
   document.getElementById('mClose').focus();
 }
 function closeModal(){
@@ -987,6 +1040,9 @@ document.getElementById('cmpToggle').addEventListener('click',e=>{
   e.currentTarget.setAttribute('aria-pressed',String(state.cmp));
   render();
 });
+
+// 図解（js/equip_explain.js）は defer で本体のあとに読み込まれる。読み込めたら「図解」ボタンを出すために描き直す
+document.addEventListener('equip-explain-ready',()=>{ if(isMaker()?LINEUP:MAIN) render(); });
 
 (function init(){
   applyParam();

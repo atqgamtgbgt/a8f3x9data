@@ -120,4 +120,52 @@ if (fs.existsSync(historyPath)) {
   historyMsg = ' History: ' + h.months[0] + '..' + h.months[h.months.length - 1] + ', ' + h.cars.length + ' cars checked.';
 }
 
-console.log('Equipment analyzer: JavaScript syntax OK; price tests passed; ' + checked + ' prices checked.' + lineupMsg + historyMsg);
+// 装備の図解（js/equip_explain.js）。安全・運転支援の装備はすべて図解があること、図が壊れていないこと
+const explainPath = path.join(root, 'js/equip_explain.js');
+let explainMsg = '';
+if (fs.existsSync(explainPath)) {
+  if (!html.includes('<script src="js/equip_explain.js" defer></script>')) throw new Error('equip_analyzer.html must load js/equip_explain.js (defer)');
+  let ready = 0;
+  const ctx = { window: {}, document: { dispatchEvent() { ready++; } }, Event: function Event(type) { this.type = type; } };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(explainPath, 'utf8'), ctx, { filename: 'equip_explain.js' });
+  const X = ctx.window.EQUIP_EXPLAIN;
+  if (!X || typeof X.get !== 'function' || typeof X.svg !== 'function' || typeof X.keys !== 'function') throw new Error('equip_explain.js: missing EQUIP_EXPLAIN API');
+  if (!ready) throw new Error('equip_explain.js must dispatch equip-explain-ready');
+  const balanced = (svg, name) => {
+    const re = /<(\/?)([a-zA-Z][\w:-]*)((?:\s+[\w:-]+="[^"<>]*")*)\s*(\/?)>/g;
+    const stack = []; let m, tags = 0;
+    while ((m = re.exec(svg))) {
+      tags++;
+      if (m[1]) { if (stack.pop() !== m[2]) throw new Error('Broken SVG (</' + m[2] + '>): ' + name); }
+      else if (!m[4]) stack.push(m[2]);
+    }
+    if (stack.length) throw new Error('Unclosed SVG tag <' + stack.join(',') + '>: ' + name);
+    if ((svg.match(/</g) || []).length !== tags) throw new Error('Malformed SVG tag: ' + name);
+  };
+  const lineupFeats = fs.existsSync(lineupPath) ? (() => { const lu = JSON.parse(fs.readFileSync(lineupPath, 'utf8')); return [...lu.features, ...lu.distFeatures]; })() : [];
+  const allFeats = [...data.features, ...data.distFeatures, ...lineupFeats];
+  const missing = new Set(), warnings = []; let drawn = 0;
+  for (const f of allFeats) {
+    const ex = X.get(f);
+    if (!ex) { if (f.cat === '安全・運転支援') missing.add(f.item); continue; }
+    if (typeof ex.t !== 'string' || ex.t.length < 15) throw new Error('Explanation text too short: ' + f.item);
+    const svg = X.svg(f);
+    if (!/^<svg[\s>]/.test(svg) || !svg.endsWith('</svg>')) throw new Error('Explanation diagram is not an SVG: ' + f.item);
+    if (/NaN|undefined|Infinity/.test(svg)) throw new Error('Explanation diagram has bad numbers: ' + f.item);
+    balanced(svg, f.item);
+    if (ex.cats) for (const c of Object.keys(ex.cats)) {
+      if (!Array.isArray(f.cats) || !f.cats.includes(c)) warnings.push('category not in data: ' + f.item + ' / ' + c);
+    }
+    drawn++;
+  }
+  // データ側の項目の増減（汽车之家の仕様表の変更）で起きるずれは警告にとどめる（公開データの更新を止めないため）
+  if (missing.size) warnings.push('safety features without explanation: ' + [...missing].join(', '));
+  const zhs = new Set(allFeats.map(f => f.zh));
+  const orphan = X.keys().filter(k => !zhs.has(k));
+  if (orphan.length) warnings.push('explanation keys not found in equipment data: ' + orphan.join(', '));
+  for (const w of [...new Set(warnings)]) console.warn('::warning::equip_explain: ' + w);
+  explainMsg = ' Explain: ' + X.keys().length + ' features, ' + drawn + ' diagrams checked' + (warnings.length ? ' (' + warnings.length + ' warnings)' : '') + '.';
+}
+
+console.log('Equipment analyzer: JavaScript syntax OK; price tests passed; ' + checked + ' prices checked.' + lineupMsg + historyMsg + explainMsg);

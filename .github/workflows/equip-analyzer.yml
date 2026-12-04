@@ -5,12 +5,14 @@ on:
     branches: [main]
     paths:
       - equip_analyzer.html
+      - js/equip_explain.js
       - tools/check_equip_analyzer.js
       - output/pipeline/equip/equip_data.json
       - .github/workflows/equip-analyzer.yml
   pull_request:
     paths:
       - equip_analyzer.html
+      - js/equip_explain.js
       - tools/check_equip_analyzer.js
       - output/pipeline/equip/equip_data.json
       - .github/workflows/equip-analyzer.yml

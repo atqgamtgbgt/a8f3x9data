@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-03T14:30:03+00:00",
+ "updated_at": "2026-12-04T03:26:21+00:00",
  "articles": [
+  {
+   "id": "1110019262",
+   "title": "【乘联分会论坛】2026年10月乘用车区域市场流向分析",
+   "published_at": "2026-12-03T22:48+08:00",
+   "url": "https://www.sohu.com/a/1110019262_115312",
+   "topic": "region",
+   "topic_label": "地域別",
+   "path": "cds/articles/2026/12/1110019262",
+   "image_count": 8,
+   "images_saved": 8,
+   "text_chars": 2208,
+   "lead": "本文全文共2312字，阅读全文约需7分钟  国内车市结构性下滑与区域消费政策启动差异化，正深刻重塑国内乘用车区域市场的发展格局。在国家“两新”政策拉动乘用车内需消费的政策强力调整和高油价冲击环境下，2026年10月全国乘用车零售市场呈现出低端消费萎缩、被动消费升级的分化增长特殊走势。  各地车市运行呈现四大核心特征：一",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1110019262/img/01.jpg",
+   "fetched_at": "2026-12-04T03:26:19+00:00"
+  },
   {
    "id": "1109537026",
    "title": "【新能源】2026年11月新能源乘用车厂商批发销量快讯",

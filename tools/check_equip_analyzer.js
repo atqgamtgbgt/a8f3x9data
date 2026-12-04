@@ -106,6 +106,11 @@ if (fs.existsSync(historyPath)) {
   if (h.nfeat !== data.features.length || h.ndist !== data.distFeatures.length) {
     throw new Error('equip_history.json: feature count differs from equip_data.json (' + h.nfeat + '/' + h.ndist + ')');
   }
+  if (h.top100Months !== undefined) {
+    if (!Array.isArray(h.top100Months) || h.top100Months.some(i => !Number.isInteger(i) || i < 0 || i >= h.months.length)) {
+      throw new Error('equip_history.json: top100Months must be month indexes');
+    }
+  }
   const sorted = [...h.months].sort();
   if (h.months.some((m, i) => m !== sorted[i] || !/^\d{4}-\d{2}$/.test(m))) throw new Error('equip_history.json: months must be sorted YYYY-MM');
   for (const car of h.cars) {

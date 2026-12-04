@@ -97,4 +97,27 @@ if (fs.existsSync(lineupPath)) {
   lineupMsg = ' Lineup: ' + lu.cars.length + ' cars / ' + lu.brands.length + ' brands checked.';
 }
 
-console.log('Equipment analyzer: JavaScript syntax OK; price tests passed; ' + checked + ' prices checked.' + lineupMsg);
+// 推移データ（private 側の build_equip_history.py が作る。まだ無ければ省略）
+const historyPath = path.join(root, 'output/pipeline/equip/equip_history.json');
+let historyMsg = '';
+if (fs.existsSync(historyPath)) {
+  const h = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+  if (!Array.isArray(h.months) || !h.months.length || !Array.isArray(h.cars)) throw new Error('equip_history.json: unexpected shape');
+  if (h.nfeat !== data.features.length || h.ndist !== data.distFeatures.length) {
+    throw new Error('equip_history.json: feature count differs from equip_data.json (' + h.nfeat + '/' + h.ndist + ')');
+  }
+  const sorted = [...h.months].sort();
+  if (h.months.some((m, i) => m !== sorted[i] || !/^\d{4}-\d{2}$/.test(m))) throw new Error('equip_history.json: months must be sorted YYYY-MM');
+  for (const car of h.cars) {
+    if (!Array.isArray(car.m) || car.m.length !== h.months.length) throw new Error('History month length mismatch: ' + car.name);
+    for (const sn of car.snaps || []) {
+      if (sn[0].length !== h.nfeat || sn[1].length !== h.ndist) throw new Error('History snapshot length mismatch: ' + car.name);
+    }
+    for (const e of car.m) {
+      if (e[0] >= (car.snaps || []).length) throw new Error('History snapshot index out of range: ' + car.name);
+    }
+  }
+  historyMsg = ' History: ' + h.months[0] + '..' + h.months[h.months.length - 1] + ', ' + h.cars.length + ' cars checked.';
+}
+
+console.log('Equipment analyzer: JavaScript syntax OK; price tests passed; ' + checked + ' prices checked.' + lineupMsg + historyMsg);

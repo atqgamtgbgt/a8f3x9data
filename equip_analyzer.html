@@ -56,6 +56,7 @@ h1{font-size:clamp(19px,3vw,26px);font-weight:900;letter-spacing:.01em;margin:4p
 .sk-mid{stroke:var(--line);stroke-width:1}
 .sk-base{fill:none;stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:3 2}
 .sk-sel{fill:none;stroke:var(--std2);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.sk-sel.part{stroke-dasharray:2.5 2}.sk-base.part{opacity:.55}
 .sk-dot{fill:var(--std2)}
 .skd{font-family:var(--mono);font-size:9.5px;color:var(--ink3);white-space:nowrap}
 .skd.up{color:#16a34a}.skd.down{color:#dc2626}
@@ -65,6 +66,10 @@ h1{font-size:clamp(19px,3vw,26px);font-weight:900;letter-spacing:.01em;margin:4p
 .tchart .ln-sel{fill:none;stroke:var(--std2);stroke-width:2.2;stroke-linejoin:round}
 .tchart .ln-base{fill:none;stroke:#94a3b8;stroke-width:1.8;stroke-dasharray:5 3}
 .tchart .pt-sel{fill:var(--std2)}.tchart .pt-base{fill:#94a3b8}
+.tchart .ln-sel.part{stroke-dasharray:6 4}.tchart .ln-base.part{opacity:.55}
+.tchart .pt-part{fill:#fff;stroke:var(--std2);stroke-width:1.8}.tchart .pt-bpart{fill:#fff;stroke:#94a3b8;stroke-width:1.5}
+.ttab .ptag{font-size:10px;color:var(--ink3);margin-left:5px;font-family:inherit;white-space:nowrap}
+.tleg i.p{border-top:2.5px dashed var(--std2)}
 .ttab{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
 .ttab th,.ttab td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
 .ttab th:first-child,.ttab td:first-child{text-align:left}
@@ -326,7 +331,7 @@ footer b{color:var(--ink2)}
   <span><i class="sw std"></i>標準装備（●：少なくとも1グレードで標準）</span>
   <span><i class="sw opt"></i>オプション設定（○：標準にはないが選択可）</span>
   <span id="baseLegend" style="display:none"><i class="sw base"></i>全メーカー平均（同じボディ・エネルギー条件の全車種）</span>
-  <span id="sparkLegend" style="display:none">小さな折れ線＝直近12か月の搭載率の推移（クリックで拡大）</span>
+  <span id="sparkLegend" style="display:none">小さな折れ線＝月ごとの搭載率の推移（クリックで拡大。メーカー別の点線はTop100の車種だけで数えた月）</span>
   <span style="color:var(--ink3)">各行右側に「全N中 標準X・OPY」を表示（N=分母の車種数）。「掲載」=その装備が仕様表に載っている車種数。バーをクリックで車種一覧。装備名の横の「図解」で説明と図を表示。</span>
 </div>
 
@@ -340,8 +345,10 @@ footer b{color:var(--ink2)}
   <br><b>メーカー別（全車種）について：</b>汽车之家の車系月販ランキング（全件・約650車系）で最新月に販売実績がある車種のうち、販売台数で市場の約95%を占める主要メーカー（汽车之家のブランド単位・約50ブランド）のもの。停售（販売終了）の車系は除く。仕様表を取得できた車種だけで集計する。
   エネルギーは車系の中のグレードに含まれる種類で判定（ICEとHEVのグレードがある車系は両方に数える）。縦線は、同じボディ・エネルギー条件で全メーカーの車種をまとめた装着率。
   <br><b>数え方：</b>「車種数」＝車種の数で数える。「販売台数」＝各車種の月販台数で重み付けし、売れた台数のうち何%に付いているかを出す（メーカー別・総合ランキングで使える）。
-  <br><b>推移について：</b>直近12か月（汽车之家の月販ランキングが公開している範囲）。各月に販売実績のある車種（総合ランキングは各月の上位N位）を、その月の翌月中旬に近い時点の仕様表で判定。
-  当時ランキング圏外だった車種は過去の仕様表が無いことがあり、古い月は主に売れ筋の車種で集計している（販売台数ベースでは販売の8〜9割以上をカバー）。今後は毎月の蓄積で12か月より前にも延びる。
+  <br><b>推移について：</b>2025年9月から。各月に販売実績のある車種（総合ランキングは各月の上位N位）を、その月の翌月中旬に近い時点の仕様表で判定。
+  汽车之家の月販ランキングは直近12か月しか公開されないため、それより前の月（2025年9・10月）は、このサイトで保存しておいた総合ランキングTop100の販売台数で集計している。
+  そのためメーカー別では、その月はTop100に入った車種だけの参考値として点線で表示し、Top100の車種がそのメーカーの販売の6割未満なら表示しない。
+  当時ランキング圏外だった車種は過去の仕様表が無いことがあり、古い月は主に売れ筋の車種で集計している（販売台数ベースでは販売の8〜9割以上をカバー）。今後は毎月の蓄積で延びる。
   <br><b>図解について：</b>「図解」を押すと、その装備の日本語の説明と簡単な図を表示（図は機能のイメージで、検知範囲や作動条件は車種によって違う）。いまは安全・運転支援の装備に対応。それ以外の装備は「解説↗」から汽车之家の用語解説（中国語）を開ける。
 </footer>
 </div><!-- /wrap -->
@@ -448,7 +455,7 @@ function fmtUnits(n){
 function fmtN(n){ return useUnits()?fmtUnits(n):String(Math.round(n||0)); }
 
 
-// ---- 推移（equip_history.json：直近12か月の月別の装備と販売台数）----
+// ---- 推移（equip_history.json：2025年9月からの月別の装備と販売台数。top100Months の月は総合Top100の分だけ）----
 let HIST=null, histPromise=null, histError='', histCache={key:'',sel:null,base:null};
 function histWanted(){ return isMaker()||state.primary==='overall'; }
 function histReady(){ return !!(HIST&&HIST.nfeat===FEATS.length&&HIST.ndist===DISTFEATS.length); }
@@ -500,9 +507,21 @@ function histCompute(cars,topN){
     for(let f=0;f<F;f++){const den=state.denom==='listed'?lst[f]:total; bin[f][i]=den?(std[f]+opt[f])/den*100:null;}
     for(let j=0;j<D;j++) dist[j][i]=have[j]/total*100;
   }
+  // Top100 しか販売台数が無い月（汽车之家が公開しなくなった古い月）。総合ランキング（上位N≦100）ならそのまま使える。
+  // メーカー別・全メーカー平均では「Top100 に入った車種だけ」の参考値なので点線にし、最初の全件の月で
+  // Top100 の車種が選んだ車の販売の6割未満なら出さない
+  const part=new Array(M).fill(false);
+  const P=(!topN&&Array.isArray(HIST.top100Months))?HIST.top100Months.filter(i=>i>=0&&i<M):[];
+  if(P.length){
+    let f=-1; for(let i=0;i<M;i++){ if(!P.includes(i)){ f=i; break; } }
+    let all=0, top=0;
+    if(f>=0) for(const c of cars){ const e=c.m[f]; if(!e||!(e[1]>0)) continue; all+=e[1]; if(e[2]>0&&e[2]<=100) top+=e[1]; }
+    const ok=all>0&&top/all>=0.6;
+    P.forEach(i=>{ part[i]=true; if(!ok){ for(let k=0;k<F;k++) bin[k][i]=null; for(let j=0;j<D;j++) dist[j][i]=null; cover[i]=null; } });
+  }
   Object.entries(HIST.fbad||{}).forEach(([k,v])=>{ if(bin[+k]) v.forEach(i=>{bin[+k][i]=null;}); });
   Object.entries(HIST.dbad||{}).forEach(([k,v])=>{ if(dist[+k]) v.forEach(i=>{dist[+k][i]=null;}); });
-  return {bin,dist,cover,totals,counts};
+  return {bin,dist,cover,totals,counts,part};
 }
 function histData(){
   if(!histWanted()||!histReady()) return null;
@@ -520,13 +539,22 @@ function firstLast(arr){
   let a=-1,b=-1; arr.forEach((v,i)=>{ if(v!=null){ if(a<0) a=i; b=i; } });
   return [a,b];
 }
-function sparkSvg(sel,base){
+// Top100のみの月（先頭側）を点線で描くため、[全件の月だけ, Top100のみの月＋つなぎの1点] に分ける
+function splitPart(arr,part){
+  if(!arr||!part||!part.some(Boolean)) return [arr,null];
+  const last=part.lastIndexOf(true);
+  return [arr.map((v,i)=>part[i]?null:v), arr.map((v,i)=>(part[i]||i===last+1)?v:null)];
+}
+function sparkSvg(sel,base,part){
   const W=84,H=24,P=2.5,n=sel.length;
   const x=i=>P+(n<=1?0:(W-2*P)*i/(n-1)), y=v=>H-P-(H-2*P)*Math.max(0,Math.min(100,v))/100;
   const path=arr=>{let d='',pen=false; arr.forEach((v,i)=>{ if(v==null){pen=false;return;} d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1); pen=true;}); return d;};
   let out=`<svg class="sk" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><line x1="${P}" x2="${W-P}" y1="${y(50).toFixed(1)}" y2="${y(50).toFixed(1)}" class="sk-mid"/>`;
-  if(base){const d=path(base); if(d) out+=`<path d="${d}" class="sk-base"/>`;}
-  const d=path(sel); if(d) out+=`<path d="${d}" class="sk-sel"/>`;
+  const [sf,sp]=splitPart(sel,part), [bf,bp]=base?splitPart(base,part):[null,null];
+  if(bp){const d=path(bp); if(d) out+=`<path d="${d}" class="sk-base part"/>`;}
+  if(bf){const d=path(bf); if(d) out+=`<path d="${d}" class="sk-base"/>`;}
+  if(sp){const d=path(sp); if(d) out+=`<path d="${d}" class="sk-sel part"/>`;}
+  const d=path(sf); if(d) out+=`<path d="${d}" class="sk-sel"/>`;
   const li=firstLast(sel)[1]; if(li>=0) out+=`<circle cx="${x(li).toFixed(1)}" cy="${y(sel[li]).toFixed(1)}" r="1.9" class="sk-dot"/>`;
   return out+'</svg>';
 }
@@ -534,23 +562,29 @@ function sparkCell(kind,idx){
   const H=histData(); if(!H) return '';
   const sel=histSeriesOf(H.sel,kind,idx); if(!sel) return '<div class="spark"></div>';
   const base=H.base?histSeriesOf(H.base,kind,idx):null;
-  const [a,b]=firstLast(sel);
+  const part=H.sel.part, hasPart=!!(part&&part.some(Boolean));
+  const [a,b]=firstLast(hasPart?splitPart(sel,part)[0]:sel);   // 増減は全件の月どうしで比べる
   let dtxt='', dcls='';
   if(a>=0&&b>a){ const dv=Math.round(sel[b]-sel[a]); dtxt=dv===0?'±0pt':(dv>0?'+':'')+dv+'pt'; dcls=dv>=3?'up':dv<=-3?'down':''; }
   const ms=HIST.months;
-  const ttl=a>=0?`${ms[a]}→${ms[b]}: ${Math.round(sel[a])}%→${Math.round(sel[b])}%（クリックで拡大）`:'推移データなし';
-  return `<div class="spark" data-sk="${kind}${idx}" role="button" tabindex="0" title="${escAttr(ttl)}">${sparkSvg(sel,base)}<span class="skd ${dcls}">${a>=0?esc(dtxt||'±0pt'):'—'}</span></div>`;
+  const ttl=a>=0?`${ms[a]}→${ms[b]}: ${Math.round(sel[a])}%→${Math.round(sel[b])}%（クリックで拡大${hasPart?'。点線はTop100の車種だけの月':''}）`:'推移データなし';
+  return `<div class="spark" data-sk="${kind}${idx}" role="button" tabindex="0" title="${escAttr(ttl)}">${sparkSvg(sel,base,part)}<span class="skd ${dcls}">${a>=0?esc(dtxt||'±0pt'):'—'}</span></div>`;
 }
-function trendChart(months,sel,base){
+function trendChart(months,sel,base,part){
   const W=640,H=250,L=36,R=12,T=12,B=30,n=months.length;
   const x=i=>L+(W-L-R)*(n<=1?0.5:i/(n-1)), y=v=>T+(H-T-B)*(1-Math.max(0,Math.min(100,v))/100);
   const path=arr=>{let d='',pen=false; arr.forEach((v,i)=>{ if(v==null){pen=false;return;} d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1); pen=true;}); return d;};
   let g='';
   [0,25,50,75,100].forEach(v=>{ g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-6}" y="${y(v)+3}" text-anchor="end">${v}%</text>`; });
   months.forEach((m,i)=>{ if(n>8&&i%2&&i!==n-1) return; g+=`<text class="ax" x="${x(i)}" y="${H-10}" text-anchor="middle">${m.slice(2).replace('-','/')}</text>`; });
-  const pts=(arr,cls,who)=>arr.map((v,i)=>v==null?'':`<circle class="${cls}" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"><title>${months[i]} ${who}: ${v.toFixed(1)}%</title></circle>`).join('');
-  if(base){const d=path(base); if(d) g+=`<path class="ln-base" d="${d}"/>`+pts(base,'pt-base','全メーカー平均');}
-  const d=path(sel); if(d) g+=`<path class="ln-sel" d="${d}"/>`+pts(sel,'pt-sel',isMaker()?makerLabel():datasetLabel());
+  const pts=(arr,cls,pcls,who)=>arr.map((v,i)=>v==null?'':`<circle class="${part&&part[i]?pcls:cls}" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"><title>${months[i]} ${who}: ${v.toFixed(1)}%${part&&part[i]?'（Top100の車種のみ）':''}</title></circle>`).join('');
+  const [sf,sp]=splitPart(sel,part), [bf,bp]=base?splitPart(base,part):[null,null];
+  if(bp){const d=path(bp); if(d) g+=`<path class="ln-base part" d="${d}"/>`;}
+  if(bf){const d=path(bf); if(d) g+=`<path class="ln-base" d="${d}"/>`;}
+  if(base) g+=pts(base,'pt-base','pt-bpart','全メーカー平均');
+  if(sp){const d=path(sp); if(d) g+=`<path class="ln-sel part" d="${d}"/>`;}
+  const d=path(sf); if(d) g+=`<path class="ln-sel" d="${d}"/>`;
+  g+=pts(sel,'pt-sel','pt-part',isMaker()?makerLabel():datasetLabel());
   return `<svg class="tchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="搭載率の推移">${g}</svg>`;
 }
 function openTrend(kind,idx){
@@ -562,17 +596,20 @@ function openTrend(kind,idx){
   document.getElementById('mTitle').textContent=f.item+'（推移）';
   document.getElementById('mSub').innerHTML=`${esc(f.cat)}${originalModalLabel(f)} ・ ${esc(selLbl)} ・ ${what} ・ 数え方=${useUnits()?'販売台数':'車種数'} ・ 分母=${state.denom==='listed'?'掲載車基準':'全車基準'}`;
   const fmt=v=>v==null?'—':v.toFixed(1)+'%';
+  const part=H.sel.part, hasPart=!!(part&&part.some(Boolean));
+  const pm=(HIST.top100Months||[]).map(i=>ms[i]).filter(Boolean);
   let rows='';
   ms.forEach((m,i)=>{
     const cv=H.sel.cover[i];
-    rows+=`<tr><td>${esc(m)}</td><td>${fmt(sel[i])}</td>${base?`<td>${fmt(base[i])}</td>`:''}<td>${H.sel.counts[i]||0}</td>${useUnits()?`<td>${H.sel.totals[i]?esc(fmtUnits(H.sel.totals[i])):'—'}</td>`:''}<td>${cv==null?'—':Math.round(cv*100)+'%'}</td></tr>`;
+    rows+=`<tr><td>${esc(m)}${part&&part[i]?'<span class="ptag">Top100のみ</span>':''}</td><td>${fmt(sel[i])}</td>${base?`<td>${fmt(base[i])}</td>`:''}<td>${H.sel.counts[i]||0}</td>${useUnits()?`<td>${H.sel.totals[i]?esc(fmtUnits(H.sel.totals[i])):'—'}</td>`:''}<td>${cv==null?'—':Math.round(cv*100)+'%'}</td></tr>`;
   });
   const body=`<div style="padding:8px 10px">
-    <div class="tleg"><span><i></i>${esc(selLbl)}</span>${base?'<span><i class="b"></i>全メーカー平均（同じボディ・エネルギー条件）</span>':''}</div>
-    ${trendChart(ms,sel,base)}
+    <div class="tleg"><span><i></i>${esc(selLbl)}</span>${base?'<span><i class="b"></i>全メーカー平均（同じボディ・エネルギー条件）</span>':''}${hasPart?'<span><i class="p"></i>Top100の車種だけで数えた月（参考）</span>':''}</div>
+    ${trendChart(ms,sel,base,part)}
     <table class="ttab"><thead><tr><th>月</th><th>${esc(isMaker()?(curBrand()||{}).name||'選択':'対象')}</th>${base?'<th>全メーカー</th>':''}<th>車種数</th>${useUnits()?'<th>販売台数</th>':''}<th>仕様の判明率</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="tnote">各月の対象＝その月に販売実績のある車${isMaker()?'':`（総合ランキング上位${histTopN()}位）`}。装備はその月の翌月15日に最も近い時点の仕様表（前後75日以内）で判定。
-      仕様表が見つからない車は除外し、判明率が5割未満の月や、仕様表の形式変更で項目が載っていない月は線を切っています。汽车之家の月販ランキングは直近12か月しか公開されないため、それより前は今後の蓄積で延びます。</div>
+      仕様表が見つからない車は除外し、判明率が5割未満の月や、仕様表の形式変更で項目が載っていない月は線を切っています。
+      汽车之家の月販ランキングは直近12か月しか公開されないため、${pm.length?`${esc(pm.join('・'))}は保存しておいた総合ランキングTop100の販売台数で集計${isMaker()?'（メーカー別ではTop100に入った車種だけの参考値で、Top100の車種がそのメーカーの販売の6割未満なら表示しない）':''}。`:''}今後は毎月の蓄積で延びます。</div>
   </div>`;
   showModal(body);
 }
@@ -954,7 +991,7 @@ const params=new URLSearchParams(location.search);
 const DATA_URL=params.get('data')||'https://raw.githubusercontent.com/atqgamtgbgt/a8f3x9data/main/output/pipeline/equip/equip_data.json';
 // メーカー別（全車種）のデータ。既定は equip_data.json と同じ場所の equip_lineup.json（表示した時だけ読む）
 const LINEUP_URL=params.get('lineup')||DATA_URL.replace(/equip_data\.json(?=$|[?#])/,'equip_lineup.json');
-// 推移（直近12か月）のデータ。メーカー別・総合ランキングの表示で裏で読む
+// 推移（2025年9月から）のデータ。メーカー別・総合ランキングの表示で裏で読む
 const HIST_URL=params.get('history')||DATA_URL.replace(/equip_data\.json(?=$|[?#])/,'equip_history.json');
 function validatedDataUrl(raw){
   const u=new URL(raw,location.href);

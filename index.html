@@ -6909,7 +6909,7 @@ body.tray-open { padding-bottom: 105px; }
             <div class="cds-pane" id="cds-region-trend">
               <div class="chart-card">
                 <div class="chart-title">📈 大地域別販売量・シェア推移</div>
-                <div class="chart-subtitle">出所：CPCA　（東北/華北/華東/華南/西北/西南/中部）　2026年は9月記事の値（販売量・シェアは1-9月累計と9月単月、前年比伸び率は9月単月と1-9月累計）</div>
+                <div class="chart-subtitle">出所：CPCA　（東北/華北/華東/華南/西北/西南/中部）　2026年は10月記事の値（販売量・シェアは1-10月累計と10月単月、前年比伸び率は10月単月と1-10月累計）。1-10月の伸び率は、記事の表が前年の1-9月と比べた値（全国-11%）になっていたため、9月記事の1-9月と10月の単月から計算し直した（全国-21%）</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="cpca-region-tabs">
                   <button class="btn btn-sm btn-primary active" onclick="cpcaSetRegionView('volume',this)">販売量（万台）</button>
                   <button class="btn btn-sm btn-outline-secondary" onclick="cpcaSetRegionView('share',this)">シェア（%）</button>
@@ -6921,7 +6921,7 @@ body.tray-open { padding-bottom: 105px; }
             <div class="cds-pane" id="cds-prov-sales">
               <div class="chart-card">
                 <div class="chart-title">🏙️ 省別乗用車販売量ランキング</div>
-                <div class="chart-subtitle">出所：CPCA　2024年・2025年年間累計 + 2026年1-8月累計（9月記事に省別販売の表が無いため8月記事の値）</div>
+                <div class="chart-subtitle">出所：CPCA　2024年・2025年年間累計（3月記事の値）＋2026年1-10月累計（10月記事の図3）</div>
                 <div id="ec-cpca-prov" class="echart-box" style="height:1150px"></div>
               </div>
             </div>
@@ -6978,8 +6978,8 @@ body.tray-open { padding-bottom: 105px; }
             </div>
             <div class="cds-pane" id="ws-maker-region">
               <div class="chart-card">
-                <div class="chart-title">📊 メーカーグループ 地域別シェア（2026年1-9月）</div>
-                <div class="chart-subtitle">出所：崔東樹（2026年11月2日）　※いすゞ・セレス・IKCo・シャオミは、1-9月の表で社名が読み取れないため2026年と2019年比は空欄</div>
+                <div class="chart-title">📊 メーカーグループ 地域別シェア（2026年1-10月）</div>
+                <div class="chart-subtitle">出所：崔東樹（2026年11月30日。表の見出しは「1-9月」のままだが、世界シェアは1-10月の値）　※タタ・マツダ・マヒンドラ・東風は10月記事の表に行が無いため1-9月の値。いすゞ・セレス・IKCo・シャオミは社名が読み取れないため2026年と2019年比は空欄</div>
                 <!-- 国系フィルター -->
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center" id="ws-mr-group-filter">
                   <span style="font-size:12px;color:#888;white-space:nowrap">メーカー系：</span>
@@ -6992,7 +6992,7 @@ body.tray-open { padding-bottom: 105px; }
                 </div>
                 <!-- 表示切替 -->
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="ws-makerregion-tabs">
-                  <button class="btn btn-sm btn-primary active" onclick="wsSetMakerRegionView('share2026',this)">2026年1-9月（%）</button>
+                  <button class="btn btn-sm btn-primary active" onclick="wsSetMakerRegionView('share2026',this)">2026年1-10月（%）</button>
                   <button class="btn btn-sm btn-outline-secondary" onclick="wsSetMakerRegionView('share2025',this)">2025年通年（%）</button>
                   <button class="btn btn-sm btn-outline-secondary" onclick="wsSetMakerRegionView('vs2019',this)">2019年比増減（pt）</button>
                 </div>
@@ -7012,7 +7012,7 @@ body.tray-open { padding-bottom: 105px; }
             <!-- ===== 世界NEV ペイン群 ===== -->
             <div class="cds-pane" id="ws-nev-yearly">
               <div class="chart-card">
-                <div class="chart-title">📈 世界NEV年別推移（2008〜2026年1-9月）</div>
+                <div class="chart-title">📈 世界NEV年別推移（2008〜2026年1-10月）</div>
                 <div class="chart-subtitle">出所：崔東樹 世界NEV乗用車市場分析　単位：万台</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="ws-nev-yearly-tabs">
                   <button class="btn btn-sm btn-primary active" onclick="wsnSetYearlyView('volume',this)">数量（万台）</button>
@@ -7052,7 +7052,7 @@ body.tray-open { padding-bottom: 105px; }
 
             <div class="cds-pane" id="ws-nev-penetration">
               <div class="chart-card">
-                <div class="chart-title">🌍 国別NEV浸透率推移（2018〜2026年1-9月）</div>
+                <div class="chart-title">🌍 国別NEV浸透率推移（2018〜2026年1-10月）</div>
                 <div class="chart-subtitle">出所：崔東樹 世界NEV乗用車市場分析　各市場のNEV/全車比率</div>
                 <div id="ec-ws-nev-penetration" class="echart-box" style="height:540px"></div>
               </div>
@@ -7072,7 +7072,7 @@ body.tray-open { padding-bottom: 105px; }
 
             <div class="cds-pane" id="ws-nev-makers">
               <div class="chart-card">
-                <div class="chart-title">🏭 世界NEVメーカーランキング（2021〜2026年1-9月）</div>
+                <div class="chart-title">🏭 世界NEVメーカーランキング（2021〜2026年1-10月）</div>
                 <div class="chart-subtitle">出所：崔東樹 世界NEV乗用車市場分析</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="ws-nev-makers-tabs">
                   <button class="btn btn-sm btn-primary active" onclick="wsnSetMakersView('nev',this)">⚡ NEV TOP25</button>

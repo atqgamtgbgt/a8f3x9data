@@ -6605,7 +6605,7 @@ function cdsSetMidTab(tab) {
     'china':      'https://www.sohu.com/a/1096741618_115312',
     'worldshare': 'https://www.sohu.com/a/1096060597_115312',
     'wfin':       'https://www.sohu.com/a/1018231789_115312',
-    'profit':     'https://www.sohu.com/a/1093320265_115312',
+    'profit':     'https://www.sohu.com/a/1107570584_115312',
     'inventory':  'https://www.sohu.com/a/1102550582_115312',
     'battery':    'https://www.sohu.com/a/1105168884_115312',
     'discount':   'https://www.sohu.com/a/1072954545_115312',

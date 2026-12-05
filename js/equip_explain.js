@@ -175,9 +175,8 @@
   D.nav=()=>map()+arrow('M68 131H166Q188 131 188 109V63Q188 45 207 45H287')+
     circle(68,131,8,paper,teal,3)+pin(309,45)+label(72,168,'現在地')+label(310,81,'目的地');
   D.jam=()=>map()+path('M68 131H188','none',teal,7)+path('M188 131V45','none','#d49a32',7)+path('M188 45H313','none',clay,7)+label(112,161,'順調',teal)+label(223,96,'混雑','#815510')+label(249,30,'渋滞',clay);
-  D.transparent=()=>rect(18,22,364,130,'#dde3d7',10)+path('M30 119L156 59L207 87L276 46','none','#a3aea0',7)+
-    path('M159 62L186 72L197 67L209 86L174 95L151 86Z','#c4ad8c',ink,1.4)+
-    `<g opacity=".30">${overhead(199,86,2.3)}</g>`+label(82,47,'合成映像の例')+label(200,177,'過去の路面映像を合成し、車体の下を表示');
+  D.transparent=()=>'<image href="assets/equipment/transparent-chassis.webp" x="0" y="0" width="400" height="160" preserveAspectRatio="xMidYMid meet"/>'+
+    label(200,179,'表示イメージ：直前に撮影した路面を車体の下に合成',ink,12);
   D.handsoff=()=>path('M22 119Q32 81 52 66Q72 47 105 47Q142 47 162 69L179 97','none','#c0cec6',4)+
     rect(81,56,48,19,'#536c67',8)+path('M88 68q5 -10 11 0M111 68q5 -10 11 0','none','#d6e5d6',1.5)+
     steering(105,100,1.66)+arrow('M181 93H222')+dial(295,93,signal(0,0))+

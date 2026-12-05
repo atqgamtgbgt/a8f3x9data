@@ -106,8 +106,8 @@
       label(200,178,center?'中央を保つように操舵を続ける':turn?'周囲を確認して車線変更を支援':mode==='ldw'?'逸脱の可能性を運転者に知らせる':'車線の内側へ操舵を補助',mode==='ldw'?clay:teal);
   }
   for(const key of ['ldw','lka','center','lanechange']) D[key]=()=>lane(key);
-  D.bsd=()=>lanes()+path('M241 103L100 42H205Z','#f8d7af',clay,1)+overhead(242,121,1.12)+overhead(147,68,.95,0,false)+signal(240,89,.7)+label(153,24,'斜め後ろの死角',clay)+label(248,179,'ミラーに警告');
-  D.rear=()=>lanes()+overhead(256,119,1.12)+overhead(88,119,1,0,false)+arrow('M130 119H193',clay)+waves(216,117,.7,180)+label(88,24,'後続車が急接近',clay)+label(255,179,'ハザードで後続車に警告');
+  D.bsd=()=>lanes()+path('M251 101Q221 79 203 44H91V85Q176 87 251 101Z','#f8d7af',clay,1)+overhead(242,121,1.12)+overhead(147,68,.95,0,false)+signal(240,89,.7)+label(153,24,'斜め後ろの死角',clay)+label(248,179,'ミラーに警告');
+  D.rear=()=>lanes()+overhead(256,119,1.12)+overhead(88,119,1,0,false)+arrow('M130 119H193',clay)+[[221,110],[221,128],[289,110],[289,128]].map(([x,y])=>circle(x,y,3.1,orange,clay)).join('')+label(88,24,'後続車が急接近',clay)+label(255,179,'ハザードで後続車に警告');
   D.dow=()=>lanes()+overhead(230,124,1.1)+path('M237 106L217 79L213 82L229 106Z','#79b7a3',ink,1.2)+bicycle(108,68)+label(106,27,'後方から来る自転車')+arrow('M145 68H201',clay,true)+signal(246,65)+label(193,178,'ドアを開ける側に自転車が接近');
   function screen(x,y,art) {
     return group(x,y,1,rect(-48,-33,96,66,ink,9)+rect(-42,-27,84,54,'#e6efdd',5)+art+path('M-11 39H11M0 33v6','none',ink,2));
@@ -146,8 +146,10 @@
   D.fatigue=()=>rider(111,128,1.16)+cabinCam(208,46)+signal(285,83)+label(125,168,'眠気の兆候を検知')+label(287,130,'休憩を促す',clay);
   D.ecall=()=>sedan(24,123,1)+path('M90 75L74 35','none',line,1.3)+
     rect(44,13,59,25,ink,7)+label(74,31,'SOS',paper,15)+arrow('M177 85Q208 57 247 83')+
-    rect(263,66,83,62,'#cadace',5,ink)+rect(293,96,22,32,teal,3)+
-    path('M297 77h14m-7 -7v14','none',teal,3)+label(101,157,'車内のSOSボタン')+label(306,157,'救援センター');
+    rect(263,63,83,62,'#e5ede3',9,line)+oval(305,83,9,10,'#d8a079',ink)+
+    path('M288 114Q288 97 305 97Q322 97 322 114Z',teal)+
+    path('M292 84V80Q294 66 306 67Q320 68 319 84V90Q319 96 308 96','none',ink,2.3)+
+    rect(290,80,5,9,ink,2)+rect(316,80,5,9,ink,2)+label(101,157,'車内のSOSボタン')+label(306,157,'救援センター');
   D.dashcam=()=>sedan(13,126,1.12)+path('M120 87L138 65','none',line,1.4)+camera(144,57,.59)+arrow('M190 87H235')+
     screen(302,93,path('M-37 22L-10 -9H12L37 22Z','#a0b0a5')+path('M0 19v-8M0 5v-5','none',paper,2)+circle(-29,-16,3,clay)+label(-7,-13,'REC',clay,10))+
     label(99,163,'内蔵カメラ')+label(302,163,'走行映像を記録');
@@ -160,8 +162,8 @@
     label(200,179,'車外からスマホやキーで入出庫');
   D.memory=()=>map()+path('M66 132H188V45H313','none',teal,4,dots)+overhead(92,132,.68)+pin(313,44)+label(297,84,'いつもの区画')+label(170,173,'覚えた経路をたどる',teal);
   function speedSign(x,y) { return circle(x,y,17,paper,clay,3.8)+label(x,y+5,'50',ink,15); }
-  function light(x,y) {
-    return group(x,y,1,rect(-20,-9,40,18,ink,8)+circle(-11,0,4,'#658277')+circle(0,0,4,'#829181')+circle(11,0,5,'#ff8767'));
+  function light(x,y,green=false) {
+    return group(x,y,1,rect(-20,-9,40,18,ink,8)+circle(-11,0,4.5,green?'#756961':'#ff8767')+circle(0,0,4,'#829181')+circle(11,0,4.5,green?'#78db9a':'#658277'));
   }
   function recognize(isLight) {
     return street()+sedan(14,119,.9)+path('M183 121V65','none',ink,3)+(isLight?light(183,57):speedSign(183,53))+
@@ -174,8 +176,8 @@
     circle(68,131,8,paper,teal,3)+pin(309,45)+label(72,168,'現在地')+label(310,81,'目的地');
   D.jam=()=>map()+path('M68 131H188','none',teal,7)+path('M188 131V45','none','#d49a32',7)+path('M188 45H313','none',clay,7)+label(112,161,'順調',teal)+label(223,96,'混雑','#815510')+label(249,30,'渋滞',clay);
   D.transparent=()=>rect(18,22,364,130,'#dde3d7',10)+path('M30 119L156 59L207 87L276 46','none','#a3aea0',7)+
-    `<g opacity=".48">${overhead(199,86,2.3)}</g>`+
-    path('M159 62L186 72L197 67L209 86L174 95L151 86Z','#c4ad8c',ink,1.4)+label(200,177,'過去の路面映像を合成し、車体の下を表示');
+    path('M159 62L186 72L197 67L209 86L174 95L151 86Z','#c4ad8c',ink,1.4)+
+    `<g opacity=".30">${overhead(199,86,2.3)}</g>`+label(82,47,'合成映像の例')+label(200,177,'過去の路面映像を合成し、車体の下を表示');
   D.handsoff=()=>path('M22 119Q32 81 52 66Q72 47 105 47Q142 47 162 69L179 97','none','#c0cec6',4)+
     rect(81,56,48,19,'#536c67',8)+path('M88 68q5 -10 11 0M111 68q5 -10 11 0','none','#d6e5d6',1.5)+
     steering(105,100,1.66)+arrow('M181 93H222')+dial(295,93,signal(0,0))+
@@ -230,22 +232,44 @@
   const cushion=(x,y,rx,ry)=>oval(x,y,rx,ry,'#ffbd79',clay)+path(`M${x-rx*.48} ${y+ry*.23}q${-rx*.16} ${-ry*.7} ${rx*.56} ${-ry*.84}`,'none','#fff2ca',2);
   D.centerbag=()=>interior()+[67,117].map(y=>group(216,y,1,
     rect(-6,-12,13,24,'#4f8079',6,ink)+oval(-3,0,7,6,'#d5a582',ink))).join('')+cushion(222,92,20,9)+label(200,178,'前席の間でふくらみ、乗員同士の接触を緩和');
-  D.sideBag=()=>interior()+cushion(220,47,21,7)+cushion(220,137,21,7)+label(200,178,'座席の外側から展開し、胸や腰を保護');
+  // Transverse cutaway: the continuous glass/door line separates the outside
+  // (left) from the seat and the deployment volume inside the vehicle (right).
+  function sideRestraint(curtain) {
+    const section =
+      path('M96 35Q127 16 172 16H293V22H172Q133 22 107 39Z','#98b7aa',ink,1.2)+
+      path('M102 38L83 107L88 109L107 38Z','#b8dce2','#527e89',1.2)+
+      path('M82 107L96 108L111 120L118 147H77Z','#a2b7ad',ink,1.4)+
+      rect(146,89,56,48,'#9db8a9',12,ink)+rect(143,132,64,15,'#829e91',6,ink)+
+      rect(163,45,24,29,'#91a99c',6,ink)+
+      path('M167 74Q155 76 152 88L148 113L155 118L162 99L160 131H188L186 99L193 118L200 113L193 86Q190 77 182 75Z','#518e83',ink,1.3)+
+      oval(175,60,13,16,'#daa683',ink);
+    const bag=curtain?
+      path('M113 33L126 29Q133 36 129 47Q125 60 123 80Q122 94 115 98Q108 99 106 88Q105 75 109 56Q113 43 113 33Z','#ffc387',clay,1.6)+
+      path('M118 39Q123 43 119 57T114 86','none','#dd8c54',1.4):
+      path('M151 92Q145 81 137 85Q125 91 125 106Q124 122 132 130Q139 137 149 130Q156 124 152 113Z','#ffc387',clay,1.6)+
+      path('M137 92Q129 104 133 117','none','#dd8c54',1.4);
+    return section+bag+label(40,57,'車外','#647b7b')+label(248,66,'車内',teal)+
+      path('M44 88H75L93 71','none','#527e89',1.3)+label(43,82,'窓ガラス')+
+      (curtain?path('M125 50L144 32H205','none',clay,1.2)+label(215,35,'天井脇から展開',clay,12,'start'):
+        path('M141 125L209 139H224','none',clay,1.2)+label(230,143,'座席の外側から展開',clay,12,'start'))+
+      label(200,174,curtain?'車内の断面：袋が窓と頭の間に下りる':'車内の断面：袋がドアと胸・腰の間でふくらむ');
+  }
+  D.sideBag=()=>sideRestraint(false);
   D.frontBag=()=>interior()+cushion(247,66,11,14)+path('M274 104Q262 100 253 102Q239 105 239 118Q239 131 253 133Q266 134 275 126Z','#ffbd79',clay,1.2)+label(200,178,'ハンドルとダッシュボードから前席の乗員を保護');
-  D.curtain=()=>sedan(15,145,2.46)+group(15,145,2.46,
-    path('M33 -33C43 -41 53 -46 63 -46.5C78 -48 88 -43 99 -34Q94 -32 89 -34Q82 -36 75 -33Q70 -31.5 64 -33Q58 -35 51 -33Q42 -31 33 -33Z','#ffc488',clay,.75)+
-    path('M51 -42q-2 3 -3 7M68 -45v9M83 -43l3 7','none','#cb8454',.65))+
-    label(200,177,'側面の窓に沿って下り、頭部を保護');
+  D.curtain=()=>sideRestraint(true);
   function legProtection(mode) {
-    const knee=mode!=='seat';
-    return rider(139,130,1.2,mode==='d')+(knee?path('M199 65Q212 60 247 62L274 67L282 117H222Q214 112 213 102L202 91Z','#ccd8cb',ink,1.6):path('M124 89L151 120L170 113','none',ink,3))+
+    return rider(139,130,1.2,mode==='d')+path('M199 65Q212 60 247 62L274 67L282 117H222Q214 112 213 102L202 91Z','#ccd8cb',ink,1.6)+
       (mode==='d'?sideSteering(180,79):'')+
-      (knee?path('M218 100Q225 110 219 126Q213 139 197 135Q181 131 181 116Q180 106 189 101Q199 96 210 99Z','#ffbd79',clay,1.4)+path('M187 117Q186 108 195 106','none','#fff2ca',2):cushion(158,125,24,9))+
-      label(205,28,knee?(mode==='p'?'助手席のダッシュボード下':mode==='d'?'運転席のハンドル下':'ひざの前（座席区分は不明）'):'後席の座面の前側',clay)+
-      label(202,177,knee?'脚が内装に当たる衝撃を緩和':'腰がベルトの下へ滑り込むのを抑える');
+      path('M218 100Q225 110 219 126Q213 139 197 135Q181 131 181 116Q180 106 189 101Q199 96 210 99Z','#ffbd79',clay,1.4)+path('M187 117Q186 108 195 106','none','#fff2ca',2)+
+      label(205,28,mode==='p'?'助手席のダッシュボード下':mode==='d'?'運転席のハンドル下':'ひざの前（座席区分は不明）',clay)+
+      label(202,177,'脚が内装に当たる衝撃を緩和');
   }
   D.knee=legProtection;
-  D.antisub=()=>legProtection('seat');
+  D.antisub=()=>rider(143,112,1.18)+
+    path('M123 112Q136 114 152 111Q171 106 180 108Q189 109 190 117V130H123Z','#c4d3c6',ink,1.3)+
+    path('M152 121Q152 115 161 113Q174 110 181 113Q187 117 184 124Q171 126 156 125Z','#ffc387',clay,1.3)+
+    path('M181 121H224L238 104','none',clay,1.4)+label(242,101,'座面の内部',clay,13,'start')+
+    path('M130 70L145 98L158 102','none',ink,3)+label(201,170,'座面の前側を持ち上げ、腰の滑り込みを抑える');
   D.pedestrian=()=>street()+sedan(17,119,1.27)+human(235,119,1.4)+path('M157 77q17 1 30 5','none',clay,4)+
     path('M178 80L237 27H300','none',clay,1.3)+label(302,23,'ボンネットの例',clay)+label(200,174,'歩行者に加わる衝撃を車体側で吸収');
   D.rcta=()=>bays()+overhead(177,103,.87,90)+arrow('M177 72V39',clay,true)+overhead(61,43,.79,0,false)+arrow('M97 43H145',clay)+signal(207,42,.75)+label(200,179,'バックで出るとき、左右から来る車を警告');
@@ -257,16 +281,19 @@
   D.avas=()=>soundScene(false);
   D.speaker=()=>soundScene(true);
   function fork(highway) {
-    return lanes()+path('M180 97Q239 96 284 54L354 -9','none','#dfe5db',43)+path('M197 117Q260 101 303 56L366 0','none',line,1.4)+
-      overhead(96,123,.93)+arrow('M138 123Q210 124 263 75L329 15')+
+    return rect(0,31,400,83,'#e1e6dd')+
+      path('M175 95C228 95 234 118 282 135L371 161','none','#e1e6dd',38)+
+      path('M0 31H400M0 114H176C220 114 231 136 277 153M270 114H400','none',line,1.5)+
+      path('M0 72H400','none','white',2.6,' stroke-dasharray="17 10"')+
+      overhead(95,94,.89)+arrow('M137 94H174C227 94 241 119 283 134L348 153')+
       label(204,179,highway?'高速道路で経路に沿って走行を支援':'分岐でランプへの進入・退出を支援');
   }
   D.ramp=()=>fork(false);
   D.hwnoa=()=>fork(true);
-  D.citynoa=()=>map()+overhead(93,132,.75)+arrow('M126 131H162Q188 131 188 106V50')+light(221,50)+label(186,176,'市街地の信号や交差点に対応する運転支援');
+  D.citynoa=()=>map()+overhead(93,132,.75)+arrow('M126 131H162Q188 131 188 106V50')+light(221,50,true)+label(186,176,'市街地の信号や交差点に対応する運転支援');
   D.otherRoad=()=>map()+pin(188,113)+rect(211,64,159,43,paper,7,line)+label(290,91,'道路の区分が不明')+label(200,177,'高速・市街地以外の区分も含む');
   D.trace=()=>map()+overhead(187,75,.78,-90)+arrow('M187 108Q187 130 163 130H79',teal,true)+label(198,172,'直前に前進した道を逆向きにたどる');
-  D.summon=()=>bays()+overhead(94,50,.8)+arrow('M131 50Q210 50 254 79L274 91')+human(307,114,.96)+phone(336,88)+label(200,179,'車外から呼び出し、車が利用者の近くへ移動');
+  D.summon=()=>bays()+overhead(94,50,.8)+arrow('M131 50H274')+human(316,74,.96)+phone(343,50)+label(200,179,'車外から呼び出し、車が利用者の近くへ移動');
   D.child=()=>interior()+circle(132,113,7,'#d79970',ink)+path('M127 119q7 -4 14 1l2 9h-20Z',teal,ink)+
     path('M131 102Q145 88 162 94','none',clay,2,dots)+signal(171,90,.65)+phone(371,94)+label(200,178,'施錠後に車内の子どもなどを検知して通知');
   D.startremind=()=>lanes()+overhead(91,122,1)+overhead(249,122,.98,0,false)+arrow('M293 122H350')+signal(90,73,.85)+

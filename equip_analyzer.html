@@ -133,6 +133,9 @@ h1{font-size:clamp(19px,3vw,26px);font-weight:900;letter-spacing:.01em;margin:4p
 .tip .tiprow i{width:11px;height:11px;border-radius:3px;flex-shrink:0}
 .tip .tiprow span{flex:1}
 .tip .tiprow b{font-family:var(--mono);color:#0f172a;font-weight:700}
+.tip .tipsep{border-top:1px solid var(--line);margin:5px 0 3px}
+.tip .tipnote{font-size:10.5px;color:var(--ink3);margin-top:4px;white-space:normal;max-width:260px}
+.tip .tiphint{font-size:10.5px;color:var(--ink3);margin-top:6px}
 .loadwrap{padding:60px 20px;text-align:center;color:var(--ink2)}
 .spinner{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--std);border-radius:50%;
   margin:0 auto 14px;animation:spin .8s linear infinite}
@@ -332,7 +335,7 @@ footer b{color:var(--ink2)}
   <span><i class="sw opt"></i>オプション設定（○：標準にはないが選択可）</span>
   <span id="baseLegend" style="display:none"><i class="sw base"></i>全メーカー平均（同じボディ・エネルギー条件の全車種）</span>
   <span id="sparkLegend" style="display:none">小さな折れ線＝月ごとの搭載率の推移（クリックで拡大。メーカー別の点線はTop100の車種だけで数えた月）</span>
-  <span style="color:var(--ink3)">各行右側に「全N中 標準X・OPY」を表示（N=分母の車種数）。「掲載」=その装備が仕様表に載っている車種数。バーをクリックで車種一覧。装備名の横の「図解」で説明と図を表示。</span>
+  <span style="color:var(--ink3)">各行右側に「全N中 標準X・OPY」を表示（N=分母の車種数）。「掲載」=その装備が仕様表に載っている車種数。バーにマウスを載せると内訳、クリックで車種一覧。装備名の横の「図解」で説明と図を表示。</span>
 </div>
 
 <div class="cattabs" id="cattabs"></div>
@@ -745,6 +748,30 @@ function binRow(r){
       <span class="counts">全<span class="ctot">${fmtN(r.denom)}</span>中 <span class="cstd">標準${fmtN(r.std)}</span>${optPart}${basePart}${hasBase?'':covTxt}</span></div>
   </div>`;
 }
+// ○×（ある/なし）の装備の内訳：ホバーで表示。車種一覧（openBin）と同じ分け方
+function binBreakdown(fi){
+  const W=c=>useUnits()?(c.u||0):1, b={full:0,part:0,opt:0,none:0,un:0};
+  curCars().forEach(c=>{ const w=W(c); if(!w) return;
+    const ns=d36(c.ns[fi]),no=d36(c.no[fi]),t=c.t||0,ch=c.s[fi],full=(c.fs&&c.fs[fi]==='1');
+    if(full||(ns>0&&ns>=t)) b.full+=w; else if(ns>0) b.part+=w; else if(no>0) b.opt+=w; else if(ch!=='0') b.none+=w; else b.un+=w; });
+  return b;
+}
+function binTip(r){
+  const b=binBreakdown(r.i), listedOnly=state.denom==='listed';
+  const den=b.full+b.part+b.opt+b.none+(listedOnly?0:b.un);
+  const fmt=n=>useUnits()?fmtUnits(n):Math.round(n)+'台', pct=n=>den?Math.round(n/den*100):0;
+  const row=(sw,lab,n)=>`<div class="tiprow"><i style="${sw}"></i><span>${lab}</span><b>${fmt(n)} (${pct(n)}%)</b></div>`;
+  let h=`<div class="tiptitle">${esc(r.f.item)}</div>`;
+  if(b.full) h+=row('background:var(--std2)','標準（全グレード）',b.full);
+  if(b.part) h+=row('background:var(--std);opacity:.6','標準（一部のグレード）',b.part);
+  if(b.opt)  h+=row('background:repeating-linear-gradient(45deg,var(--opt),var(--opt) 3px,#d97706 3px,#d97706 6px)','オプションのみ',b.opt);
+  if(b.none) h+=row('background:#cbd5e1','なし（仕様表に載っている）',b.none);
+  if(b.un&&!listedOnly) h+=row('background:#fff;border:1px dashed #94a3b8','仕様表に項目なし（未掲載）',b.un);
+  if(!den) h+=`<div class="tipnote">対象の車がありません</div>`;
+  if(r.base!=null) h+=`<div class="tipsep"></div><div class="tiprow"><i style="background:#0f172a;width:3px"></i><span>全メーカー平均（標準＋OP）</span><b>${Math.round(r.base)}%</b></div>`;
+  if(b.un&&listedOnly) h+=`<div class="tipnote">掲載車基準：仕様表に項目が無い ${fmt(b.un)} は分母に入れていません</div>`;
+  return h+`<div class="tiphint">クリックで車種の一覧</div>`;
+}
 function distRow(r){
   const K=r.f.cats.length, total=r.total||1;
   let seg='', tip=`<div class="tiptitle">${esc(r.f.item)}</div>`;
@@ -760,6 +787,7 @@ function distRow(r){
     tip+=`<div class="tiprow"><i style="background:#e2e8f0;border:1px solid var(--line)"></i><span>なし / 未掲載</span><b>${useUnits()?fmtUnits(none):none+'台'} (${Math.round(w)}%)</b></div>`;}
   const hasBase=r.base!=null;
   if(hasBase) tip+=`<div class="tiprow"><i style="background:#0f172a;width:3px"></i><span>全メーカー平均（あり）</span><b>${Math.round(r.base)}%</b></div>`;
+  tip+=`<div class="tiphint">クリックで車種の一覧</div>`;
   const baseMark=hasBase?`<i class="basemark" style="left:${Math.min(100,r.base).toFixed(1)}%"></i>`:'';
   return `<div class="frow distrow" data-di="${r.j}" role="button" tabindex="0" aria-label="${escAttr(r.f.item)}の分布内訳を表示">
     <div class="fname"><span class="fl"><span class="fnm" title="${escAttr(r.f.item)}">${esc(r.f.item)}</span><span class="distag">分布</span>${exLink(r.f,'d'+r.j)}</span>${originalName(r.f)}</div>
@@ -800,9 +828,9 @@ function renderSections({all}){
     if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}
   }));
   const tip=document.getElementById('tip');
-  host.querySelectorAll('.distrow .segbar').forEach(bar=>{
-    const tpl=bar.querySelector('template.tpl'); const thtml=tpl?tpl.innerHTML:'';
-    bar.addEventListener('mouseenter',()=>{tip.innerHTML=thtml;tip.style.display='block';});
+  const binById=new Map(all.filter(r=>r.kind==='bin').map(r=>[r.i,r]));
+  const hoverTip=(bar,html)=>{
+    bar.addEventListener('mouseenter',()=>{tip.innerHTML=html();tip.style.display='block';});
     bar.addEventListener('mousemove',e=>{
       const pad=14, w=tip.offsetWidth, h=tip.offsetHeight;
       let x=e.clientX+pad, y=e.clientY+pad;
@@ -811,6 +839,14 @@ function renderSections({all}){
       tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px';
     });
     bar.addEventListener('mouseleave',()=>{tip.style.display='none';});
+  };
+  host.querySelectorAll('.distrow .segbar').forEach(bar=>{
+    const tpl=bar.querySelector('template.tpl'); const thtml=tpl?tpl.innerHTML:'';
+    hoverTip(bar,()=>thtml);
+  });
+  host.querySelectorAll('.frow[data-bi] .track').forEach(bar=>{
+    const r=binById.get(+bar.closest('.frow').dataset.bi);
+    if(r) hoverTip(bar,()=>binTip(r));
   });
 }
 

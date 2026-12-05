@@ -14,42 +14,56 @@
   function arrow(d,color=teal,dashed=false) {
     return path(d,'none',color,3,(dashed?dots:'')+` marker-end="url(#${color===clay?'exRisk':'exMove'})"`);
   }
-  const defs='<defs>'+[[teal,'exMove'],[clay,'exRisk']].map(([c,id])=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" orient="auto" markerWidth="4" markerHeight="4">${path('M1 1L9 5L1 9Z',c)}</marker>`).join('')+'</defs>';
+  function finish(id, stops) {
+    return `<linearGradient id="${id}" x2="0%" y2="100%">${stops.map(([offset,color])=>`<stop offset="${offset}%" stop-color="${color}"/>`).join('')}</linearGradient>`;
+  }
+  const carFinishes=finish('exJade',[[0,'#c3e4d9'],[44,'#83bfaf'],[56,'#56a394'],[100,'#377b74']])+
+    finish('exSilver',[[0,'#e1e7e6'],[44,'#c0cccd'],[56,'#9fadaf'],[100,'#798a8d']])+
+    finish('exGlass',[[0,'#bdced0'],[50,'#819fa5'],[100,'#526e76']]);
+  const defs='<defs>'+carFinishes+[[teal,'exMove'],[clay,'exRisk']].map(([c,id])=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" orient="auto" markerWidth="4" markerHeight="4">${path('M1 1L9 5L1 9Z',c)}</marker>`).join('')+'</defs>';
   function signal(x,y,s=1) {
     return group(x,y,s,path('M0 -12L13 10H-13Z',clay,paper,1.6)+path('M0 -4v6','none','white',2.4)+circle(0,6,1.4,'white'));
   }
   function waves(x,y,s=1,a=0) {
     return group(x,y,s,path('M3 -6Q9 0 3 6M8 -13Q20 0 8 13M14 -20Q31 0 14 20','none',clay,2.5),a);
   }
-  function wheel(x,y,r=12) {
-    return circle(x,y,r,ink)+circle(x,y,r*.62,'#91a6a3')+circle(x,y,r*.32,paper);
+  // Orthographic side view. The lower body contour includes both wheel openings.
+  const sideWindows='M32 -33C41 -40 50 -46 62 -47C76 -49 86 -45 101 -33C81 -32 56 -31 32 -32Z';
+  function roadWheel(x) {
+    const spokes=Array.from({length:5},(_,i)=>group(0,0,1,
+      path('M-.9 -1.2L-1.5 -6.1L.6 -6.4L1.4 -1.6Z','#c8d2d2'),i*72)).join('');
+    return group(x,-10.5,1,circle(0,0,10.5,'#253539')+circle(0,0,7.2,'#66797d')+
+      circle(0,0,5.9,'#455a60')+spokes+circle(0,0,1.7,'#d2dbd8'));
   }
-  // Three-quarter front view. Individual panels, glazing and wheel arches remain visible at phone size.
   function sedan(x,y,s=1,own=true) {
-    const body=own?'#42a796':'#aab6b7', shade=own?'#187a72':'#78888e', light=own?'#b9dfc9':'#d8dfda';
-    return group(x,y,s,oval(72,2,71,8,'#d8ded4')+
-      path('M3 -19L7 -39L23 -45L43 -65Q49 -71 80 -70L96 -66L117 -48L136 -40Q144 -36 145 -24L142 -15L126 -9L111 -9L20 -6L5 -13Z',body,ink,1.7)+
-      path('M25 -45L45 -63Q50 -68 74 -67L89 -64L103 -48L84 -42Z',glass,ink,1.2)+
-      path('M47 -63L43 -46M71 -66L78 -44','none',ink,3)+
-      path('M91 -64L99 -61L115 -48L105 -48Z','#e5f1e8',ink,1)+
-      path('M85 -41L116 -47L136 -39L111 -32Z',light,ink,.9)+
-      path('M110 -32L140 -39L145 -25L141 -16L111 -9Z',shade,ink,1.1)+
-      path('M114 -29L124 -31L123 -27L114 -24ZM133 -34L140 -35L139 -32L133 -30Z','#fff6c9')+
-      path('M116 -18L137 -24','none',ink,2.6)+path('M6 -28L12 -28','none','#ffe1b1',2.6)+
-      path('M40 -42L37 -18L76 -19L80 -42M44 -37h6M81 -37h5','none',ink,1)+
-      path('M8 -18Q12 -26 23 -26Q33 -27 39 -18M81 -21Q88 -31 99 -30Q109 -30 112 -22','none',light,1.6)+
-      path('M41 -14L78 -16','none',shade,3)+path('M22 -43L77 -40','none',light,1.2)+
-      path('M78 -44l-1 -5l7 -1l4 4l-3 3Z',shade,ink,.8)+
-      wheel(27,-10,11)+wheel(98,-13,12));
+    const paint=own?'url(#exJade)':'url(#exSilver)', trim=own?'#497e79':'#768689';
+    return group(x,y,s,oval(73,.6,70,2.8,'#d3d9d2')+
+      path('M15 -9Q15 -25 29 -25Q43 -25 43 -8H102Q102 -25 116 -25Q131 -25 130 -9Z','#39494a')+
+      roadWheel(29)+roadWheel(116)+
+      path('M3 -15C2 -19 3 -23 5 -26L6 -31Q6 -33 9 -33L21 -34C29 -35 35 -41 46 -46C55 -50 65 -51 74 -50C85 -50 94 -45 107 -35C117 -33 130 -32 137 -29Q143 -26 144 -20L145 -16Q145 -10 140 -9L129 -8C129 -17 125 -23 117 -23C109 -24 103 -18 103 -10L103 -8H42C42 -17 37 -23 29 -23C21 -23 16 -17 16 -9L8 -10Q3 -11 3 -15Z',paint,ink,1.15)+
+      path(sideWindows,'url(#exGlass)','#344e54',1.15)+
+      path('M66 -47L63 -32','none','#334d53',2.1)+path('M44 -41L42 -33','none','#465e62',1)+
+      path('M35 -30Q32 -27 34 -24Q40 -20 42 -14M63 -30Q61 -23 62 -14M101 -31Q100 -24 98 -18Q97 -14 94 -13H44','none',trim,.72)+
+      path('M44 -28h4M69 -28h4','none','#36585a',1.2)+
+      path('M13 -28Q55 -31 92 -30Q116 -30 131 -27','none','#e1eee5',.8)+
+      path('M7 -30l9 .3q-3 3 -10 3Z','#aa564a')+
+      path('M128 -28q8 0 12 4l-10 -1Z','#fff2cf','#637777',.55)+
+      path('M136 -15l7 -1M47 -10h48','none',trim,1.4)+
+      path('M96 -32q-2 -4 1 -5q4 -1 6 2q0 3 -7 3Z',paint,ink,.8));
   }
   function overhead(x,y,s=1,a=0,own=true) {
-    const body=own?'#5db2a2':'#adb9bb';
-    return group(x,y,s,oval(0,2,37,17,'#c8d1c9')+
-      path('M-34 -9Q-34 -15 -25 -15L13 -16Q29 -16 34 -10Q39 0 34 10Q29 16 13 16L-25 15Q-34 15 -34 9Z',body,ink,1.4)+
-      path('M-24 -10L-16 -13L9 -13Q17 -12 21 -8V8Q17 12 9 13H-16L-24 10Z',ink)+
-      path('M-16 -10Q-5 -13 8 -10Q12 0 8 10Q-5 13 -16 10Q-19 0 -16 -10Z',own?'#abd9c6':'#d5dcda')+
-      path('M11 -11L18 -8L19 8L11 11Z',glass)+path('M26 -12L31 -10M26 12L31 10','none','#fff9cf',2)+
-      path('M7 -15l3 -4M7 15l3 4','none',ink,2.4),a);
+    const paint=own?'url(#exJade)':'url(#exSilver)', roof=own?'#a3d0bd':'#cdd7d5';
+    return group(x,y,s,
+      path('M-35 0C-35 -9 -33 -13 -26 -14.5C-13 -16.3 9 -16.3 22 -15C31 -14 36 -11 36 0C36 11 31 14 22 15C9 16.3 -13 16.3 -26 14.5C-33 13 -35 9 -35 0Z',paint,ink,1.1)+
+      path('M-26 0Q-26 -7 -23 -10C-14 -14 0 -14 11 -12Q18 -11 20 -8Q22 0 20 8Q18 11 11 12C0 14 -14 14 -23 10Q-26 7 -26 0Z','url(#exGlass)','#455b61',.85)+
+      path('M-17 -9Q-7 -12 6 -10Q10 -8 10 0Q10 8 6 10Q-7 12 -17 9Q-20 0 -17 -9Z',roof,ink,.6)+
+      path('M10 -10Q16 -9 19 -7Q21 0 19 7Q15 9 10 10Q13 0 10 -10Z','#92afb4')+
+      path('M-23 -8L-19 -9Q-21 0 -19 9L-23 8Q-25 0 -23 -8Z','#77949a')+
+      path('M-4 -13l1 2M-4 13l1 -2','none','#41575b',1.4)+
+      path('M21 -10Q28 -10 31 -7M21 10Q28 10 31 7','none',roof,.9)+
+      path('M27 -13Q32 -12 34 -7M27 13Q32 12 34 7','none','#fff0cc',1.6)+
+      path('M-32 -10l-1 5M-32 10l-1 -5','none','#9e5b50',1.3)+
+      path('M9 -14q0 -4 4 -4q2 1 -1 4ZM9 14q0 4 4 4q2 -1 -1 -4Z',roof,ink,.7),a);
   }
   function human(x,y,s=1) {
     return group(x,y,s,circle(0,-40,6,'#ce946e',ink,1)+path('M-2 -32L4 -30L6 -16H-5Z','#df9764',ink,1.4)+
@@ -81,7 +95,7 @@
   const D={};
   D.front=mode=>street()+sedan(24,119,1)+sedan(254,119,.82,false)+
     path('M177 99H250M177 94v10M250 94v10','none',clay,2)+label(214,84,'車間が縮む',clay)+
-    (mode==='aeb'?path('M29 91h8','none','#d33e27',4)+path('M23 87l-5 -3M22 92h-6M23 97l-5 3','none',clay,1.7)+label(91,172,'自車が自動で減速',teal):signal(93,32,.9)+label(91,172,'運転者に警告',clay))+label(311,172,'先行車');
+    (mode==='aeb'?path('M30 89l9 1','none','#d33e27',4)+path('M24 87l-4 -3M24 91h-5M24 95l-4 3','none',clay,1.7)+label(91,172,'自車が自動で減速',teal):signal(93,32,.9)+label(91,172,'運転者に警告',clay))+label(311,172,'先行車');
   function lane(mode) {
     const turn=mode==='lanechange', center=mode==='center';
     return lanes()+overhead(90,center?124:turn?126:108,1.1,center||turn?0:-9)+
@@ -130,11 +144,11 @@
         path('M0 -4l4 2v5l-4 2Z','#425b59',ink),22));
   }
   D.fatigue=()=>rider(111,128,1.16)+cabinCam(208,46)+signal(285,83)+label(125,168,'眠気の兆候を検知')+label(287,130,'休憩を促す',clay);
-  D.ecall=()=>sedan(24,123,1)+path('M90 57L74 35','none',line,1.3)+
+  D.ecall=()=>sedan(24,123,1)+path('M90 75L74 35','none',line,1.3)+
     rect(44,13,59,25,ink,7)+label(74,31,'SOS',paper,15)+arrow('M177 85Q208 57 247 83')+
     rect(263,66,83,62,'#cadace',5,ink)+rect(293,96,22,32,teal,3)+
     path('M297 77h14m-7 -7v14','none',teal,3)+label(101,157,'車内のSOSボタン')+label(306,157,'救援センター');
-  D.dashcam=()=>sedan(13,126,1.12)+camera(125,49,.6)+arrow('M190 87H235')+
+  D.dashcam=()=>sedan(13,126,1.12)+path('M120 87L138 65','none',line,1.4)+camera(144,57,.59)+arrow('M190 87H235')+
     screen(302,93,path('M-37 22L-10 -9H12L37 22Z','#a0b0a5')+path('M0 19v-8M0 5v-5','none',paper,2)+circle(-29,-16,3,clay)+label(-7,-13,'REC',clay,10))+
     label(99,163,'内蔵カメラ')+label(302,163,'走行映像を記録');
   D.sentry=()=>oval(130,101,102,49,'#deebdf',teal)+sedan(65,119,.88)+human(55,112,.7)+
@@ -188,10 +202,12 @@
     label(123,152,'急いで踏む')+label(272,152,'制動力を上乗せ',teal);
   D.tcs=()=>tire(91,97,31)+path('M40 135q16 -9 33 0t33 0t33 0','none','#5894a1',3)+
     arrow('M142 90H201')+sedan(218,124,.96)+label(92,168,'駆動輪が空転',clay)+label(290,168,'駆動力を調整',teal);
-  D.rollover=()=>group(109,114,1,path('M-39 -12L-35 -27L-29 -48Q-26 -55 -17 -56H18Q27 -55 30 -47L36 -28L39 -17V-4Q37 1 30 1H-29Q-38 0 -39 -4Z','#7dc4af',ink,2)+
-    path('M-26 -48Q0 -54 24 -48L29 -27H-29Z',glass,ink)+rect(-36,-3,12,13,ink,3)+rect(23,-3,12,13,ink,3)+
-    path('M-33 -22l14 3M33 -22l-14 3','none','#fff2bd',3)+
-    path('M-17 -10Q0 -7 17 -10','none',ink,3),-13)+
+  D.rollover=()=>group(109,114,1,
+    rect(-34,-9,11,19,ink,4)+rect(23,-9,11,19,ink,4)+
+    path('M-38 -14Q-39 -24 -34 -31C-29 -39 -28 -48 -22 -52Q-15 -57 0 -57Q15 -57 22 -52C28 -48 29 -39 34 -31Q39 -24 38 -14L37 -5Q36 0 29 0Q0 2 -29 0Q-36 0 -37 -5Z','url(#exJade)',ink,1.5)+
+    path('M-29 -32Q-26 -44 -21 -49Q-13 -54 0 -54Q13 -54 21 -49Q26 -44 29 -32Q0 -35 -29 -32Z','url(#exGlass)',ink,1)+
+    path('M-34 -24Q-26 -23 -17 -18Q-26 -18 -33 -20ZM34 -24Q26 -23 17 -18Q26 -18 33 -20Z','#fff0c9')+
+    path('M-21 -10Q0 -6 21 -10Q18 -4 11 -4H-11Q-18 -4 -21 -10Z','#405d60'),-13)+
     path('M42 131H174','none',line,2)+arrow('M178 93H221')+dial(292,93,label(0,6,'制動',teal,19))+
     label(102,167,'横転の兆候')+label(290,167,'車体の傾きを抑制');
   D.isofix=()=>seat(112,125,1.35)+path('M94 104h17v10H94Z','none',clay,3)+
@@ -216,9 +232,9 @@
     rect(-6,-12,13,24,'#4f8079',6,ink)+oval(-3,0,7,6,'#d5a582',ink))).join('')+cushion(222,92,20,9)+label(200,178,'前席の間でふくらみ、乗員同士の接触を緩和');
   D.sideBag=()=>interior()+cushion(220,47,21,7)+cushion(220,137,21,7)+label(200,178,'座席の外側から展開し、胸や腰を保護');
   D.frontBag=()=>interior()+cushion(247,66,11,14)+path('M274 104Q262 100 253 102Q239 105 239 118Q239 131 253 133Q266 134 275 126Z','#ffbd79',clay,1.2)+label(200,178,'ハンドルとダッシュボードから前席の乗員を保護');
-  D.curtain=()=>sedan(25,142,2.02)+group(25,142,2.02,
-    path('M24 -45L45 -63Q52 -68 74 -67L88 -64L102 -49L93 -48Q87 -51 79 -48Q72 -45 64 -48Q56 -50 49 -47Q42 -44 36 -46Z','#ffbf82',clay,.9)+
-    path('M48 -61l-3 11M67 -64v12M83 -61l4 9','none','#d6864e',.9))+
+  D.curtain=()=>sedan(15,145,2.46)+group(15,145,2.46,
+    path('M33 -33C43 -41 53 -46 63 -46.5C78 -48 88 -43 99 -34Q94 -32 89 -34Q82 -36 75 -33Q70 -31.5 64 -33Q58 -35 51 -33Q42 -31 33 -33Z','#ffc488',clay,.75)+
+    path('M51 -42q-2 3 -3 7M68 -45v9M83 -43l3 7','none','#cb8454',.65))+
     label(200,177,'側面の窓に沿って下り、頭部を保護');
   function legProtection(mode) {
     const knee=mode!=='seat';
@@ -230,8 +246,8 @@
   }
   D.knee=legProtection;
   D.antisub=()=>legProtection('seat');
-  D.pedestrian=()=>street()+sedan(17,119,1.27)+human(235,119,1.4)+path('M153 72l31 -10','none',clay,4)+
-    path('M178 62L237 27H300','none',clay,1.3)+label(302,23,'ボンネットの例',clay)+label(200,174,'歩行者に加わる衝撃を車体側で吸収');
+  D.pedestrian=()=>street()+sedan(17,119,1.27)+human(235,119,1.4)+path('M157 77q17 1 30 5','none',clay,4)+
+    path('M178 80L237 27H300','none',clay,1.3)+label(302,23,'ボンネットの例',clay)+label(200,174,'歩行者に加わる衝撃を車体側で吸収');
   D.rcta=()=>bays()+overhead(177,103,.87,90)+arrow('M177 72V39',clay,true)+overhead(61,43,.79,0,false)+arrow('M97 43H145',clay)+signal(207,42,.75)+label(200,179,'バックで出るとき、左右から来る車を警告');
   function soundScene(speaker) {
     return street()+sedan(21,120,1.08)+waves(198,96,1.05)+

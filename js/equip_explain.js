@@ -1,561 +1,277 @@
-/*
- * 装備の図解（equip_analyzer.html 用）
- *
- * - 各装備の「日本語の一言説明」と「簡単な図（SVG）」を返す。
- * - キーは装備の原語（汽车之家の項目名 = equip データの f.zh）。日本語名を直しても図解は外れない。
- * - 図はこのファイルのコードで描く（画像ファイルは使わない）。色は画面の配色に合わせている。
- * - 追加するときは E に { t:'説明', n:'補足（任意）', cats:{区分名:'説明'}（分布の項目だけ）, d:描く関数 } を足す。
- *   図は 360×180 の座標で描く。車は右向き（上から見た図では、上側が車の左＝運転席側）。
- * - 読み込み後に document へ 'equip-explain-ready' を送る（画面側はそれを受けて「図解」ボタンを出す）。
- */
+// Illustrations for the equipment analyzer. All scenes use the same 400 × 188 artboard.
 (function () {
   'use strict';
-  const W = 360, H = 180;
-  const C = {
-    ownF: '#dbeafe', ownS: '#2563eb', ownG: '#93c5fd',
-    othF: '#f1f5f9', othS: '#64748b', othG: '#cbd5e1',
-    road: '#e6eaf0', edge: '#94a3b8',
-    sense: '#f59e0b', alert: '#ef4444', act: '#2563eb', ok: '#10b981',
-    ink: '#334155', ink2: '#64748b', ppl: '#475569', body: '#94a3b8',
-    bagF: '#fde68a', bagS: '#d97706', laser: '#8b5cf6', radar: '#0ea5e9', tire: '#334155',
+  const ink='#193b42', teal='#08796f', mint='#94d3bf', clay='#b44727', orange='#f59a5a';
+  const paper='#fbfaf4', line='#aebfb9', glass='#a9d1cb';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const path=(d,fill='none',stroke='none',w=1,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`;
+  const rect=(x,y,w,h,fill,r=0,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
+  const circle=(x,y,r,fill,stroke='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const oval=(x,y,rx,ry,fill,stroke='none')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}"/>`;
+  const group=(x,y,s,art,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${art}</g>`;
+  const label=(x,y,s,color=ink,size=13,anchor='middle')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="650" fill="${color}" text-anchor="${anchor}">${esc(s)}</text>`;
+  const dots=' stroke-dasharray="5 5"';
+  function arrow(d,color=teal,dashed=false) {
+    return path(d,'none',color,3,(dashed?dots:'')+` marker-end="url(#${color===clay?'exRisk':'exMove'})"`);
+  }
+  const defs='<defs>'+[[teal,'exMove'],[clay,'exRisk']].map(([c,id])=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" orient="auto" markerWidth="4" markerHeight="4">${path('M1 1L9 5L1 9Z',c)}</marker>`).join('')+'</defs>';
+  function signal(x,y,s=1) {
+    return group(x,y,s,path('M0 -12L13 10H-13Z',clay,paper,1.6)+path('M0 -4v6','none','white',2.4)+circle(0,6,1.4,'white'));
+  }
+  function waves(x,y,s=1,a=0) {
+    return group(x,y,s,path('M3 -6Q9 0 3 6M8 -13Q20 0 8 13M14 -20Q31 0 14 20','none',clay,2.5),a);
+  }
+  function wheel(x,y,r=12) {
+    return circle(x,y,r,ink)+circle(x,y,r*.62,'#91a6a3')+circle(x,y,r*.32,paper);
+  }
+  // Three-quarter front view. Individual panels, glazing and wheel arches remain visible at phone size.
+  function sedan(x,y,s=1,own=true) {
+    const body=own?'#42a796':'#aab6b7', shade=own?'#187a72':'#78888e', light=own?'#b9dfc9':'#d8dfda';
+    return group(x,y,s,oval(72,2,71,8,'#d8ded4')+
+      path('M3 -19L7 -39L23 -45L43 -65Q49 -71 80 -70L96 -66L117 -48L136 -40Q144 -36 145 -24L142 -15L126 -9L111 -9L20 -6L5 -13Z',body,ink,1.7)+
+      path('M25 -45L45 -63Q50 -68 74 -67L89 -64L103 -48L84 -42Z',glass,ink,1.2)+
+      path('M47 -63L43 -46M71 -66L78 -44','none',ink,3)+
+      path('M91 -64L99 -61L115 -48L105 -48Z','#e5f1e8',ink,1)+
+      path('M85 -41L116 -47L136 -39L111 -32Z',light,ink,.9)+
+      path('M110 -32L140 -39L145 -25L141 -16L111 -9Z',shade,ink,1.1)+
+      path('M114 -29L124 -31L123 -27L114 -24ZM133 -34L140 -35L139 -32L133 -30Z','#fff6c9')+
+      path('M116 -18L137 -24','none',ink,2.6)+path('M6 -28L12 -28','none','#ffe1b1',2.6)+
+      path('M40 -42L37 -18L76 -19L80 -42M44 -37h6M81 -37h5','none',ink,1)+
+      path('M8 -18Q12 -26 23 -26Q33 -27 39 -18M81 -21Q88 -31 99 -30Q109 -30 112 -22','none',light,1.6)+
+      path('M41 -14L78 -16','none',shade,3)+path('M22 -43L77 -40','none',light,1.2)+
+      path('M78 -44l-1 -5l7 -1l4 4l-3 3Z',shade,ink,.8)+
+      wheel(27,-10,11)+wheel(98,-13,12));
+  }
+  function overhead(x,y,s=1,a=0,own=true) {
+    const body=own?'#5db2a2':'#adb9bb';
+    return group(x,y,s,oval(0,2,37,17,'#c8d1c9')+
+      path('M-34 -9Q-34 -15 -25 -15L13 -16Q29 -16 34 -10Q39 0 34 10Q29 16 13 16L-25 15Q-34 15 -34 9Z',body,ink,1.4)+
+      path('M-24 -10L-16 -13L9 -13Q17 -12 21 -8V8Q17 12 9 13H-16L-24 10Z',ink)+
+      path('M-16 -10Q-5 -13 8 -10Q12 0 8 10Q-5 13 -16 10Q-19 0 -16 -10Z',own?'#abd9c6':'#d5dcda')+
+      path('M11 -11L18 -8L19 8L11 11Z',glass)+path('M26 -12L31 -10M26 12L31 10','none','#fff9cf',2)+
+      path('M7 -15l3 -4M7 15l3 4','none',ink,2.4),a);
+  }
+  function human(x,y,s=1) {
+    return group(x,y,s,circle(0,-40,6,'#ce946e',ink,1)+path('M-2 -32L4 -30L6 -16H-5Z','#df9764',ink,1.4)+
+      path('M-2 -16L-5 -7L-10 0M3 -16L7 -9L10 0M3 -29L8 -21L13 -19M-2 -29L-8 -20','none',ink,3.4));
+  }
+  function bicycle(x,y) {
+    return group(x,y,.88,circle(-14,-9,10,paper,ink,2)+circle(15,-9,10,paper,ink,2)+
+      path('M-14 -9L-4 -24L3 -9H-14M3 -9L11 -24L15 -9','none',teal,2.5)+
+      circle(2,-45,5,'#d59a70',ink)+path('M0 -38L-7 -27L1 -22L-3 -12M0 -37L5 -29L12 -27','none',ink,4));
+  }
+  function street() {
+    return path('M0 120H400V150H0Z','#e1e5dc')+path('M0 120H400','none',line,1.5)+path('M0 144H400','none','white',2,' stroke-dasharray="30 22"');
+  }
+  function lanes() {
+    return rect(0,38,400,119,'#e1e6dd')+path('M0 41H400M0 154H400','none',line,1.5)+path('M0 97H400','none','white',3,' stroke-dasharray="18 11"');
+  }
+  function dial(x,y,inside) {
+    return rect(x-43,y-28,86,56,ink,12)+rect(x-37,y-22,74,44,'#edf3df',8)+group(x,y,1,inside);
+  }
+  const camera=(x,y,s=1)=>group(x,y,s,rect(-21,-12,42,25,ink,6)+path('M-12 -11l4 -6h12l5 6',ink)+circle(0,0,9,glass)+circle(0,0,5,teal)+circle(-2,-2,1.7,'white'));
+  const phone=(x,y)=>group(x,y,1,rect(-13,-23,26,46,ink,5)+rect(-10,-18,20,32,'#d2eada',3)+circle(0,18,1.5,'white')+path('M-5 -1l4 4l7 -9','none',teal,2));
+  const pin=(x,y)=>group(x,y,1,path('M0 0Q-12 -12 -10 -19A10 10 0 1 1 10 -19Q12 -12 0 0Z',clay)+circle(0,-18,3.6,paper));
+  const tree=(x,y)=>group(x,y,1,path('M0 0v-20','none','#65827a',2)+oval(0,-23,9,15,'#c0d6bb'));
+  const map=()=>rect(0,0,400,188,'#e7ecdd')+path('M-10 44H410M-10 130H410M68 -10V198M188 -10V198M315 -10V198','none',paper,17)+tree(33,97)+tree(345,97)+tree(240,167);
+  const D={};
+  D.front=mode=>street()+sedan(24,119,1)+sedan(254,119,.82,false)+
+    path('M177 99H250M177 94v10M250 94v10','none',clay,2)+label(214,84,'車間が縮む',clay)+
+    (mode==='aeb'?path('M22 103h-10M21 110H6','none',clay,2.5)+label(91,172,'自車が自動で減速',teal):signal(93,32,.9)+label(91,172,'運転者に警告',clay))+label(311,172,'先行車');
+  function lane(mode) {
+    const turn=mode==='lanechange', center=mode==='center';
+    return lanes()+overhead(90,center?124:turn?126:108,1.1,center||turn?0:-9)+
+      (center?arrow('M143 124H335'):turn?arrow('M140 125C210 125 207 66 276 66H342'):
+        mode==='ldw'?arrow('M143 99L285 71',clay,true)+signal(310,63):
+        arrow('M143 99C198 87 215 124 275 124H335'))+
+      label(200,23,center?'車線の中央を走行':turn?'隣の車線へ移動':'車線の境界に接近')+
+      label(200,178,center?'中央を保つように操舵を続ける':turn?'周囲を確認して車線変更を支援':mode==='ldw'?'逸脱の可能性を運転者に知らせる':'車線の内側へ操舵を補助',mode==='ldw'?clay:teal);
+  }
+  for(const key of ['ldw','lka','center','lanechange']) D[key]=()=>lane(key);
+  D.bsd=()=>lanes()+path('M241 103L100 42H205Z','#f8d7af',clay,1)+overhead(242,121,1.12)+overhead(147,68,.95,0,false)+signal(240,89,.7)+label(153,24,'斜め後ろの死角',clay)+label(248,179,'ミラーに警告');
+  D.rear=()=>lanes()+overhead(256,119,1.12)+overhead(88,119,1,0,false)+arrow('M130 119H193',clay)+waves(216,117,.7,180)+label(88,24,'後続車が急接近',clay)+label(255,179,'ハザードで後続車に警告');
+  D.dow=()=>lanes()+overhead(230,124,1.1)+path('M238 107l-18 -26','none',teal,5)+bicycle(115,86)+arrow('M145 68H201',clay,true)+signal(246,65)+label(193,178,'ドアを開ける側に自転車が接近');
+  function screen(x,y,art) {
+    return group(x,y,1,rect(-48,-33,96,66,ink,9)+rect(-42,-27,84,54,'#e6efdd',5)+art+path('M-11 39H11M0 33v6','none',ink,2));
+  }
+  function cabinCam(x,y) { return camera(x,y,.64)+path(`M${x-12} ${y+8}l-89 14l5 13Z`,'#d3e8d6'); }
+  function seat(x,y,s=1) {
+    return group(x,y,s,rect(-34,-72,17,19,'#617b76',6)+
+      path('M-32 -50Q-31 -57 -22 -52L-7 -10H29Q37 -9 37 0V6H-20Z','#93aaa0',ink,1.6)+
+      path('M-18 9H30M-11 6v6M23 6v6','none',ink,2.5));
+  }
+  function rider(x,y,s=1) {
+    return group(x,y,s,seat(0,0)+circle(-10,-59,10,'#daa179',ink,1.4)+
+      path('M-12 -47Q-4 -49 0 -41L11 -16L3 -9L-6 -15L-15 -41Z','#418f84',ink,1.6)+
+      path('M5 -12L34 -13L45 17L54 18','none',ink,8)+path('M-4 -40L10 -27L29 -33','none','#c58b65',5));
+  }
+  function steering(x,y,s=1) {
+    return group(x,y,s,circle(0,0,21,'none',ink,4)+circle(0,0,6,teal)+path('M-18 -6L0 1L18 -6M0 3v15','none',ink,3.4));
+  }
+  D.fatigue=()=>rider(111,128,1.16)+cabinCam(208,46)+signal(285,83)+label(125,168,'眠気の兆候を検知')+label(287,130,'休憩を促す',clay);
+  D.ecall=()=>sedan(24,123,1)+arrow('M177 85Q208 57 247 83')+
+    rect(263,66,83,62,'#cadace',5,ink)+rect(293,96,22,32,teal,3)+
+    path('M297 77h14m-7 -7v14','none',teal,3)+label(101,157,'車内のSOSボタン')+label(306,157,'救援センター');
+  D.dashcam=()=>sedan(13,126,1.12)+camera(125,49,.6)+arrow('M190 87H235')+
+    screen(302,93,path('M-37 22L-10 -9H12L37 22Z','#a0b0a5')+path('M0 19v-8M0 5v-5','none',paper,2)+circle(-29,-16,3,clay)+label(-7,-13,'REC',clay,10))+
+    label(99,163,'内蔵カメラ')+label(302,163,'走行映像を記録');
+  D.sentry=()=>oval(130,101,102,49,'#deebdf',teal)+sedan(65,119,.88)+human(55,112,.7)+
+    arrow('M239 94H279')+phone(317,94)+label(131,168,'駐車中の接近を検知')+label(319,168,'録画・通知');
+  const bays=()=>rect(12,17,376,140,'#e0e6dd',10)+path('M21 80H379M35 80v64h83V80M135 80v64h83V80M235 80v64h83V80','none',paper,3);
+  D.apa=()=>bays()+overhead(76,51,.82)+overhead(77,112,.72,90,false)+overhead(279,112,.72,90,false)+
+    arrow('M114 51H145Q177 51 177 81V112')+label(200,179,'空き区画を見つけ、駐車操作を支援');
+  D.rpa=()=>bays()+overhead(178,89,.88,90)+arrow('M177 128v13')+human(311,65,.8)+phone(338,44)+
+    label(200,179,'車外からスマホやキーで入出庫');
+  D.memory=()=>map()+path('M66 132H188V45H313','none',teal,4,dots)+overhead(92,132,.68)+pin(313,44)+label(297,84,'いつもの区画')+label(170,173,'覚えた経路をたどる',teal);
+  function speedSign(x,y) { return circle(x,y,17,paper,clay,3.8)+label(x,y+5,'50',ink,15); }
+  function light(x,y) {
+    return group(x,y,1,rect(-20,-9,40,18,ink,8)+circle(-11,0,4,'#658277')+circle(0,0,4,'#829181')+circle(11,0,5,'#ff8767'));
+  }
+  function recognize(isLight) {
+    return street()+sedan(14,119,.9)+path('M183 121V65','none',ink,3)+(isLight?light(183,57):speedSign(183,53))+
+      arrow('M209 77Q225 56 245 66')+screen(305,83,isLight?light(0,0):speedSign(0,0))+
+      label(108,168,isLight?'交差点の信号を認識':'道路の標識を認識')+label(306,168,'車内に表示');
+  }
+  D.tsr=()=>recognize(false);
+  D.tlr=()=>recognize(true);
+  D.nav=()=>map()+arrow('M68 131H166Q188 131 188 109V63Q188 45 207 45H287')+
+    circle(68,131,8,paper,teal,3)+pin(309,45)+label(72,168,'現在地')+label(310,81,'目的地');
+  D.jam=()=>map()+path('M68 131H188','none',teal,7)+path('M188 131V45','none','#d49a32',7)+path('M188 45H313','none',clay,7)+label(112,161,'順調',teal)+label(223,96,'混雑','#815510')+label(249,30,'渋滞',clay);
+  D.transparent=()=>rect(18,22,364,130,'#dde3d7',10)+path('M30 119L156 59L207 87L276 46','none','#a3aea0',7)+
+    `<g opacity=".48">${overhead(199,86,2.3)}</g>`+
+    path('M159 62L186 72L197 67L209 86L174 95L151 86Z','#c4ad8c',ink,1.4)+label(200,177,'過去の路面映像を合成し、車体の下を表示');
+  D.handsoff=()=>steering(105,92,1.65)+path('M61 133l-12 9M149 133l12 9','none',clay,3)+arrow('M174 93H222')+dial(295,93,signal(0,0))+
+    label(105,172,'手を離した状態')+label(295,172,'握り直すよう警告',clay);
+  function tire(x,y,r=28) { return wheel(x,y,r)+path(`M${x-r*.42} ${y-r*.56}l${r*.33} ${r*.38}`,'none',paper,3); }
+  D.esc=()=>lanes()+overhead(98,123,1.05,-12)+arrow('M145 115Q204 101 255 56',clay,true)+arrow('M148 124Q222 120 313 125')+
+    label(282,32,'横滑りの方向',clay)+label(202,178,'各輪の制動で車の向きを整える',teal);
+  D.abs=()=>tire(77,91,35)+tire(202,91,35)+tire(327,91,35)+
+    arrow('M119 90H147')+arrow('M244 90H272')+
+    label(77,152,'強く制動')+label(202,152,'制動を緩める',teal)+label(327,152,'再び制動')+
+    path('M321 47Q201 12 84 47','none',teal,2,dots)+label(202,18,'繰り返す',teal);
+  D.ebd=()=>overhead(188,96,2.25)+
+    path('M125 60v-12M123 131v12M245 59V35M245 132v24','none',clay,5)+
+    label(115,30,'後輪')+label(256,23,'前輪')+label(200,181,'荷重に応じ、前後などの制動力を配分');
+  D.ba=()=>path('M61 120h282','none',line,2)+rect(95,80,58,40,'#829b92',4)+rect(244,80,58,40,'#829b92',4)+
+    rect(244,39,58,41,teal,4)+arrow('M167 94H224')+label(273,63,'補助','#fff',13)+
+    label(123,152,'急いで踏む')+label(272,152,'制動力を上乗せ',teal);
+  D.tcs=()=>tire(91,97,31)+path('M40 135q16 -9 33 0t33 0t33 0','none','#5894a1',3)+
+    arrow('M142 90H201')+sedan(218,124,.96)+label(92,168,'駆動輪が空転',clay)+label(290,168,'駆動力を調整',teal);
+  D.rollover=()=>group(109,111,1,path('M-39 -12L-30 -55Q0 -64 29 -55L38 -14V0H-39Z','#7dc4af',ink,2)+
+    path('M-26 -48Q0 -54 24 -48L29 -27H-29Z',glass,ink)+rect(-37,0,12,10,ink,3)+rect(23,0,12,10,ink,3),-13)+
+    path('M42 131H174','none',line,2)+arrow('M178 93H221')+dial(292,93,label(0,6,'制動',teal,19))+
+    label(102,167,'横転の兆候')+label(290,167,'車体の傾きを抑制');
+  D.isofix=()=>seat(112,125,1.35)+path('M94 104h17v10H94Z','none',clay,3)+
+    path('M113 109L215 75','none',clay,1.5)+circle(265,79,48,'#f7e6cc',clay,1.4)+
+    path('M244 93V66q0 -8 8 -8h17q8 0 8 8v28','none',ink,5)+path('M291 97l-17 -15h-17v8h12l13 14',teal,ink,1.5)+
+    label(115,168,'後席の座面と背もたれの間')+label(278,160,'固定金具に接続',clay);
+  // Passenger compartment viewed from above. Front of the vehicle points right.
+  function interior() {
+    const chair=(x,y)=>group(x,y,1,rect(-17,-15,33,30,'#a8c4b7',7,ink)+rect(-20,-10,9,20,'#76998b',4,ink)+path('M-4 -11v22M4 -10v20','none','#83a498',1));
+    return path('M59 46Q64 31 93 30H269Q306 30 327 48Q346 71 344 94Q343 132 315 144Q295 154 267 154H91Q56 152 52 128Q43 96 59 46Z','#a8d3bb',ink,2)+
+      path('M74 54Q78 42 99 42H261Q288 44 302 54L310 128Q294 143 260 142H99Q75 142 70 131Z','#edf0df',ink,1.2)+
+      path('M282 48Q323 62 322 94Q320 126 294 137L286 127Q300 91 275 55Z',glass,ink)+
+      chair(222,67)+chair(222,117)+rect(107,48,46,88,'#aec5b5',9,ink)+rect(101,53,14,78,'#88a998',5,ink)+
+      path('M115 78h35M115 106h35','none','#7f9c90',1.3)+steering(260,66,.42);
+  }
+  const cushion=(x,y,rx,ry)=>oval(x,y,rx,ry,'#ffbd79',clay)+path(`M${x-rx*.48} ${y+ry*.23}q${-rx*.16} ${-ry*.7} ${rx*.56} ${-ry*.84}`,'none','#fff2ca',2);
+  D.centerbag=()=>interior()+cushion(222,92,23,8)+label(200,178,'前席の間でふくらみ、乗員同士の接触を緩和');
+  D.sideBag=()=>interior()+cushion(220,47,21,7)+cushion(220,137,21,7)+label(200,178,'座席の外側から展開し、胸や腰を保護');
+  D.frontBag=()=>interior()+cushion(245,66,12,16)+cushion(252,117,17,16)+label(200,178,'ハンドルとダッシュボードから前席の乗員を保護');
+  D.curtain=()=>sedan(25,142,2.02)+path('M92 54Q112 15 174 8L209 16L236 44L215 49Q203 44 189 51Q172 45 157 54Q140 48 125 56Z','#ffbf82',clay,1.7)+
+    path('M133 31v19M159 22v25M188 21v23','none','#d6864e',1.4)+label(200,177,'側面の窓に沿って下り、頭部を保護');
+  function legProtection(mode) {
+    const knee=mode!=='seat';
+    return rider(139,130,1.2)+(knee?path('M209 64H274L290 118H222Z','#ccd8cb',ink,1.6):path('M124 89L151 120L170 113','none',ink,3))+
+      (mode==='d'?steering(201,69,.7):'')+
+      (knee?cushion(201,118,17,19):cushion(158,125,24,9))+
+      label(205,28,knee?(mode==='p'?'助手席のダッシュボード下':mode==='d'?'運転席のハンドル下':'ひざの前（座席区分は不明）'):'後席の座面の前側',clay)+
+      label(202,177,knee?'脚が内装に当たる衝撃を緩和':'腰がベルトの下へ滑り込むのを抑える');
+  }
+  D.knee=legProtection;
+  D.antisub=()=>legProtection('seat');
+  D.pedestrian=()=>street()+sedan(17,119,1.27)+human(235,119,1.4)+path('M153 72l31 -10','none',clay,4)+
+    path('M178 62L237 27H300','none',clay,1.3)+label(302,23,'ボンネットの例',clay)+label(200,174,'歩行者に加わる衝撃を車体側で吸収');
+  D.rcta=()=>bays()+overhead(177,103,.87,90)+arrow('M177 72V39',clay,true)+overhead(61,43,.79,0,false)+arrow('M97 43H145',clay)+signal(207,42,.75)+label(200,179,'バックで出るとき、左右から来る車を警告');
+  function soundScene(speaker) {
+    return street()+sedan(21,120,1.08)+waves(198,96,1.05)+
+      (speaker?group(296,85,1,rect(-20,-5,12,24,ink,3)+path('M-12 -3L12 -18V22L-12 15Z',mint,ink,2)+waves(18,2,.7)):human(297,120,1.18))+
+      label(200,173,speaker?'車外スピーカーから音声や音楽を再生':'低速走行中、接近音で歩行者に知らせる');
+  }
+  D.avas=()=>soundScene(false);
+  D.speaker=()=>soundScene(true);
+  function fork(highway) {
+    return lanes()+path('M180 97Q239 96 284 54L354 -9','none','#dfe5db',43)+path('M197 117Q260 101 303 56L366 0','none',line,1.4)+
+      overhead(96,123,.93)+arrow('M138 123Q210 124 263 75L329 15')+
+      label(204,179,highway?'高速道路で経路に沿って走行を支援':'分岐でランプへの進入・退出を支援');
+  }
+  D.ramp=()=>fork(false);
+  D.hwnoa=()=>fork(true);
+  D.citynoa=()=>map()+overhead(93,132,.75)+arrow('M126 131H162Q188 131 188 106V50')+light(221,50)+label(186,176,'市街地の信号や交差点に対応する運転支援');
+  D.otherRoad=()=>map()+pin(188,113)+rect(211,64,159,43,paper,7,line)+label(290,91,'道路の区分が不明')+label(200,177,'高速・市街地以外の区分も含む');
+  D.trace=()=>map()+overhead(187,75,.78,-90)+arrow('M187 108Q187 130 163 130H79',teal,true)+label(198,172,'直前に前進した道を逆向きにたどる');
+  D.summon=()=>bays()+overhead(94,50,.8)+arrow('M131 50Q210 50 254 79L274 91')+human(307,114,.96)+phone(336,88)+label(200,179,'車外から呼び出し、車が利用者の近くへ移動');
+  D.child=()=>interior()+circle(132,113,7,'#d79970',ink)+path('M127 119q7 -4 14 1l2 9h-20Z',teal,ink)+
+    path('M131 102Q145 88 162 94','none',clay,2,dots)+signal(171,90,.65)+phone(371,94)+label(200,178,'施錠後に車内の子どもなどを検知して通知');
+  D.startremind=()=>lanes()+overhead(91,122,1)+overhead(249,122,.98,0,false)+arrow('M293 122H350')+signal(90,73,.85)+
+    label(92,24,'自車は停止中')+label(296,178,'先行車が発進');
+  D.night=()=>rect(12,18,376,136,'#19353c',12)+path('M20 142L147 75H194L241 142Z','#344d50')+
+    path('M102 141L156 85L137 140Z','#73795c')+human(183,103,.66)+
+    group(301,89,1,rect(-53,-40,106,80,'#54706b',9)+rect(-48,-34,96,68,'#102a33',6)+
+      path('M-15 22L-8 -3L1 -4L14 22M-9 -4L-14 8M0 -3L9 5','none','#fbd788',4)+circle(-5,-12,5,'#fbd788'))+
+    label(103,175,'夜間の前方')+label(298,175,'赤外線映像の例');
+  D.mod=()=>oval(161,98,127,54,'#dfebdc',teal)+overhead(158,104,1.25)+human(247,94,.75)+arrow('M238 103l-16 16',clay,true)+signal(315,92)+label(200,178,'低速時などに、車の周りを動く人や物を警告');
+  D.acc=()=>lanes()+overhead(73,69,.72)+arrow('M108 69H185')+label(285,75,'定速：設定速度を保つ')+
+    overhead(73,125,.72)+overhead(185,125,.71,0,false)+path('M103 125H153M103 119v12M153 119v12','none',teal,2)+label(294,131,'ACC：車間も調整',teal);
+  function lensModule(cx,count) {
+    const width=31+count*12;
+    return rect(cx-width/2,55,width,39,ink,10)+Array.from({length:count},(_,i)=>circle(cx+(i-(count-1)/2)*17,75,7,glass)+circle(cx+(i-(count-1)/2)*17,75,3,teal)).join('');
+  }
+  D.frontcam=()=>lensModule(67,1)+lensModule(200,2)+lensModule(334,3)+
+    label(67,123,'単眼')+label(200,123,'ステレオ')+label(334,123,'3眼')+label(200,164,'フロントガラス上部などに設置');
+  D.park=()=>overhead(190,94,1.72)+waves(255,94,1)+waves(124,94,1,180)+
+    rect(311,51,14,88,'#9eafa4',4,ink)+label(319,161,'障害物')+label(145,161,'前後のバンパーで距離を測る');
+  D.cam360=()=>rect(24,27,155,112,'#e5eadf',10)+rect(220,27,155,112,'#e5eadf',10)+
+    path('M84 82L34 47V117Z','#f8cf9f',clay)+overhead(105,82,.68)+
+    oval(296,83,56,42,'#c2dfc9',teal)+overhead(296,83,.73)+label(102,166,'バック：後方を映す')+label(297,166,'360度：周囲を合成');
+  D.tpms=()=>overhead(139,91,1.7)+circle(104,117,6,orange,clay,2)+arrow('M207 92H234')+
+    screen(303,90,label(-19,-5,'2.5',ink,13)+label(19,-5,'2.5',ink,13)+label(-19,16,'1.8',clay,14)+label(19,16,'2.5',ink,13))+
+    label(135,163,'タイヤの空気圧が低下')+label(303,163,'数値表示の例（bar）');
+  D.belt=()=>interior()+path('M209 54l23 27M208 103l24 27M112 51l22 22','none',teal,4)+
+    signal(135,119,.85)+label(200,178,'未装着の席があるとランプや音で警告');
+  function sensorArray(kind) {
+    const cam=kind==='cams', radar=kind==='radar', own=overhead(191,93,1.55);
+    const points=cam?[[135,93],[246,93],[202,67],[202,119]]:
+      radar?[[246,93],[235,76],[235,110],[144,76],[144,110]]:
+      [70,78,88,99,109,116].flatMap((y,i)=>[[142-Math.min(i,5-i)*2,y],[240+Math.min(i,5-i)*2,y]]);
+    let field='';
+    if(radar) field=path('M245 93L345 52Q365 93 345 134Z','#d7e8d8',teal)+
+      path('M144 77L99 45L77 67ZM144 110L79 117L100 141ZM234 75L274 42L294 60ZM234 111L296 125L277 147Z','#d7e8d8',teal,.7);
+    else if(cam) field=path('M136 93L76 64V122ZM246 93L306 64V122ZM202 69L174 29H230ZM202 117L174 155H230Z','#d7e8d8',teal,1);
+    else field=waves(252,94,.8)+waves(128,94,.8,180);
+    return field+own+points.map(([x,y])=>circle(x,y,3.2,clay,paper,1)).join('')+
+      label(200,177,cam?'車外カメラの配置例：前後・左右を撮影':radar?'ミリ波レーダーの配置例：前方と四隅':'超音波センサーの配置例：前後のバンパー');
+  }
+  D.cams=()=>sensorArray('cams');
+  D.uss=()=>sensorArray('uss');
+  D.radar=()=>sensorArray('radar');
+  D.incam=()=>interior()+path('M274 89L169 53L169 134Z','#badcca','none',1,' opacity=".6"')+camera(273,90,.58)+label(199,178,'車内カメラが運転者や同乗者を撮影');
+  D.lidar=brand=>{
+    const module=group(98,96,1,path('M-43 9L-41 -11Q-38 -18 -26 -20L22 -22Q39 -19 43 -8L45 8L33 17L-31 18Z','#66877e',ink,1.6)+
+      path('M-36 -8L28 -11L35 1L-35 5Z',ink)+path('M-24 -3l40 -2','none','#a6e7dc',3));
+    if(brand) return module+path('M151 95H187M187 53V138M187 53h28M187 95h28M187 138h28','none',line,2)+
+      label(228,58,'Hesai',ink,16,'start')+label(228,100,'Huawei',ink,16,'start')+label(228,143,'RoboSense',ink,16,'start')+label(95,156,'LiDAR本体')+label(276,174,'メーカーの例');
+    const cloud=[[0,0],[0,10],[0,20],[8,-5],[8,6],[8,16],[16,-8],[16,2],[16,13],[24,-12],[24,-2],[24,9],[32,-14],[32,-4],[32,7]];
+    return module+path('M145 93L272 59M145 93L272 87M145 93L272 115','none',teal,1.8,dots)+
+      cloud.map(([x,y])=>circle(275+x,85+y,2.7,teal)).join('')+label(98,158,'レーザーを照射')+label(284,158,'反射から形と距離を測る');
   };
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const n1 = v => Math.round(v * 10) / 10;
-  const rad = d => d * Math.PI / 180;
-  // 文字幅の目安（全角=1em、半角=0.58em）
-  const tw = (s, fs) => [...String(s)].reduce((w, ch) => w + (/[　-鿿＀-￯]/.test(ch) ? fs : fs * 0.58), 0);
-
-  // ---------- 部品 ----------
-  function tx(x, y, s, o = {}) {
-    const fs = o.fs || 11;
-    return `<text x="${n1(x)}" y="${n1(y)}" font-size="${fs}" fill="${o.c || C.ink}" text-anchor="${o.a || 'middle'}" font-weight="${o.b ? 700 : 500}" dominant-baseline="central">${esc(s)}</text>`;
-  }
-  function pill(x, y, s, o = {}) { // 白地の札（中心 x,y）
-    const fs = o.fs || 11, w = tw(s, fs) + 14, h = fs + 9;
-    return `<rect x="${n1(x - w / 2)}" y="${n1(y - h / 2)}" width="${n1(w)}" height="${h}" rx="${h / 2}" fill="#fff" stroke="${o.c || C.edge}" stroke-width="1.2"/>` +
-      tx(x, y, s, { fs, c: o.c || C.ink, b: o.b !== false });
-  }
-  const MK = { B: C.act, R: C.alert, K: C.ppl, G: '#94a3b8', P: C.laser, A: C.bagS, S: C.ownS };
-  function defs() {
-    let s = '<defs>';
-    for (const [k, c] of Object.entries(MK)) {
-      s += `<marker id="exA${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5z" fill="${c}"/></marker>`;
-    }
-    return s + '</defs>';
-  }
-  function arr(d, k = 'B', o = {}) {
-    const dash = o.dash === false ? '' : ` stroke-dasharray="${o.dash || '6 4'}"`;
-    return `<path d="${d}" fill="none" stroke="${MK[k]}" stroke-width="${o.w || 2.2}"${dash} stroke-linecap="round" stroke-linejoin="round"${o.start ? ` marker-start="url(#exA${k})"` : ''} marker-end="url(#exA${k})"/>`;
-  }
-  function road(y0, lanes, lh = 44, o = {}) {
-    const h = lanes * lh, x0 = o.x0 || 0, x1 = o.x1 || W;
-    let s = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${h}" fill="${C.road}"/>`;
-    s += `<path d="M${x0} ${y0}H${x1}M${x0} ${y0 + h}H${x1}" stroke="${C.edge}" stroke-width="1.5"/>`;
-    for (let i = 1; i < lanes; i++) {
-      const y = y0 + i * lh;
-      s += `<path d="M${x0} ${y}H${x1}" stroke="#fff" stroke-width="2.2" stroke-dasharray="14 10"/>`;
-    }
-    return s;
-  }
-  function zone(x, y, w, h, o = {}) {
-    const c = o.c || C.sense;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" fill-opacity="${o.op ?? 0.22}" stroke="${c}" stroke-opacity=".6" stroke-dasharray="4 3"/>`;
-  }
-  function cone(x, y, len, spread, dir = 0, o = {}) { // 扇形（dir は右=0°、時計回り）
-    const c = o.c || C.sense, a1 = rad(dir - spread / 2), a2 = rad(dir + spread / 2);
-    return `<path d="M${n1(x)} ${n1(y)}L${n1(x + len * Math.cos(a1))} ${n1(y + len * Math.sin(a1))}A${len} ${len} 0 ${spread > 180 ? 1 : 0} 1 ${n1(x + len * Math.cos(a2))} ${n1(y + len * Math.sin(a2))}Z" fill="${c}" fill-opacity="${o.op ?? 0.2}" stroke="${c}" stroke-opacity="${o.sop ?? 0.5}" stroke-width="1"/>`;
-  }
-  function waves(x, y, dir = 0, o = {}) { // 電波・音の弧
-    const n = o.n || 3, c = o.c || C.laser, r0 = o.r0 || 6, dr = o.dr || 6, sp = (o.sp || 70) / 2;
-    let s = '';
-    for (let i = 0; i < n; i++) {
-      const r = r0 + i * dr, a1 = rad(dir - sp), a2 = rad(dir + sp);
-      s += `<path d="M${n1(x + r * Math.cos(a1))} ${n1(y + r * Math.sin(a1))}A${r} ${r} 0 0 1 ${n1(x + r * Math.cos(a2))} ${n1(y + r * Math.sin(a2))}" fill="none" stroke="${c}" stroke-width="${o.w || 2}" stroke-linecap="round" opacity="${(1 - i * 0.22).toFixed(2)}"/>`;
-    }
-    return s;
-  }
-  // 上から見た車（右向き）。own=自車
-  function car(x, y, o = {}) {
-    const L = o.L || 58, Wd = o.W || 28, hl = L / 2, hw = Wd / 2, own = !!o.own;
-    const f = own ? C.ownF : C.othF, s = own ? C.ownS : C.othS, g = own ? C.ownG : C.othG;
-    let p = `<g transform="translate(${n1(x)} ${n1(y)})${o.a ? ` rotate(${o.a})` : ''}"${o.op ? ` opacity="${o.op}"` : ''}>`;
-    p += `<rect x="${n1(hl * 0.18)}" y="${n1(-hw - 3.5)}" width="5" height="4" rx="1.2" fill="${s}"/><rect x="${n1(hl * 0.18)}" y="${n1(hw - 0.5)}" width="5" height="4" rx="1.2" fill="${s}"/>`;
-    // Draw the shell in a fixed coordinate system so every vehicle keeps its original footprint.
-    p += `<g transform="scale(${L / 64} ${Wd / 30})">
-      <path d="M-31 -9Q-30 -14 -23 -14L12 -15Q24 -15 30 -10Q33 -6 32 0Q33 9 28 11Q22 15 12 15L-23 14Q-31 13 -31 8Z" fill="${f}" stroke="${s}" stroke-width="1.4"/>
-      <path d="M-22 -9L-14 -12H8Q14 -11 18 -8Q20 0 18 8L8 12H-14L-22 9Q-24 0 -22 -9Z" fill="${g}"/>
-      <path d="M-14 -9Q-5 -12 7 -10Q10 0 7 10Q-6 12 -14 9Q-16 0 -14 -9Z" fill="${f}" stroke="${s}" stroke-width=".8"/>
-      <path d="M22 -10L28 -8M22 10L28 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M-29 -9L-29 -5M-29 9L-29 5" stroke="${s}" stroke-width="2" stroke-linecap="round"/>
-    </g>`;
-    if (o.brake) p += `<rect x="${n1(-hl - 1.5)}" y="${n1(-hw + 2)}" width="3.5" height="6" rx="1.2" fill="${C.alert}"/><rect x="${n1(-hl - 1.5)}" y="${n1(hw - 8)}" width="3.5" height="6" rx="1.2" fill="${C.alert}"/>`;
-    const blink = side => { const yy = side < 0 ? -hw + 1 : hw - 1; return `<circle cx="${n1(hl - 3)}" cy="${n1(yy)}" r="3.2" fill="${C.sense}" stroke="#fff" stroke-width=".8"/><circle cx="${n1(-hl + 3)}" cy="${n1(yy)}" r="3.2" fill="${C.sense}" stroke="#fff" stroke-width=".8"/>`; };
-    if (o.blinkL || o.hazard) p += blink(-1);
-    if (o.blinkR || o.hazard) p += blink(1);
-    if (o.lidar) p += `<rect x="${n1(hl * 0.05)}" y="-5" width="8" height="10" rx="2.5" fill="${C.laser}"/>`;
-    return p + '</g>';
-  }
-  // 上から見た大きめの車（タイヤ付き）。wheel の順番: 0=左前 1=右前 2=左後 3=右後
-  function carBig(cx, cy, o = {}) {
-    const L = o.L || 190, Wd = o.W || 82, hl = L / 2, hw = Wd / 2, wl = 30, ww = 12, wx = [hl * 0.58, -hl * 0.58];
-    const ghost = !!o.ghost;
-    let p = `<g transform="translate(${cx} ${cy})">`;
-    p += `<rect x="${-hl}" y="${-hw}" width="${L}" height="${Wd}" rx="24" fill="${C.ownF}" fill-opacity="${ghost ? 0.35 : 1}" stroke="${C.ownS}" stroke-width="1.6"${ghost ? ' stroke-dasharray="6 4"' : ''}/>`;
-    p += `<path d="M${n1(hl * 0.3)} ${n1(-hw + 9)}L${n1(hl * 0.5)} ${n1(-hw + 13)}V${n1(hw - 13)}L${n1(hl * 0.3)} ${n1(hw - 9)}Z" fill="${C.ownG}" fill-opacity="${ghost ? 0.4 : 1}"/>`;
-    p += `<path d="M${n1(-hl * 0.55)} ${n1(-hw + 11)}L${n1(-hl * 0.7)} ${n1(-hw + 14)}V${n1(hw - 14)}L${n1(-hl * 0.55)} ${n1(hw - 11)}Z" fill="${C.ownG}" fill-opacity="${ghost ? 0.4 : 1}"/>`;
-    let i = 0;
-    for (const x of wx) for (const sy of [-1, 1]) {
-      const y = sy * hw, fill = (o.wheel && o.wheel[i]) || C.tire;
-      p += `<rect x="${n1(x - wl / 2)}" y="${n1(y - ww / 2)}" width="${wl}" height="${ww}" rx="4" fill="${fill}"/>`;
-      i++;
-    }
-    return p + '</g>';
-  }
-  function person(x, y, o = {}) { // 立っている人（足元が x,y）
-    const s = o.s || 1, c = o.c || C.ppl;
-    return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${s})" fill="${c}"><circle cx="0" cy="-27" r="4.6"/><rect x="-5" y="-21" width="10" height="12" rx="4"/><rect x="-4.6" y="-11" width="4" height="11" rx="1.8"/><rect x="0.6" y="-11" width="4" height="11" rx="1.8"/></g>`;
-  }
-  function bike(x, y, o = {}) { // 自転車（右向き、地面が y）
-    const s = o.s || 1, c = o.c || C.ppl;
-    return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${s})" stroke="${c}" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="-10" cy="-7" r="7"/><circle cx="10" cy="-7" r="7"/><path d="M-10 -7L-3 -17L7 -17L10 -7M-3 -17L0 -7M5 -21L7 -17"/><path d="M-3 -18L1 -29L7 -22"/><circle cx="2" cy="-33" r="3.6" fill="${c}" stroke="none"/></g>`;
-  }
-  function warn(x, y, s = 1) {
-    return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${s})"><path d="M0 -11L11 8L-11 8Z" fill="${C.alert}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><rect x="-1.3" y="-5" width="2.6" height="7.5" rx="1.2" fill="#fff"/><circle cx="0" cy="5" r="1.5" fill="#fff"/></g>`;
-  }
-  function phone(x, y, o = {}) {
-    const s = o.s || 1;
-    return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${s})"><rect x="-8" y="-14" width="16" height="28" rx="3.5" fill="#fff" stroke="${C.ppl}" stroke-width="1.6"/><rect x="-5.2" y="-10" width="10.4" height="17" rx="1.2" fill="#c7d2fe"/><circle cx="0" cy="10.2" r="1.3" fill="${C.ppl}"/></g>` +
-      (o.badge ? `<circle cx="${n1(x + 8 * s)}" cy="${n1(y - 14 * s)}" r="6" fill="${C.alert}"/>` + tx(x + 8 * s, y - 14 * s + 0.5, '!', { fs: 10, b: 1, c: '#fff' }) : '');
-  }
-  function tlight(x, y, lit = 'r') {
-    const col = { r: C.alert, y: C.sense, g: C.ok };
-    return `<rect x="${x}" y="${y}" width="14" height="36" rx="4" fill="#334155"/>` +
-      ['r', 'y', 'g'].map((k, i) => `<circle cx="${x + 7}" cy="${y + 7 + i * 11}" r="4" fill="${k === lit ? col[k] : '#64748b'}"/>`).join('');
-  }
-  function sign(x, y, v, r = 12) {
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${C.alert}" stroke-width="${n1(r / 4)}"/>` + tx(x, y + 0.5, v, { fs: n1(r * 0.85), b: 1, c: '#0f172a' });
-  }
-  function pin(x, y, c = C.alert) {
-    return `<path d="M${x} ${y}C${x - 3} ${y - 6} ${x - 8} ${y - 10} ${x - 8} ${y - 16}A8 8 0 1 1 ${x + 8} ${y - 16}C${x + 8} ${y - 10} ${x + 3} ${y - 6} ${x} ${y}Z" fill="${c}"/><circle cx="${x}" cy="${y - 16}" r="3" fill="#fff"/>`;
-  }
-  function sat(x, y) {
-    return `<g transform="translate(${x} ${y}) rotate(-30)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="${C.ppl}"/><rect x="-21" y="-3.5" width="13" height="7" fill="${C.ownS}"/><rect x="8" y="-3.5" width="13" height="7" fill="${C.ownS}"/></g>`;
-  }
-  function bldg(x, y, w, h) { // 左下が x,y
-    let s = `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="3" fill="#e2e8f0" stroke="${C.othS}" stroke-width="1.2"/>`;
-    const ox = x + (w - 38) / 2;
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) s += `<rect x="${n1(ox + c * 12 + 3)}" y="${y - h + 8 + r * 13}" width="7" height="8" rx="1" fill="#94a3b8"/>`;
-    return s;
-  }
-  function ring(cx, cy, rx, ry) { // 車の周りの見張り範囲
-    return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${C.laser}" fill-opacity=".08" stroke="${C.laser}" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-  }
-  function camDots(cx, cy) { // 前後左右のカメラ
-    return [[cx + 29, cy], [cx - 29, cy], [cx + 7, cy - 17], [cx + 7, cy + 17]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${C.laser}" stroke="#fff" stroke-width="1.2"/>`).join('');
-  }
-  function mapBg() {
-    return `<rect x="0" y="0" width="${W}" height="${H}" fill="#eef2f7"/><path d="M0 48H360M0 128H360M70 0V180M180 0V180M290 0V180" stroke="#fff" stroke-width="12"/>`;
-  }
-  // 車内を上から（右向き・左ハンドル）。dx で横にずらす
-  function cabin(dx = 0) {
-    const X = v => v + dx;
-    let s = `<rect x="${X(30)}" y="28" width="262" height="124" rx="44" fill="#f8fafc" stroke="${C.othS}" stroke-width="1.6"/>`;
-    s += `<path d="M${X(238)} 40L${X(254)} 47V133L${X(238)} 140Z" fill="${C.othG}" opacity=".7"/>`;
-    s += `<rect x="${X(222)}" y="38" width="10" height="104" rx="3" fill="#e2e8f0"/>`;
-    s += `<rect x="${X(212)}" y="50" width="6" height="32" rx="3" fill="${C.ppl}"/>`;
-    for (const y of [46, 94]) s += `<rect x="${X(170)}" y="${y}" width="38" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1"/><rect x="${X(170)}" y="${y}" width="10" height="40" rx="4" fill="#cbd5e1"/>`;
-    s += `<rect x="${X(86)}" y="44" width="44" height="92" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/><rect x="${X(86)}" y="44" width="11" height="92" rx="4" fill="#cbd5e1"/>`;
-    s += `<path d="M${X(97)} 75H${X(130)}M${X(97)} 105H${X(130)}" stroke="#cbd5e1" stroke-width="1.2"/>`;
-    return s;
-  }
-  // 横から見た車（右向き）。ground=地面の y
-  function carSide(dx, ground, o = {}) {
-    const g = `translate(${dx} ${ground})`;
-    let s = `<g transform="${g}">`;
-    s += `<path d="M0 -20L0 -52Q2 -64 16 -66L72 -70L106 -104L200 -106L236 -72L278 -64Q292 -61 292 -46L292 -20Z" fill="${C.ownF}" stroke="${C.ownS}" stroke-width="1.6" stroke-linejoin="round"/>`;
-    s += `<path d="M80 -70L110 -99L150 -100V-70Z" fill="${C.ownG}"/><path d="M156 -70V-100L196 -101L226 -70Z" fill="${C.ownG}"/>`;
-    for (const wx of [58, 240]) s += `<circle cx="${wx}" cy="-20" r="20" fill="${C.tire}"/><circle cx="${wx}" cy="-20" r="8" fill="#cbd5e1"/>`;
-    return s + (o.extra || '') + '</g>';
-  }
-  // 横から見た座っている人（右向き）。x,y = 腰の位置
-  function seated(x, y, o = {}) {
-    const P = C.body;
-    let s = `<path d="M${x - 30} ${y + 4}H${x + 20}Q${x + 28} ${y + 4} ${x + 28} ${y + 12}V${y + 18}H${x - 30}Z" fill="#cbd5e1"/>`;
-    s += `<path d="M${x - 30} ${y + 10}L${x - 44} ${y - 46}Q${x - 45} ${y - 54} ${x - 37} ${y - 55}H${x - 29}Q${x - 22} ${y - 55} ${x - 21} ${y - 48}L${x - 16} ${y + 6}Z" fill="#cbd5e1"/>`;
-    s += `<rect x="${x - 50}" y="${y - 72}" width="16" height="13" rx="5" fill="#cbd5e1"/>`;
-    s += `<path d="M${x - 8} ${y}L${x - 20} ${y - 38}" stroke="${P}" stroke-width="16" stroke-linecap="round"/>`;
-    s += `<circle cx="${x - 21}" cy="${y - 57}" r="9.5" fill="${P}"/>`;
-    s += `<path d="M${x - 8} ${y}L${x + 34} ${y - 4}" stroke="${P}" stroke-width="14" stroke-linecap="round"/>`;
-    s += `<path d="M${x + 34} ${y - 4}L${x + 40} ${y + 38}" stroke="${P}" stroke-width="11" stroke-linecap="round"/>`;
-    s += `<path d="M${x + 40} ${y + 41}H${x + 53}" stroke="${P}" stroke-width="7" stroke-linecap="round"/>`;
-    const arm = o.arm === 'wheel' ? `M${x - 18} ${y - 32}L${x + 6} ${y - 16}L${x + 44} ${y - 28}` : `M${x - 18} ${y - 32}L${x - 2} ${y - 12}L${x + 18} ${y - 8}`;
-    s += `<path d="${arm}" fill="none" stroke="${P}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
-    return s;
-  }
-  function bag(cx, cy, rx, ry, o = {}) {
-    return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${C.bagF}" fill-opacity="${o.op ?? 0.95}" stroke="${C.bagS}" stroke-width="1.6"${o.dash ? ' stroke-dasharray="4 3"' : ''}/>`;
-  }
-  // 3次ベジェ（カーブした道に車を置く用）
-  function bez(P, t) { const u = 1 - t; return [0, 1].map(i => u * u * u * P[0][i] + 3 * u * u * t * P[1][i] + 3 * u * t * t * P[2][i] + t * t * t * P[3][i]); }
-  function bezAng(P, t) {
-    const u = 1 - t, d = [0, 1].map(i => 3 * u * u * (P[1][i] - P[0][i]) + 6 * u * t * (P[2][i] - P[1][i]) + 3 * t * t * (P[3][i] - P[2][i]));
-    return Math.atan2(d[1], d[0]) * 180 / Math.PI;
-  }
-  function split(P, t) {
-    const L = (a, b) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-    const p01 = L(P[0], P[1]), p12 = L(P[1], P[2]), p23 = L(P[2], P[3]), p012 = L(p01, p12), p123 = L(p12, p23), p = L(p012, p123);
-    return [[P[0], p01, p012, p], [p, p123, p23, P[3]]];
-  }
-  function sub(P, t0, t1) { const R = split(P, t0)[1]; return split(R, (t1 - t0) / (1 - t0))[0]; }
-  const bd = Q => `M${n1(Q[0][0])} ${n1(Q[0][1])}C${n1(Q[1][0])} ${n1(Q[1][1])} ${n1(Q[2][0])} ${n1(Q[2][1])} ${n1(Q[3][0])} ${n1(Q[3][1])}`;
-  const shiftY = (P, dy) => P.map(p => [p[0], p[1] + dy]);
-
-  // ---------- 図 ----------
-  const D = {};
-  // 前方の車に近づく場面（AEB / FCW 共通）
-  // Roadside view. Keep both vehicles in the same positions across the two explanations.
-  function sedan(x, ground, own) {
-    const paint = own ? '#3783cc' : '#84929e', outline = own ? '#153f69' : '#435260';
-    return `<g transform="translate(${x} ${ground})">
-      <ellipse cx="56" cy="0" rx="54" ry="3" fill="#36495c" opacity=".18"/>
-      <path d="M2 -10L4 -23Q5 -26 17 -27L33 -40Q38 -43 53 -43H65Q73 -42 87 -29L104 -25Q111 -23 112 -16L111 -9H3Z" fill="${paint}" stroke="${outline}" stroke-width="1.6"/>
-      <path d="M22 -28L36 -39H50V-28ZM54 -39H65Q72 -38 81 -28H54Z" fill="#d9edf6" stroke="${outline}" stroke-width="1"/>
-      <path d="M51 -25V-12M72 -24H77M33 -24H38" stroke="${outline}" fill="none" stroke-linecap="round"/>
-      <path d="M5 -22H12M102 -21H109" stroke="#fff5ca" stroke-width="2.5"/>
-      ${[23, 89].map(cx => `<circle cx="${cx}" cy="-10" r="9" fill="#243746"/><circle cx="${cx}" cy="-10" r="4" fill="#b7c6d2"/>`).join('')}
-    </g>`;
-  }
-  D.front = mode => {
-    const brake = mode === 'aeb';
-    return tx(80, 24, '自車', { b: 1, c: C.ownS }) + tx(278, 24, '先行車', { b: 1 }) +
-      `<path d="M0 109H360V129H0Z" fill="#e5ebf0"/><path d="M0 109H360" stroke="#93a3b3"/>` +
-      sedan(24, 109, true) + sedan(222, 109, false) +
-      (brake ? `<path d="M38 86L27 58" fill="none" stroke="#ac4128"/><circle cx="24" cy="47" r="13" fill="#fff3ed" stroke="#ac4128"/><path d="M25 37V44" stroke="#863b27" stroke-width="3"/><rect x="17" y="44" width="14" height="8" rx="2" fill="#963b24"/><path d="M20 46v4m4 -4v4m4 -4v4" stroke="#fff" stroke-width="1"/><path d="M28 87h8" stroke="#d43330" stroke-width="4"/>` :
-        warn(79, 49, 1) + waves(92, 48, 0, { n: 2, c: '#9a431e', r0: 4, dr: 4 })) +
-      `<path d="M141 90H218M141 85V95M218 85V95" fill="none" stroke="#9b531c" stroke-width="1.5"/>` +
-      tx(180, 77, '車間が縮まる', { fs: 10, c: '#844111' }) +
-      tx(180, 152, brake ? '衝突の危険が高まると、自車がブレーキをかける' : '音や表示で警告。ブレーキを踏むのは運転者', { fs: 13, b: 1 });
-  };
-  function laneDeparture(assist) {
-    return tx(86, 17, '車線を外れそうな自車', { b: 1 }) + road(38, 2, 43) +
-      `<path d="M118 81H255" stroke="#b85024" stroke-width="3" stroke-dasharray="14 10"/>` +
-      car(106, 94, { own: 1, a: -9, L: 72, W: 33 }) +
-      (assist ? arr('M148 88C183 78 202 102 248 102H285', 'B', { dash: false, w: 3 }) :
-        arr('M148 87L230 69', 'K') + warn(252, 64)) +
-      tx(180, 152, assist ? '車がハンドル操作を補助し、車線の内側へ' : '逸脱を警告。ハンドルを戻すのは運転者', { fs: 13, b: 1 });
-  }
-  D.ldw = () => laneDeparture(false);
-  D.lka = () => laneDeparture(true);
-  D.center = () => {
-    const P = [[0, 128], [110, 128], [200, 64], [360, 64]], p = bez(P, 0.3), a = bezAng(P, 0.3);
-    return `<path d="${bd(P)}" fill="none" stroke="${C.road}" stroke-width="60"/>` +
-      `<path d="${bd(shiftY(P, -30))}" fill="none" stroke="${C.edge}" stroke-width="1.5"/><path d="${bd(shiftY(P, 30))}" fill="none" stroke="${C.edge}" stroke-width="1.5"/>` +
-      `<path d="${bd(sub(P, 0.02, 0.2))}" fill="none" stroke="${C.act}" stroke-width="2.2" stroke-dasharray="6 4" opacity=".35"/>` +
-      car(p[0], p[1], { own: 1, a: n1(a) }) + arr(bd(sub(P, 0.42, 0.97)), 'B') +
-      pill(262, 140, '車線の真ん中をずっとキープ', { c: C.act });
-  };
-  D.bsd = () => road(22, 3, 44) + zone(118, 26, 88, 36, { op: 0.3 }) + zone(118, 114, 88, 36, { op: 0.1 }) +
-    tx(162, 132, '死角', { c: '#b45309' }) + car(160, 44) + car(210, 88, { own: 1 }) +
-    `<circle cx="217.7" cy="72.5" r="8" fill="none" stroke="${C.sense}" stroke-width="1.5" opacity=".7"/><circle cx="217.7" cy="72.5" r="4.2" fill="${C.sense}" stroke="#fff" stroke-width="1"/>` +
-    warn(232, 50, 0.75) + pill(180, 168, '斜め後ろの車をミラーのランプで知らせる');
-  D.rear = () => road(28, 2, 46) + cone(205, 97, 76, 26, 180) + car(96, 97) +
-    `<path d="M44 89h14M38 97h20M44 105h14" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>` +
-    car(236, 97, { own: 1, hazard: 1 }) + pill(180, 152, 'ハザードを点滅して後ろの車に知らせる');
-  D.dow = () => road(28, 2, 46) + `<rect x="0" y="120" width="360" height="9" fill="#cbd5e1"/>` +
-    zone(70, 50, 112, 32, { op: 0.25 }) + bike(112, 80, { s: 0.85 }) + arr('M136 64L168 64', 'K', { dash: false, w: 1.8 }) +
-    car(196, 99, { own: 1 }) + `<path d="M202 85L189 69.7" stroke="${C.ownS}" stroke-width="4" stroke-linecap="round"/>` +
-    warn(214, 46, 0.8) + pill(180, 152, 'ドアを開ける前に後ろからの接近を警告');
-  D.fatigue = () => `<circle cx="112" cy="90" r="34" fill="#f1f5f9" stroke="${C.ppl}" stroke-width="2"/>` +
-    `<path d="M94 86q6 5 12 0M118 86q6 5 12 0" fill="none" stroke="${C.ppl}" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="112" cy="106" rx="6" ry="7" fill="${C.ppl}"/>` +
-    tx(162, 52, 'Zz', { fs: 16, b: 1, c: C.ink2 }) +
-    cone(250, 48, 112, 22, 163, { c: C.laser, op: 0.12 }) +
-    `<rect x="244" y="38" width="18" height="12" rx="3" fill="${C.ppl}"/><circle cx="253" cy="44" r="3" fill="#93c5fd"/>` +
-    `<rect x="206" y="96" width="136" height="46" rx="10" fill="#fff" stroke="${C.edge}"/>` +
-    `<path d="M220 113h16v9a8 8 0 0 1-16 0z" fill="${C.sense}"/><path d="M236 115a4 4 0 0 1 0 8" fill="none" stroke="${C.sense}" stroke-width="2"/>` +
-    `<path d="M224 109q2-3 0-6M231 109q2-3 0-6" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round"/>` +
-    tx(288, 119, '休憩しましょう') + pill(180, 164, 'まぶたの動きや運転のふらつきから眠気を検知');
-  D.ecall = () => car(84, 112, { own: 1 }) +
-    `<rect x="62" y="56" width="44" height="22" rx="11" fill="${C.alert}"/>` + tx(84, 67, 'SOS', { c: '#fff', b: 1 }) +
-    `<path d="M84 78v11" stroke="${C.alert}" stroke-width="2"/>` +
-    arr('M122 100Q196 36 256 78', 'P', { w: 1.8 }) + bldg(262, 138, 52, 58) +
-    pill(180, 160, 'ボタン一つで救援センターにつながる');
-  D.dashcam = () => cone(141, 96, 140, 40, 0, { c: C.laser, op: 0.1 }) + car(110, 96, { own: 1 }) +
-    `<circle cx="124" cy="96" r="3.5" fill="${C.laser}"/>` + pill(110, 60, '● 録画', { c: C.alert }) +
-    pill(180, 156, '走行中の映像を録画（後付け不要）');
-  D.sentry = () => ring(150, 92, 96, 58) +
-    car(150, 92, { own: 1 }) + camDots(150, 92) + person(236, 104, { s: 0.95 }) +
-    arr('M186 116Q254 150 306 112', 'P', { w: 1.6 }) + phone(322, 96, { badge: 1 }) +
-    pill(180, 166, '駐車中も見張り、近づく人を録画して通知');
-  const bays = (xs, y0, y1) => `<path d="M${xs[0]} ${y0}H${xs[xs.length - 1]}${xs.map(x => `M${x} ${y0}V${y1}`).join('')}" stroke="${C.edge}" stroke-width="1.5" fill="none"/>`;
-  D.apa = () => bays([50, 102, 154, 206, 258, 310], 14, 86) +
-    [76, 128, 232, 284].map(x => car(x, 50, { a: -90, L: 52, W: 26 })).join('') +
-    `<rect x="160" y="22" width="40" height="58" rx="6" fill="${C.act}" fill-opacity=".06" stroke="${C.act}" stroke-width="1.5" stroke-dasharray="5 4"/>` +
-    car(92, 136, { own: 1 }) + arr('M126 136C166 136 180 124 180 92', 'B') +
-    pill(262, 140, 'ボタン一つで自動で駐車', { c: C.act });
-  D.rpa = () => bays([100, 152, 204, 256], 14, 86) + car(126, 50, { a: -90, L: 52, W: 26 }) + car(230, 50, { a: -90, L: 52, W: 26 }) +
-    car(178, 66, { own: 1, a: -90, L: 52, W: 26 }) + arr('M178 126L178 102', 'B', { dash: false }) +
-    person(300, 150, { s: 1.25 }) + phone(326, 118) + waves(320, 102, 235, { c: C.laser }) +
-    pill(120, 160, '降りてからスマホで出し入れ', { c: C.act });
-  D.memory = () => {
-    let s = `<rect x="20" y="14" width="324" height="134" rx="10" fill="#eef2f7"/>`;
-    for (const x of [66, 92, 118, 144, 170, 196, 222, 278, 304]) s += car(x, 36, { a: -90, L: 34, W: 18 });
-    for (let x = 66; x <= 300; x += 26) s += car(x, 126, { a: -90, L: 34, W: 18 });
-    s += `<rect x="240" y="18" width="20" height="36" rx="4" fill="none" stroke="${C.act}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
-    s += car(46, 80, { own: 1, L: 34, W: 18 }) + arr('M66 80L238 80C250 80 250 74 250 60', 'B');
-    for (const x of [92, 122, 152, 182, 212]) s += `<circle cx="${x}" cy="80" r="2.4" fill="${C.act}"/>`;
-    return s + tx(40, 102, '入口', { fs: 10.5, c: C.ink2 }) + pill(300, 80, 'いつもの枠', { c: C.act }) +
-      pill(180, 166, '覚えたルートを自動で走って駐車', { c: C.act });
-  };
-  D.lanechange = () => road(28, 2, 46) + zone(20, 31, 110, 40, { op: 0.12 }) + car(300, 97) + car(80, 97, { own: 1, blinkL: 1 }) +
-    arr('M112 95C168 95 188 51 250 51', 'B') + pill(180, 152, '安全を確かめて隣の車線へ自動で移る', { c: C.act });
-  D.tsr = () => road(50, 2, 42) + `<path d="M300 36V50" stroke="#94a3b8" stroke-width="2.5"/>` + sign(300, 24, '60', 13) +
-    cone(128, 113, 160, 14, -27.4, { c: C.act, op: 0.14 }) + car(110, 113, { own: 1 }) +
-    `<rect x="20" y="144" width="132" height="30" rx="8" fill="#fff" stroke="${C.edge}"/>` + sign(40, 159, '60', 10) + tx(98, 159, 'メーターに表示') +
-    pill(270, 159, '標識を読み取る', { c: C.act });
-  D.tlr = () => road(56, 2, 39) + `<rect x="232" y="0" width="68" height="180" fill="${C.road}"/>` +
-    `<path d="M232 0V56M300 0V56M232 134V180M300 134V180" stroke="${C.edge}" stroke-width="1.5"/>` +
-    `<path d="M226 97V132" stroke="#fff" stroke-width="4"/>` + tlight(306, 16, 'r') +
-    cone(204, 114, 120, 12, -37.6, { c: C.act, op: 0.14 }) + car(186, 114.5, { own: 1, brake: 1 }) +
-    pill(116, 158, '赤信号を認識して止まる', { c: C.alert });
-  D.nav = () => mapBg() + `<path d="M70 168V128H180V48H290V46" fill="none" stroke="${C.act}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>` +
-    car(70, 156, { own: 1, a: -90, L: 28, W: 15 }) + pin(290, 46) + sat(36, 26) +
-    `<path d="M44 34L66 140" stroke="${C.laser}" stroke-width="1.4" stroke-dasharray="3 3"/>` +
-    pill(240, 152, '衛星で現在地を測って道案内', { c: C.act });
-  D.jam = () => mapBg() +
-    `<path d="M70 168V128H140" fill="none" stroke="${C.ok}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M140 128H180V92" fill="none" stroke="${C.sense}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M180 92V48H250" fill="none" stroke="${C.alert}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M250 48H290V46" fill="none" stroke="${C.ok}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` +
-    car(70, 156, { own: 1, a: -90, L: 28, W: 15 }) + pin(290, 46) +
-    `<rect x="208" y="140" width="144" height="30" rx="8" fill="#fff" stroke="${C.edge}"/>` +
-    [[C.ok, '順調'], [C.sense, '混雑'], [C.alert, '渋滞']].map(([c, s], i) => `<path d="M${216 + i * 46} 155h12" stroke="${c}" stroke-width="5" stroke-linecap="round"/>` + tx(232 + i * 46, 155, s, { a: 'start', fs: 10.5 })).join('');
-  D.transparent = () => `<rect x="0" y="0" width="${W}" height="${H}" fill="#ece5d8"/>` +
-    [[160, 96, 13, 9], [205, 72, 10, 7], [272, 44, 9, 7], [118, 116, 8, 6]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#a8a29e" stroke="#78716c"/>`).join('') +
-    carBig(180, 90, { L: 210, W: 92, ghost: 1 }) +
-    [[285, 90], [75, 90], [200, 42], [200, 138]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${C.laser}" stroke="#fff"/>`).join('') +
-    pill(180, 162, '車の真下が透けて見える', { c: C.act });
-  D.lidar = cap => {
-    let s = '';
-    for (let a = -32; a <= 32; a += 8) s += `<path d="M78 96L${n1(78 + 300 * Math.cos(rad(a)))} ${n1(96 + 300 * Math.sin(rad(a)))}" stroke="${C.laser}" stroke-width="1" opacity=".35"/>`;
-    s += car(70, 96, { own: 1, lidar: 1 });
-    const dots = [];
-    for (let y = 82; y <= 110; y += 4) dots.push([252, y]);
-    for (let x = 258; x <= 300; x += 7) { dots.push([x, 80]); dots.push([x, 112]); }
-    for (let y = 40; y <= 66; y += 4.5) { dots.push([206, y]); dots.push([212, y + 2]); }
-    s += dots.map(([x, y]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="1.9" fill="${C.laser}"/>`).join('');
-    return s + pill(180, 160, cap || 'レーザーで周りを立体的に測る', { c: C.laser });
-  };
-  D.handsoff = () => `<circle cx="180" cy="84" r="50" fill="none" stroke="${C.ppl}" stroke-width="9"/><circle cx="180" cy="84" r="14" fill="${C.ppl}"/>` +
-    `<path d="M130 84H230M180 84V134" stroke="${C.ppl}" stroke-width="7"/>` +
-    `<circle cx="180" cy="84" r="50" fill="none" stroke="${C.sense}" stroke-width="2.5" stroke-dasharray="5 5"/>` +
-    `<ellipse cx="104" cy="46" rx="10" ry="15" transform="rotate(-35 104 46)" fill="none" stroke="${C.ppl}" stroke-width="1.6" stroke-dasharray="3 3"/>` +
-    `<ellipse cx="256" cy="46" rx="10" ry="15" transform="rotate(35 256 46)" fill="none" stroke="${C.ppl}" stroke-width="1.6" stroke-dasharray="3 3"/>` +
-    arr('M138 56L120 48', 'K', { dash: false, w: 1.6 }) + arr('M222 56L240 48', 'K', { dash: false, w: 1.6 }) +
-    pill(180, 160, '手を離し続けると警告', { c: C.alert });
-  D.esc = () => {
-    const P = [[20, 158], [160, 158], [250, 120], [300, 20]], p = bez(P, 0.4), a = bezAng(P, 0.4);
-    return `<path d="${bd(P)}" fill="none" stroke="${C.road}" stroke-width="44"/>` +
-      arr(bd(sub(P, 0.5, 0.95)), 'B') + arr('M192 128Q252 110 300 118', 'G') +
-      car(322, 124, { a: 32, op: 0.45 }) + car(p[0], p[1], { own: 1, a: n1(a) }) +
-      tx(180, 58, 'ESCあり：向きを立て直す', { fs: 10.5, c: C.act, b: 1 }) + tx(300, 164, 'ESCなし：横滑り', { fs: 10.5, c: C.ink2, b: 1 });
-  };
-  D.abs = () => road(46, 2, 46) + `<rect x="236" y="103" width="22" height="24" rx="3" fill="#fcd34d" stroke="#b45309" stroke-width="1.4"/>` +
-    car(80, 115, { own: 1, brake: 1 }) + arr('M114 115L226 115', 'G') + arr('M114 111C170 108 190 72 300 69', 'B') +
-    pill(300, 32, 'ABS：よけられる', { c: C.act }) + pill(170, 156, 'ロック：まっすぐ滑る', { c: C.ink2 });
-  D.ebd = () => carBig(170, 96, { L: 200, W: 86 }) +
-    arr('M228 32L178 32', 'R', { dash: false, w: 4 }) + arr('M112 32L86 32', 'R', { dash: false, w: 2.5 }) +
-    tx(203, 15, '前輪：強め', { c: C.alert, b: 1 }) + tx(99, 15, '後輪：弱め', { c: C.alert, b: 1 }) +
-    pill(170, 166, '重さのかかり方に合わせて配分', { c: C.alert });
-  D.ba = () => `<path d="M60 20L82 104" stroke="${C.ppl}" stroke-width="6" stroke-linecap="round"/><rect x="68" y="102" width="34" height="12" rx="4" fill="${C.ppl}"/>` +
-    `<path d="M14 140C14 128 40 118 66 112L78 109C86 108 90 116 84 122L74 128C56 136 34 144 22 146C16 147 14 145 14 140Z" fill="#94a3b8"/>` +
-    `<path d="M2 104h10M0 114h10M2 124h8" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>` +
-    tx(150, 44, 'ペダルを踏む力', { a: 'start' }) +
-    `<rect x="150" y="56" width="180" height="16" rx="8" fill="#e2e8f0"/><rect x="150" y="56" width="72" height="16" rx="8" fill="#94a3b8"/>` +
-    tx(150, 98, '実際のブレーキ力', { a: 'start' }) +
-    `<rect x="150" y="110" width="180" height="16" rx="8" fill="${C.alert}"/><rect x="150" y="110" width="72" height="16" rx="8" fill="#94a3b8"/>` +
-    tx(276, 118.5, '＋アシスト', { fs: 10.5, c: '#fff', b: 1 }) +
-    pill(180, 160, '素早く踏むと、足りない力を足す', { c: C.alert });
-  D.tcs = () => `<ellipse cx="118" cy="46" rx="46" ry="24" fill="#bae6fd" opacity=".9"/>` + tx(118, 12, '凍結・ぬれた路面', { fs: 10.5, c: '#0369a1', b: 1 }) +
-    carBig(180, 92, { L: 200, W: 86 }) +
-    `<path d="M100 34A24 24 0 0 1 144 34" fill="none" stroke="${C.ink2}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#exAK)"/>` +
-    arr('M290 92L340 92', 'B', { dash: false, w: 3 }) + pill(180, 162, '空回りを抑えてしっかり発進', { c: C.act });
-  D.isofix = () => `<path d="M60 150H300" stroke="${C.edge}" stroke-width="1.5"/>` +
-    `<rect x="104" y="112" width="140" height="24" rx="10" fill="#cbd5e1"/>` +
-    `<path d="M104 120L80 30Q79 22 88 21L106 20Q113 20 115 27L132 112Z" fill="#cbd5e1"/>` +
-    `<path d="M150 108L138 44Q137 34 147 34L176 34Q184 34 184 43L184 72L216 78Q226 80 226 90L226 108Z" fill="${C.ownF}" stroke="${C.ownS}" stroke-width="1.6"/>` +
-    `<path d="M150 102L130 111" stroke="${C.ownS}" stroke-width="4" stroke-linecap="round"/>` +
-    `<path d="M120 107h10v9h-10" fill="none" stroke="#334155" stroke-width="3"/>` +
-    `<circle cx="126" cy="112" r="13" fill="none" stroke="${C.sense}" stroke-width="2.5"/>` +
-    pill(180, 166, '座席のすき間の金具（○）にカチッと固定', { c: C.ownS });
-  D.rollover = () => `<path d="M30 150H330" stroke="${C.edge}" stroke-width="2"/>` +
-    `<g transform="translate(180 150) rotate(8 52 0)">` +
-    `<rect x="-64" y="-30" width="22" height="30" rx="5" fill="${C.tire}"/><rect x="42" y="-30" width="22" height="30" rx="5" fill="${C.tire}"/>` +
-    `<rect x="-66" y="-92" width="132" height="66" rx="12" fill="${C.ownF}" stroke="${C.ownS}" stroke-width="1.6"/>` +
-    `<path d="M-54 -92L-42 -130Q-40 -134 -36 -134H36Q40 -134 42 -130L54 -92Z" fill="${C.ownF}" stroke="${C.ownS}" stroke-width="1.6"/>` +
-    `<path d="M-44 -98L-35 -126H35L44 -98Z" fill="${C.ownG}"/>` +
-    `<rect x="-62" y="-80" width="10" height="8" rx="2" fill="${C.alert}"/><rect x="52" y="-80" width="10" height="8" rx="2" fill="${C.alert}"/></g>` +
-    arr('M252 26Q284 34 292 66', 'G') + arr('M96 52L96 92', 'B', { dash: false, w: 2.5 }) +
-    pill(180, 168, '傾きを察知してブレーキ・出力で防ぐ', { c: C.act });
-  D.centerbag = () => `<rect x="62" y="40" width="96" height="112" rx="18" fill="#e2e8f0"/><rect x="202" y="40" width="96" height="112" rx="18" fill="#e2e8f0"/>` +
-    `<circle cx="110" cy="58" r="17" fill="${C.body}"/><circle cx="250" cy="58" r="17" fill="${C.body}"/>` +
-    `<rect x="86" y="80" width="48" height="66" rx="16" fill="${C.body}"/><rect x="226" y="80" width="48" height="66" rx="16" fill="${C.body}"/>` +
-    `<rect x="164" y="34" width="32" height="104" rx="16" fill="${C.bagF}" stroke="${C.bagS}" stroke-width="1.6"/>` +
-    arr('M14 96L48 96', 'R', { dash: false, w: 3.5 }) + arr('M130 50L152 50', 'G', { w: 1.6 }) +
-    pill(180, 166, '横からの衝突で2人の頭がぶつかるのを防ぐ', { c: C.bagS });
-  D.pedestrian = () => `<path d="M0 154H360" stroke="${C.edge}" stroke-width="1.5"/>` + carSide(-60, 154) +
-    `<path d="M218 89L174 71" stroke="${C.ownS}" stroke-width="5" stroke-linecap="round"/>` +
-    arr('M168 94L168 76', 'B', { dash: false, w: 2 }) +
-    `<rect x="226" y="110" width="10" height="26" rx="4" fill="${C.sense}" fill-opacity=".5"/>` +
-    person(268, 154, { s: 1.55 }) +
-    pill(112, 26, 'ボンネットが持ち上がる', { c: C.act }) + pill(290, 84, 'バンパーで衝撃を吸収', { c: '#b45309' }) +
-    pill(180, 170, 'ぶつかった歩行者のけがを減らす');
-  D.rcta = () => bays([100, 152, 204, 256], 10, 84) + car(126, 46, { a: -90, L: 52, W: 26 }) + car(230, 46, { a: -90, L: 52, W: 26 }) +
-    cone(166, 99, 64, 50, 135) + cone(190, 99, 64, 50, 45) + car(178, 72, { own: 1, a: -90, L: 52, W: 26 }) +
-    car(44, 146) + arr('M80 146L112 146', 'K', { dash: false, w: 2 }) + warn(88, 112, 0.8) +
-    pill(298, 150, '左右からの車を警告', { c: C.alert });
-  D.avas = () => `<rect x="0" y="0" width="${W}" height="54" fill="#f1f5f9"/>` + road(54, 2, 40) +
-    car(110, 114, { own: 1 }) + waves(144, 114, 0, { c: C.sense, n: 4, r0: 8, dr: 9, sp: 80, w: 2.2 }) +
-    bike(236, 92, { s: 0.85 }) + person(272, 50, { s: 0.95 }) +
-    pill(180, 158, '時速20km未満のとき、走行音を外に出す', { c: '#b45309' });
-  D.ramp = () => road(20, 2, 40) + `<path d="M150 96C220 100 262 124 330 186" fill="none" stroke="${C.road}" stroke-width="34"/>` +
-    car(70, 40, { own: 1, blinkR: 1 }) + arr('M102 40C140 40 150 80 190 84S270 118 318 162', 'B') +
-    pill(110, 150, '出口へ自動で降りる（合流も）', { c: C.act });
-  D.trace = () => `<path d="M10 140C110 140 120 52 220 52L320 52" fill="none" stroke="#cbd5e1" stroke-width="46" stroke-linejoin="round"/>` +
-    `<path d="M10 140C110 140 120 52 220 52L320 52" fill="none" stroke="${C.road}" stroke-width="40" stroke-linejoin="round"/>` +
-    `<rect x="322" y="24" width="12" height="56" rx="2" fill="#94a3b8"/>` + car(290, 52, { own: 1 }) +
-    arr('M256 52L220 52C120 52 110 140 26 140', 'B') + pill(250, 150, '記録した道筋を自動でバック', { c: C.act });
-  D.summon = () => [200, 232, 296, 328].map(x => car(x, 40, { a: -90, L: 48, W: 24 })).join('') +
-    `<rect x="252" y="16" width="24" height="48" rx="5" fill="none" stroke="${C.edge}" stroke-dasharray="4 3"/>` +
-    car(250, 128, { own: 1, a: 180 }) + arr('M216 128L116 128', 'B') +
-    person(52, 150, { s: 1.2 }) + phone(74, 112, { s: 0.8 }) + waves(84, 110, 0, { c: C.laser }) +
-    pill(220, 166, '呼ぶと無人で迎えに来る', { c: C.act });
-  D.child = () => cabin(0) + `<ellipse cx="104" cy="117" rx="7" ry="12" fill="${C.body}"/><circle cx="116" cy="117" r="8" fill="${C.ppl}"/>` +
-    `<rect x="144" y="84" width="12" height="12" rx="3" fill="${C.laser}"/>` + waves(146, 94, 140, { c: C.laser, n: 3, r0: 10, dr: 8, sp: 50 }) +
-    `<rect x="300" y="24" width="18" height="14" rx="3" fill="${C.ppl}"/><path d="M304 24v-5a5 5 0 0 1 10 0v5" fill="none" stroke="${C.ppl}" stroke-width="2.2"/>` +
-    arr('M262 112Q290 128 316 112', 'P', { w: 1.6 }) + phone(332, 98, { badge: 1 }) +
-    pill(180, 168, '車内に残った子どもを見つけて通知', { c: C.alert });
-  D.startremind = () => road(52, 1, 52) + car(100, 78, { own: 1 }) + car(240, 78) + arr('M276 78L330 78', 'G', { dash: false, w: 2.5 }) +
-    `<rect x="40" y="8" width="150" height="30" rx="10" fill="#fff" stroke="${C.act}" stroke-width="1.4"/><path d="M92 37.3L100 47L108 37.3" fill="#fff" stroke="${C.act}" stroke-width="1.4"/>` +
-    tx(115, 23, '♪ 前の車が動きました', { c: C.act, b: 1 }) + pill(180, 140, '止まったままだと音で知らせる');
-  D.speaker = () => car(120, 96, { own: 1 }) + `<path d="M154 91H159L166 85V107L159 101H154Z" fill="${C.bagS}"/>` +
-    waves(170, 96, 0, { c: C.bagS, n: 3, r0: 8, dr: 9, sp: 70 }) +
-    pill(272, 62, '接近通報音', { c: C.ink }) + pill(272, 130, '呼びかけ・音楽', { c: C.ink }) +
-    pill(180, 166, '車の外に向けて音を出せる', { c: '#b45309' });
-  D.night = () => `<rect x="0" y="0" width="${W}" height="${H}" fill="#0f172a"/><rect x="0" y="52" width="${W}" height="76" fill="#1e293b"/>` +
-    `<path d="M0 52H360M0 128H360" stroke="#475569" stroke-width="1.5"/><path d="M0 90H360" stroke="#475569" stroke-width="2" stroke-dasharray="14 10"/>` +
-    cone(90, 90, 262, 20, 0, { c: '#f472b6', op: 0.16, sop: 0.4 }) + cone(90, 90, 104, 34, 0, { c: '#fde68a', op: 0.28, sop: 0.3 }) +
-    car(60, 90, { own: 1 }) + person(304, 112, { c: '#e2e8f0' }) +
-    `<rect x="290" y="74" width="28" height="44" rx="4" fill="none" stroke="${C.sense}" stroke-width="2"/>` +
-    tx(150, 144, 'ライトの届く範囲', { c: '#fde68a' }) + tx(290, 144, '赤外線カメラ', { c: '#f9a8d4' }) +
-    tx(180, 166, '暗い先の歩行者を見つけて画面に映す', { c: '#e2e8f0', b: 1 });
-  D.mod = () => ring(200, 90, 104, 62) +
-    car(200, 90, { own: 1 }) + camDots(200, 90) + person(120, 132, { s: 0.8 }) + arr('M104 150L104 112', 'K', { dash: false, w: 2 }) +
-    warn(150, 52, 0.85) + pill(180, 166, '止まっているときに周りの動く人を警告', { c: C.alert });
-  D.antisub = () => `<path d="M40 150H320" stroke="${C.edge}" stroke-width="1.5"/>` + seated(140, 104) +
-    `<path d="M112 60L140 98M120 94L156 100" stroke="${C.ownS}" stroke-width="4" stroke-linecap="round"/>` +
-    bag(160, 113, 18, 6) + pill(180, 166, '座面の前がふくらみ、すべり込みを防ぐ', { c: C.bagS });
-  D.knee = side => {
-    let s = `<path d="M40 150H320" stroke="${C.edge}" stroke-width="1.5"/>`;
-    s += `<path d="M196 40H300V112H232Q206 112 198 92Z" fill="#e2e8f0" stroke="#cbd5e1"/>`;
-    if (side === 'p') s += `<rect x="236" y="72" width="44" height="24" rx="4" fill="#cbd5e1"/>`;
-    s += seated(130, 104, { arm: side === 'd' ? 'wheel' : 'lap' });
-    if (side === 'd') s += `<path d="M187 70L230 50" stroke="${C.ppl}" stroke-width="5" stroke-linecap="round"/><path d="M182 50L190 86" stroke="${C.ppl}" stroke-width="6" stroke-linecap="round"/>`;
-    s += bag(186, 108, 13, 16);
-    const cap = side === 'd' ? '運転席のひざの前でふくらむ' : side === 'p' ? '助手席のひざの前でふくらむ' : 'ひざの前でふくらんで脚を守る';
-    return s + pill(180, 168, cap, { c: C.bagS });
-  };
-  D.sideBag = () => cabin(0) + bag(192, 40, 20, 6) + bag(192, 140, 20, 6) + bag(110, 38, 18, 5, { dash: 1, op: 0.55 }) + bag(110, 142, 18, 5, { dash: 1, op: 0.55 }) +
-    arr('M192 2L192 22', 'R', { dash: false, w: 3.5 }) + pill(180, 168, '座席の外側でふくらみ、胸や腰を守る', { c: C.bagS });
-  D.curtain = () => `<path d="M0 154H360" stroke="${C.edge}" stroke-width="1.5"/>` + carSide(34, 154) +
-    `<path d="M116 57H184V96H110Z" fill="${C.bagF}" fill-opacity=".8" stroke="${C.bagS}" stroke-width="1.6" stroke-dasharray="4 3"/>` +
-    `<path d="M190 57H230L258 90V96H190Z" fill="${C.bagF}" fill-opacity=".9" stroke="${C.bagS}" stroke-width="1.6"/>` +
-    tx(150, 36, '後席', { c: C.bagS, b: 1 }) + tx(222, 36, '前席', { c: C.bagS, b: 1 }) +
-    pill(180, 168, '窓に沿ってカーテン状に下り、頭を守る', { c: C.bagS });
-  D.frontBag = () => cabin(0) + bag(206, 66, 12, 16) + bag(214, 114, 14, 18) +
-    arr('M352 90L306 90', 'R', { dash: false, w: 3.5 }) + pill(170, 168, '正面衝突でハンドルとダッシュボードからふくらむ', { c: C.bagS });
-  D.level = () => {
-    const lv = [['L1', 20], ['L2', 36], ['L2+', 52], ['L3', 72], ['L4', 92]];
-    let s = '';
-    lv.forEach(([n, h], i) => {
-      const x = 30 + i * 62, sys = i >= 3;
-      s += `<rect x="${x}" y="${128 - h}" width="50" height="${h}" rx="6" fill="${sys ? '#d1fae5' : C.ownF}" stroke="${sys ? '#059669' : C.ownS}" stroke-width="1.4"/>`;
-      s += tx(x + 25, 140, n, { b: 1, fs: 12 });
-    });
-    return s + `<path d="M210 24V130" stroke="#94a3b8" stroke-dasharray="4 4"/>` +
-      `<path d="M30 154H204" stroke="${C.ownS}" stroke-width="2"/><path d="M216 154H328" stroke="#059669" stroke-width="2"/>` +
-      tx(117, 168, 'ドライバーが監視・責任', { c: C.ownS, b: 1 }) + tx(272, 168, '条件内は車が運転', { c: '#047857', b: 1 });
-  };
-  D.belt = () => cabin(-24) +
-    `<rect x="140" y="40" width="50" height="52" rx="10" fill="none" stroke="${C.ownS}" stroke-width="2.4"/>` +
-    `<rect x="134" y="34" width="62" height="112" rx="14" fill="none" stroke="${C.ownS}" stroke-width="1.6" stroke-dasharray="6 4"/>` +
-    `<rect x="52" y="30" width="152" height="120" rx="18" fill="none" stroke="${C.ownS}" stroke-width="1.6" stroke-dasharray="2 3"/>` +
-    `<path d="M280 56h18" stroke="${C.ownS}" stroke-width="2.4"/><path d="M280 90h18" stroke="${C.ownS}" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M280 124h18" stroke="${C.ownS}" stroke-width="1.6" stroke-dasharray="2 3"/>` +
-    tx(302, 56, '運転席のみ', { a: 'start' }) + tx(302, 90, '前席', { a: 'start' }) + tx(302, 124, '全席', { a: 'start' }) +
-    pill(150, 168, '締めていない席を警告（範囲は車種で違う）', { c: C.ownS });
-  const dot = (x, y, c) => `<circle cx="${x}" cy="${y}" r="4" fill="${c}" stroke="#fff" stroke-width="1.2"/>`;
-  D.cams = () => cone(216, 90, 120, 40, 0, { c: C.laser, op: 0.08 }) + cone(103, 90, 70, 70, 180, { c: C.laser, op: 0.08 }) +
-    car(180, 90, { own: 1, L: 150, W: 64 }) +
-    [[214, 82], [214, 90], [214, 98], [255, 90], [105, 90], [196, 52], [196, 128], [236, 58], [236, 122], [166, 58], [166, 122]].map(([x, y]) => dot(x, y, C.laser)).join('') +
-    pill(180, 160, '例：11個のカメラで周りを見る', { c: C.laser });
-  D.uss = () => car(180, 90, { own: 1, L: 150, W: 64 }) +
-    waves(258, 90, 0, { c: C.sense, n: 3, r0: 10, dr: 8, sp: 100, w: 1.6 }) + waves(102, 90, 180, { c: C.sense, n: 3, r0: 10, dr: 8, sp: 100, w: 1.6 }) +
-    [[255, 72], [255, 84], [255, 96], [255, 108], [248, 60], [248, 120], [105, 72], [105, 84], [105, 96], [105, 108], [112, 60], [112, 120]].map(([x, y]) => dot(x, y, C.sense)).join('') +
-    pill(180, 160, '例：前後に6個ずつ＝12個', { c: '#b45309' });
-  D.radar = () => cone(218, 90, 138, 16, 0, { c: C.radar, op: 0.15 }) +
-    cone(210, 63, 50, 70, -45, { c: C.radar, op: 0.12 }) + cone(210, 117, 50, 70, 45, { c: C.radar, op: 0.12 }) +
-    cone(90, 63, 50, 70, -135, { c: C.radar, op: 0.12 }) + cone(90, 117, 50, 70, 135, { c: C.radar, op: 0.12 }) +
-    car(150, 90, { own: 1, L: 130, W: 58 }) +
-    [[215, 90], [208, 64], [208, 116], [92, 64], [92, 116]].map(([x, y]) => dot(x, y, C.radar)).join('') +
-    pill(150, 24, '例：前1＋四隅4＝5個', { c: '#0369a1' });
-  D.incam = () => cabin(0) + cone(232, 90, 130, 50, 180, { c: C.laser, op: 0.08 }) + cone(228, 64, 44, 46, 180, { c: C.laser, op: 0.22 }) +
-    `<rect x="226" y="58" width="8" height="12" rx="2" fill="${C.laser}"/><rect x="230" y="84" width="8" height="12" rx="2" fill="${C.laser}"/>` +
-    pill(180, 168, 'ドライバーの眠気や乗っている人の様子を見る', { c: C.laser });
-  D.brand = () => {
-    const box = (x, t, s, hi) => `<rect x="${x}" y="56" width="74" height="56" rx="10" fill="${hi ? C.ownF : '#f1f5f9'}" stroke="${hi ? C.ownS : C.othS}" stroke-width="${hi ? 2 : 1.2}"/>` +
-      tx(x + 37, 76, t, { fs: 11.5, b: 1, c: hi ? C.ownS : C.ink }) + tx(x + 37, 95, s, { fs: 10, c: C.ink2 });
-    return tx(180, 30, '運転支援のしくみ', { c: C.ink2 }) +
-      box(12, 'センサー', 'カメラ等') + box(100, 'チップ', '計算') + box(188, 'ソフト', 'ブランド', 1) + box(276, '運転支援', 'NOA・駐車') +
-      [86, 174, 262].map(x => arr(`M${x + 2} 84L${x + 10} 84`, 'K', { dash: false, w: 1.6 })).join('') +
-      `<path d="M225 114V130" stroke="${C.ownS}" stroke-width="1.6"/>` + pill(225, 144, 'ここを誰が作ったかで分類', { c: C.ownS });
-  };
-  D.hwnoa = () => road(26, 3, 36) + `<rect x="262" y="4" width="88" height="18" rx="3" fill="#15803d"/>` + tx(306, 13, '出口 2km', { fs: 10.5, c: '#fff', b: 1 }) +
-    car(176, 80) + car(60, 80, { own: 1 }) + arr('M92 80C122 80 126 44 160 44S220 80 254 80L330 80', 'B') +
-    pill(180, 156, '高速道路でナビ通りに自動で走る（NOA）', { c: C.act });
-  D.citynoa = () => road(70, 2, 32) + `<rect x="212" y="0" width="64" height="180" fill="${C.road}"/>` +
-    `<path d="M212 0V70M276 0V70M212 134V180M276 134V180" stroke="${C.edge}" stroke-width="1.5"/>` +
-    `<path d="M244 0V70M244 134V180" stroke="#fff" stroke-width="2.2" stroke-dasharray="14 10"/>` +
-    `<path d="M206 104V132" stroke="#fff" stroke-width="4"/>` + tlight(286, 30, 'g') +
-    car(110, 118, { own: 1, blinkL: 1 }) + arr('M142 118L196 118C236 118 260 100 260 70L260 22', 'B') +
-    pill(110, 40, '都市NOA', { c: C.act }) + pill(110, 158, '信号や交差点のある一般道でも', { c: C.act });
-  D.otherRoad = () => road(46, 2, 44) + `<path d="M300 38V46" stroke="#94a3b8" stroke-width="2.5"/><circle cx="300" cy="24" r="13" fill="#fff" stroke="${C.ink2}" stroke-width="2.5"/>` +
-    tx(300, 24.5, '?', { fs: 14, b: 1, c: C.ink2 }) + car(100, 112, { own: 1 }) + arr('M132 112L300 112', 'B') +
-    pill(180, 156, '高速・市街地以外、または区分が不明');
-  D.acc = () => tx(30, 40, '定速', { b: 1, fs: 12 }) + tx(30, 118, 'ACC', { b: 1, fs: 12, c: C.ownS }) +
-    road(18, 1, 44, { x0: 60 }) + car(110, 40, { own: 1 }) + pill(250, 40, '設定速度で走るだけ') +
-    road(96, 1, 44, { x0: 60 }) + car(110, 118, { own: 1 }) + car(292, 118) +
-    arr('M146 126H256', 'B', { dash: false, w: 1.8, start: 1 }) + tx(201, 107, '車間を自動で保つ', { c: C.act, b: 1 });
-  D.frontcam = () => {
-    const mod = (cx, lens) => `<rect x="${cx - 36}" y="52" width="72" height="36" rx="10" fill="#334155"/>` +
-      lens.map(([dx, r]) => `<circle cx="${cx + dx}" cy="70" r="${r}" fill="${C.radar}" stroke="#e2e8f0" stroke-width="2"/>`).join('');
-    return `<path d="M10 40H350" stroke="#94a3b8" stroke-dasharray="4 4"/>` + tx(180, 24, 'フロントガラス上部に付くカメラ', { c: C.ink2 }) +
-      mod(62, [[0, 9]]) + mod(180, [[-14, 8], [14, 8]]) + mod(298, [[-22, 6], [0, 8], [22, 7]]) +
-      tx(62, 108, '単眼', { b: 1 }) + tx(180, 108, '2眼（ステレオ）', { b: 1 }) + tx(298, 108, '3眼', { b: 1 }) +
-      tx(62, 128, 'レンズ1つ', { fs: 10.5, c: C.ink2 }) + tx(180, 128, '左右の差で距離を測る', { fs: 10.5, c: C.ink2 }) + tx(298, 128, '遠く・標準・広く', { fs: 10.5, c: C.ink2 });
-  };
-  D.park = () => car(180, 90, { own: 1, L: 130, W: 60 }) +
-    [70, 84, 96, 110].map(y => dot(245, y, C.sense) + dot(115, y, C.sense)).join('') +
-    waves(250, 90, 0, { c: C.sense, n: 3, r0: 10, dr: 9, sp: 100, w: 1.8 }) + waves(110, 90, 180, { c: C.sense, n: 3, r0: 10, dr: 9, sp: 100, w: 1.8 }) +
-    `<circle cx="56" cy="90" r="9" fill="${C.ppl}"/>` + tx(70, 56, 'ピピピ', { fs: 12, b: 1, c: C.alert }) +
-    tx(276, 52, '前', { b: 1, c: '#b45309' }) + tx(92, 130, '後', { b: 1, c: '#b45309' }) +
-    pill(180, 160, '近づくほど速い音で知らせる', { c: '#b45309' });
-  D.cam360 = () => cone(123, 90, 74, 120, 180, { c: C.act, op: 0.26 }) + cone(237, 90, 74, 120, 0, { c: C.act, op: 0.1 }) +
-    cone(180, 62, 30, 140, -90, { c: C.act, op: 0.1 }) + cone(180, 118, 30, 140, 90, { c: C.act, op: 0.1 }) +
-    tx(88, 90, 'バック', { c: C.ownS, b: 1 }) +
-    car(180, 90, { own: 1, L: 110, W: 52 }) + pill(180, 166, 'バック＝後ろだけ／360度＝前後左右を合成', { c: C.ownS });
-  D.tpms = () => carBig(150, 92, { L: 190, W: 80, wheel: [0, 0, 0, C.alert] }) +
-    pill(205, 30, '2.5') + pill(95, 30, '2.5') + pill(205, 154, '2.5') + pill(95, 154, '1.8 低下', { c: C.alert }) +
-    tx(302, 80, '空気圧', { b: 1, c: C.ink2 }) + tx(302, 98, '（bar）', { fs: 10.5, c: C.ink2 });
-
+  D.level=()=>[ ['L1','加減速か','操舵を支援'],['L2','加減速と','操舵を支援'],['L3','条件内で','運転を代行'],['L4','条件内で','運転を完結'] ].map(([level,a,b],i)=>{
+    const x=8+i*98;
+    return rect(x,34,91,98,i<2?'#dbece0':'#f4e6ce',9)+label(x+45,67,level,i<2?teal:'#835322',23)+label(x+45,96,a)+label(x+45,117,b);
+  }).join('')+label(200,164,'L3では引継ぎ要求に運転者が対応');
+  D.brand=()=>camera(60,76,.8)+waves(49,111,.57)+arrow('M94 91H133')+
+    rect(144,54,106,72,ink,9)+rect(151,61,92,58,'#c8e1cd',6)+label(197,86,'運転支援',teal)+label(197,107,'ソフトウェア',ink)+
+    arrow('M257 91H285')+steering(326,91,.96)+label(59,156,'周囲の情報')+label(194,156,'開発元を分類')+label(328,156,'運転を支援');
   // ---------- 説明（キー＝原語） ----------
   const L3 = { '前のみ': '前席だけ。', '後のみ': '後席だけ。', '前後': '前席と後席の両方。' };
   const NOA_NOTE = '運転の責任はドライバー。前を見て、いつでも操作できる状態が必要。';
@@ -639,8 +355,9 @@
 
   function get(f) { return (f && (E[f.zh] || E[f.item])) || null; }
   function svg(f) {
-    const e = get(f); if (!e) return '';
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc((f.item || '') + 'の図')}">${defs()}${e.d()}</svg>`;
+    const entry=get(f);
+    if (!entry) return '';
+    return `<svg viewBox="0 0 400 188" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc((f.item || f.zh) + 'の図解')}">${defs}${rect(0,0,400,188,paper)}${entry.d()}</svg>`;
   }
   window.EQUIP_EXPLAIN = { get, svg, keys: () => Object.keys(E) };
   try { document.dispatchEvent(new Event('equip-explain-ready')); } catch (e) { /* 古いブラウザなど */ }

@@ -80,9 +80,14 @@
     const f = own ? C.ownF : C.othF, s = own ? C.ownS : C.othS, g = own ? C.ownG : C.othG;
     let p = `<g transform="translate(${n1(x)} ${n1(y)})${o.a ? ` rotate(${o.a})` : ''}"${o.op ? ` opacity="${o.op}"` : ''}>`;
     p += `<rect x="${n1(hl * 0.18)}" y="${n1(-hw - 3.5)}" width="5" height="4" rx="1.2" fill="${s}"/><rect x="${n1(hl * 0.18)}" y="${n1(hw - 0.5)}" width="5" height="4" rx="1.2" fill="${s}"/>`;
-    p += `<rect x="${-hl}" y="${-hw}" width="${L}" height="${Wd}" rx="${Math.min(8, hw - 2)}" fill="${f}" stroke="${s}" stroke-width="1.4"/>`;
-    p += `<rect x="${n1(hl * 0.3)}" y="${n1(-hw + 3.5)}" width="${n1(L * 0.15)}" height="${n1(Wd - 7)}" rx="2.5" fill="${g}"/>`;
-    p += `<rect x="${n1(-hl * 0.78)}" y="${n1(-hw + 4.5)}" width="${n1(L * 0.09)}" height="${n1(Wd - 9)}" rx="2" fill="${g}"/>`;
+    // Draw the shell in a fixed coordinate system so every vehicle keeps its original footprint.
+    p += `<g transform="scale(${L / 64} ${Wd / 30})">
+      <path d="M-31 -9Q-30 -14 -23 -14L12 -15Q24 -15 30 -10Q33 -6 32 0Q33 9 28 11Q22 15 12 15L-23 14Q-31 13 -31 8Z" fill="${f}" stroke="${s}" stroke-width="1.4"/>
+      <path d="M-22 -9L-14 -12H8Q14 -11 18 -8Q20 0 18 8L8 12H-14L-22 9Q-24 0 -22 -9Z" fill="${g}"/>
+      <path d="M-14 -9Q-5 -12 7 -10Q10 0 7 10Q-6 12 -14 9Q-16 0 -14 -9Z" fill="${f}" stroke="${s}" stroke-width=".8"/>
+      <path d="M22 -10L28 -8M22 10L28 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-29 -9L-29 -5M-29 9L-29 5" stroke="${s}" stroke-width="2" stroke-linecap="round"/>
+    </g>`;
     if (o.brake) p += `<rect x="${n1(-hl - 1.5)}" y="${n1(-hw + 2)}" width="3.5" height="6" rx="1.2" fill="${C.alert}"/><rect x="${n1(-hl - 1.5)}" y="${n1(hw - 8)}" width="3.5" height="6" rx="1.2" fill="${C.alert}"/>`;
     const blink = side => { const yy = side < 0 ? -hw + 1 : hw - 1; return `<circle cx="${n1(hl - 3)}" cy="${n1(yy)}" r="3.2" fill="${C.sense}" stroke="#fff" stroke-width=".8"/><circle cx="${n1(-hl + 3)}" cy="${n1(yy)}" r="3.2" fill="${C.sense}" stroke="#fff" stroke-width=".8"/>`; };
     if (o.blinkL || o.hazard) p += blink(-1);
@@ -208,14 +213,39 @@
   // ---------- 図 ----------
   const D = {};
   // 前方の車に近づく場面（AEB / FCW 共通）
-  D.front = mode => road(28, 2, 46) + cone(141, 97, 96, 26, 0) + car(268, 97) + car(110, 97, { own: 1, brake: mode === 'aeb' }) +
-    (mode === 'aeb' ? pill(180, 152, 'ぶつかりそうなら自動でブレーキ', { c: C.alert }) : warn(110, 58, 0.9) + pill(180, 152, '近づきすぎを音と表示で警告', { c: C.alert }));
-  D.ldw = () => road(28, 2, 46) +
-    `<path d="M144 74H264" stroke="${C.alert}" stroke-width="3" stroke-dasharray="14 10"/>` +
-    car(150, 88, { own: 1, a: -9 }) + arr('M185 82.5L262 70.3', 'G') + warn(232, 46, 0.9) +
-    pill(180, 152, 'はみ出しそうになると警告するだけ');
-  D.lka = () => road(28, 2, 46) + car(130, 86, { own: 1, a: -8 }) + arr('M164 81C205 74 228 92 296 97', 'B') +
-    pill(180, 152, 'はみ出しそうになるとハンドルを戻す', { c: C.act });
+  // Roadside view. Keep both vehicles in the same positions across the two explanations.
+  function sedan(x, ground, own) {
+    const paint = own ? '#3783cc' : '#84929e', outline = own ? '#153f69' : '#435260';
+    return `<g transform="translate(${x} ${ground})">
+      <ellipse cx="56" cy="0" rx="54" ry="3" fill="#36495c" opacity=".18"/>
+      <path d="M2 -10L4 -23Q5 -26 17 -27L33 -40Q38 -43 53 -43H65Q73 -42 87 -29L104 -25Q111 -23 112 -16L111 -9H3Z" fill="${paint}" stroke="${outline}" stroke-width="1.6"/>
+      <path d="M22 -28L36 -39H50V-28ZM54 -39H65Q72 -38 81 -28H54Z" fill="#d9edf6" stroke="${outline}" stroke-width="1"/>
+      <path d="M51 -25V-12M72 -24H77M33 -24H38" stroke="${outline}" fill="none" stroke-linecap="round"/>
+      <path d="M5 -22H12M102 -21H109" stroke="#fff5ca" stroke-width="2.5"/>
+      ${[23, 89].map(cx => `<circle cx="${cx}" cy="-10" r="9" fill="#243746"/><circle cx="${cx}" cy="-10" r="4" fill="#b7c6d2"/>`).join('')}
+    </g>`;
+  }
+  D.front = mode => {
+    const brake = mode === 'aeb';
+    return tx(80, 24, '自車', { b: 1, c: C.ownS }) + tx(278, 24, '先行車', { b: 1 }) +
+      `<path d="M0 109H360V129H0Z" fill="#e5ebf0"/><path d="M0 109H360" stroke="#93a3b3"/>` +
+      sedan(24, 109, true) + sedan(222, 109, false) +
+      (brake ? `<path d="M38 86L27 58" fill="none" stroke="#ac4128"/><circle cx="24" cy="47" r="13" fill="#fff3ed" stroke="#ac4128"/><path d="M25 37V44" stroke="#863b27" stroke-width="3"/><rect x="17" y="44" width="14" height="8" rx="2" fill="#963b24"/><path d="M20 46v4m4 -4v4m4 -4v4" stroke="#fff" stroke-width="1"/><path d="M28 87h8" stroke="#d43330" stroke-width="4"/>` :
+        warn(79, 49, 1) + waves(92, 48, 0, { n: 2, c: '#9a431e', r0: 4, dr: 4 })) +
+      `<path d="M141 90H218M141 85V95M218 85V95" fill="none" stroke="#9b531c" stroke-width="1.5"/>` +
+      tx(180, 77, '車間が縮まる', { fs: 10, c: '#844111' }) +
+      tx(180, 152, brake ? '衝突の危険が高まると、自車がブレーキをかける' : '音や表示で警告。ブレーキを踏むのは運転者', { fs: 13, b: 1 });
+  };
+  function laneDeparture(assist) {
+    return tx(86, 17, '車線を外れそうな自車', { b: 1 }) + road(38, 2, 43) +
+      `<path d="M118 81H255" stroke="#b85024" stroke-width="3" stroke-dasharray="14 10"/>` +
+      car(106, 94, { own: 1, a: -9, L: 72, W: 33 }) +
+      (assist ? arr('M148 88C183 78 202 102 248 102H285', 'B', { dash: false, w: 3 }) :
+        arr('M148 87L230 69', 'K') + warn(252, 64)) +
+      tx(180, 152, assist ? '車がハンドル操作を補助し、車線の内側へ' : '逸脱を警告。ハンドルを戻すのは運転者', { fs: 13, b: 1 });
+  }
+  D.ldw = () => laneDeparture(false);
+  D.lka = () => laneDeparture(true);
   D.center = () => {
     const P = [[0, 128], [110, 128], [200, 64], [360, 64]], p = bez(P, 0.3), a = bezAng(P, 0.3);
     return `<path d="${bd(P)}" fill="none" stroke="${C.road}" stroke-width="60"/>` +

@@ -4862,7 +4862,7 @@ body.tray-open { padding-bottom: 105px; }
                   <div class="cds-gc-items" id="cds-gc-gi3">
                     <button class="nav-link" data-cds-import-target="#imp-country">🌍 国別輸入</button>
                     <button class="nav-link" data-cds-import-target="#imp-nev-country">⚡ 新エネ国別</button>
-                    <button class="nav-link" data-cds-import-target="#imp-brand">🏷️ ブランド別（26年1-8月）</button>
+                    <button class="nav-link" data-cds-import-target="#imp-brand">🏷️ ブランド別</button>
                     <button class="nav-link" data-cds-import-target="#imp-luxury">💎 超高級車</button>
                     <button class="nav-link" data-cds-import-target="#imp-lexus">🚘 レクサス（26年1-2月）</button>
                   </div>
@@ -6731,7 +6731,7 @@ body.tray-open { padding-bottom: 105px; }
             <div class="cds-pane" id="imp-brand">
               <div class="chart-card">
                 <div class="chart-title">輸入車ブランド別販売（台）</div>
-                
+                <div class="chart-subtitle">輸入車の保険登録（崔東樹 2026年11月27日）。2026年は1-10月累計。10月記事の表にアウディは無く、マイバッハ・MINIが載っている</div>
                 <div id="ec-imp-brand" class="echart-box" style="height:480px"></div>
               </div>
             </div>
@@ -11630,9 +11630,9 @@ const IMP = {
 
   // ①輸入量推移（万台）
   trend: {
-    years: ['2019','2020','2021','2022','2023','2024','2025','2026\n1-9月'],
-    total: [113, 93, 93, 88, 80, 71, 48, 29],
-    yoy:   [-8, -18, 0, -5, -10, -12, -32, -20]
+    years: ['2019','2020','2021','2022','2023','2024','2025','2026\n1-10月'],
+    total: [113, 93, 93, 88, 80, 71, 48, 31],
+    yoy:   [-8, -18, 0, -5, -10, -12, -32, -23]
   },
 
   // ①月別推移（万台）
@@ -11643,7 +11643,7 @@ const IMP = {
       '2023年': [6.1,4.5,5.7,6.2,5.8,6.3,6.6,7.5,6.9,8.0,8.3,8.0],
       '2024年': [5.6,4.7,5.3,5.1,6.3,6.1,7.0,7.6,5.5,4.4,6.0,6.8],
       '2025年': [2.0,3.6,3.9,4.0,4.7,4.3,5.0,4.6,4.1,4.3,4.3,3.0],
-      '2026年': [3.8,3.1,2.8,2.7,3.8,3.8,4.3,2.2,2.1,null,null,null]
+      '2026年': [3.8,3.1,2.8,2.7,3.8,3.8,4.3,2.2,2.1,2.3,null,null]
     }
   },
 
@@ -11655,64 +11655,64 @@ const IMP = {
       '2023年': [6.75,6.58,7.85,7.07,7.38,8.1,7.41,7.87,8.24,6.98,7.65,9.16],
       '2024年': [9.3,3.88,6.65,6.3,6.56,6.75,6.95,6.25,6.57,6.2,6.83,7.98],
       '2025年': [5.29,3.07,4.86,4.81,4.72,4.88,4.51,4.29,4.73,3.85,4.08,5.08],
-      '2026年': [4.5,2.62,3.52,2.93,2.94,2.97,2.72,2.68,2.87,null,null,null]
+      '2026年': [4.5,2.62,3.52,2.93,2.94,2.97,2.72,2.68,2.87,2.1,null,null]
     },
-    note: '2026年1-9月 累計27.8万台（記事の前年同期比-32%）・9月2.9万台（-39%）'
+    note: '2026年10月 2.1万台（-46%。10月記事の本文の値で、図が無いため小数1桁）　1-10月は月次の合計で29.9万台（本文の「25万台・-45%」は9月記事の1-9月27.8万台と合わない）'
   },
 
-  // ③車種別輸入（万台、2026年は1-9月累計：図4）
+  // ③車種別輸入（万台、2026年は1-10月累計：10月記事の図4）
   typeComp: {
     cats: ['セダン','小型MPV','四駆SUV','その他乗用','大型TR','小型TR','中型TR','トレーラー','ダンプ他','小型バス'],
     y2024: [30.5, 14.4, 22.7, 1.7,  0.2, 0.5, 0.1, 0.1, 0.1, 0.1],
     y2025: [21.9, 11.0, 13.6, 0.3,  0.1, 0.3, 0.0, 0.1, 0.1, 0.1],
-    y2026: [13.98, 6.89, 7.35, 0.204, 0.089, 0.116, 0.011, 0.012, 0.016, 0.032]
+    y2026: [15.29, 7.26, 7.89, 0.226, 0.095, 0.135, 0.013, 0.012, 0.017, 0.038]
   },
 
   // ④燃料種別（乗用車・万台、年計）
   fuel: {
-    years: ['2021','2022','2023','2024','2025','2026\n1-9月'],
-    gasoline: [78.4, 72.9, 62.8, 56.3, 38.2, 22.71],
-    hybrid:   [11.0,  9.7,  9.7, 10.0,  7.5, 5.2],
-    phev:      [2.2,  2.5,  2.3,  1.0,  0.5, 0.15],
-    diesel:    [0.1,  0.3,  0.4,  0.4,  0.4, 0.16],
-    bev:       [0.8,  1.8,  3.0,  1.7,  0.3, 0.2]
+    years: ['2021','2022','2023','2024','2025','2026\n1-10月'],
+    gasoline: [78.4, 72.9, 62.8, 56.3, 38.2, 24.74],
+    hybrid:   [11.0,  9.7,  9.7, 10.0,  7.5, 5.37],
+    phev:      [2.2,  2.5,  2.3,  1.0,  0.5, 0.17],
+    diesel:    [0.1,  0.3,  0.4,  0.4,  0.4, 0.17],
+    bev:       [0.8,  1.8,  3.0,  1.7,  0.3, 0.22]
   },
 
   // ⑤排気量別（乗用車・万台、年計）
   displace: {
-    years: ['2021','2022','2023','2024','2025','2026\n1-9月'],
-    gt4:    [0.5, 1.0, 0.6, 0.5, 0.1, 0.1],
-    d3to4:  [2.5, 3.6, 2.6, 2.6, 1.5, 0.92],
-    d25to3: [24.9,21.1,22.1,17.8,11.5, 7.4],
-    d2to25: [3.6, 6.6, 6.8, 5.7, 2.4, 0.88],
-    d15to2: [42.2,36.9,29.1,28.6,21.8, 13.14],
-    d1to15: [4.7, 3.7, 1.6, 1.1, 1.0, 0.27]
+    years: ['2021','2022','2023','2024','2025','2026\n1-10月'],
+    gt4:    [0.5, 1.0, 0.6, 0.5, 0.1, 0.11],
+    d3to4:  [2.5, 3.6, 2.6, 2.6, 1.5, 0.98],
+    d25to3: [24.9,21.1,22.1,17.8,11.5, 8.27],
+    d2to25: [3.6, 6.6, 6.8, 5.7, 2.4, 0.91],
+    d15to2: [42.2,36.9,29.1,28.6,21.8, 14.16],
+    d1to15: [4.7, 3.7, 1.6, 1.1, 1.0, 0.31]
   },
 
-  // ⑥国別輸入（台、2024年・2025年合計・2026年1-9月累計）
+  // ⑥国別輸入（台、2024年・2025年合計・2026年1-10月累計）
   country: {
     names: ['日本','ドイツ','アメリカ','イギリス','スロバキア','メキシコ','タイ','オーストリア','スウェーデン','韓国'],
     y2024: [227847,192631,109364,45077,62412,8018,1337,10779,22177,4761],
     y2025: [203126,104489,48550,36393,51226,5001,384,3032,13791,1410],
-    y2026: [136652,66438,28350,18803,20422,4974,2270,4193,697,760]
+    y2026: [145017,73785,29164,22331,21662,5541,2305,4318,716,899]
   },
 
-  // ⑦新エネ国別（台、2024年・2025年合計・2026年1-9月累計：図12。タイは9月の輸入が無く表に無い）
+  // ⑦新エネ国別（台、2024年・2025年合計・2026年1-10月累計：10月記事の図12。タイは表に無い）
   nevCountry: {
     names: ['イギリス','アメリカ','ドイツ','イタリア','スウェーデン','日本','韓国','タイ'],
     y2024: [304,7202,8618,722,1257,4845,240,7],
     y2025: [962,1133,3136,717,1779,914,43,33],
-    y2026: [729,810,1043,394,100,158,76,null]
+    y2026: [814,869,1082,454,102,180,83,null]
   },
 
   // ⑨ブランド別販売（台）
   brand: {
-    names: ['レクサス','BMW','ベンツ','ポルシェ','アウディ','ランドローバー','ボルボ'],
-    y2022: [183971,152841,156750,94656,44089,37277,21098],
-    y2023: [180792,187261,174273,80860,62212,53357,22251],
-    y2024: [180472,171019,151277,54519,51049,49683,18229],
-    y2025: [184069,64371,94777,41798,29927,42088,12640],
-    y2026: [91804,28771,45027,16966,9702,17936,3856]
+    names: ['レクサス','BMW','ベンツ','ポルシェ','アウディ','ランドローバー','ボルボ','マイバッハ','MINI'],
+    y2022: [183971,152841,156750,94656,44089,37277,21098,null,null],
+    y2023: [180792,187261,174273,80860,62212,53357,22251,17454,15800],
+    y2024: [180472,171019,151277,54519,51049,49683,18229,14703,17383],
+    y2025: [184069,64371,94777,41798,29927,42088,12640,8810,8835],
+    y2026: [114244,34815,52578,21283,null,21935,4458,8275,5266]
   },
 
   // ⑩超高級車（台）
@@ -11722,7 +11722,7 @@ const IMP = {
     y2023: [4264,3480,1324,1196,837,532,219],
     y2024: [1228,2608,789,881,608,297,38],
     y2025: [1374,2030,675,664,512,300,46],
-    y2026: [320,963,329,360,200,177,13]
+    y2026: [337,1023,349,393,216,195,11]
   },
 
   // ⑪レクサス車種別（台）
@@ -11836,7 +11836,7 @@ function renderImpType() {
   var c = mkImpChart('ec-imp-type'); if(!c) return;
   var d = IMP.typeComp;
   c.setOption(impBase({
-    legend: { data:['2024年','2025年','2026年1-9月累計'], top:8 },
+    legend: { data:['2024年','2025年','2026年1-10月累計'], top:8 },
     grid: { left:110, right:60, top:45, bottom:20 },
     xAxis: { type:'value', name:'万台' },
     yAxis: { type:'category', data:d.cats.slice().reverse(), axisLabel:{fontSize:11} },
@@ -11846,7 +11846,7 @@ function renderImpType() {
         label:{show:true,position:'right',fontSize:10} },
       { name:'2025年', type:'bar', data:d.y2025.slice().reverse(), itemStyle:{color:'#3b82f6'},
         label:{show:true,position:'right',fontSize:10} },
-      { name:'2026年1-9月累計', type:'bar', data:d.y2026.slice().reverse(), itemStyle:{color:'#1d4ed8'},
+      { name:'2026年1-10月累計', type:'bar', data:d.y2026.slice().reverse(), itemStyle:{color:'#1d4ed8'},
         label:{show:true,position:'right',fontSize:10} }
     ]
   }));
@@ -11906,20 +11906,20 @@ function renderImpCountry() {
   var d = IMP.country;
   var rev = d.names.slice().reverse();
   c.setOption(impBase({
-    legend: { data:['2024年','2025年合計','2026年1-9月累計'], top:8 },
+    legend: { data:['2024年','2025年合計','2026年1-10月累計'], top:8 },
     grid: { left:100, right:60, top:45, bottom:20 },
     xAxis: { type:'value', name:'台', axisLabel:{formatter:function(v){return (v/10000).toFixed(0)+'万';}} },
     yAxis: { type:'category', data:rev, axisLabel:{fontSize:11} },
     barCategoryGap: '40%', barMaxWidth: 20,
     tooltip: { formatter:function(params){
-      return params.map(function(p){return p.seriesName+': '+p.value.toLocaleString()+'台';}).join('<br>');
+      return params.map(function(p){return p.seriesName+': '+(p.value==null?'—（表に無い）':p.value.toLocaleString()+'台');}).join('<br>');
     }},
     series:[
       { name:'2024年', type:'bar', data:d.y2024.slice().reverse(), itemStyle:{color:'#bfdbfe'},
         label:{show:true,position:'right',fontSize:9,formatter:function(p){return (p.value/10000).toFixed(1)+'万';}} },
       { name:'2025年合計', type:'bar', data:d.y2025.slice().reverse(), itemStyle:{color:'#3b82f6'},
         label:{show:true,position:'right',fontSize:9,formatter:function(p){return (p.value/10000).toFixed(1)+'万';}} },
-      { name:'2026年1-9月累計', type:'bar', data:d.y2026.slice().reverse(), itemStyle:{color:'#1d4ed8'},
+      { name:'2026年1-10月累計', type:'bar', data:d.y2026.slice().reverse(), itemStyle:{color:'#1d4ed8'},
         label:{show:true,position:'right',fontSize:9,formatter:function(p){return (p.value/10000).toFixed(1)+'万';}} }
     ]
   }));
@@ -11930,7 +11930,7 @@ function renderImpNevCountry() {
   var d = IMP.nevCountry;
   var rev = d.names.slice().reverse();
   c.setOption(impBase({
-    legend: { data:['2024年','2025年合計','2026年1-9月累計'], top:8 },
+    legend: { data:['2024年','2025年合計','2026年1-10月累計'], top:8 },
     grid: { left:110, right:60, top:45, bottom:20 },
     xAxis: { type:'value', name:'台' },
     yAxis: { type:'category', data:rev, axisLabel:{fontSize:11} },
@@ -11943,7 +11943,7 @@ function renderImpNevCountry() {
         label:{show:true,position:'right',fontSize:10,formatter:function(p){return p.value>0?p.value.toLocaleString():'';}} },
       { name:'2025年合計', type:'bar', data:d.y2025.slice().reverse(), itemStyle:{color:'#10b981'},
         label:{show:true,position:'right',fontSize:10,formatter:function(p){return p.value>0?p.value.toLocaleString():'';}} },
-      { name:'2026年1-9月累計', type:'bar', data:d.y2026.slice().reverse(), itemStyle:{color:'#065f46'},
+      { name:'2026年1-10月累計', type:'bar', data:d.y2026.slice().reverse(), itemStyle:{color:'#065f46'},
         label:{show:true,position:'right',fontSize:10,formatter:function(p){return p.value>0?p.value.toLocaleString():'';}} }
     ]
   }));
@@ -11952,7 +11952,7 @@ function renderImpNevCountry() {
 function renderImpBrand() {
   var c = mkImpChart('ec-imp-brand'); if(!c) return;
   var d = IMP.brand;
-  var years = ['2022年','2023年','2024年','2025年','2026年1-8月累計'];
+  var years = ['2022年','2023年','2024年','2025年','2026年1-10月累計'];
   var allData = [d.y2022,d.y2023,d.y2024,d.y2025,d.y2026];
   // 動的高さ: ブランド数×(系列数×14px+12px) + 余白
   var el = document.getElementById('ec-imp-brand');
@@ -11964,7 +11964,7 @@ function renderImpBrand() {
     yAxis: { type:'category', data:d.names.slice().reverse(), axisLabel:{fontSize:11} },
     barMaxWidth: getBarMaxWidth(20),
     tooltip: { formatter:function(params){
-      return params.map(function(p){return p.seriesName+': '+p.value.toLocaleString()+'台';}).join('<br>');
+      return params.map(function(p){return p.seriesName+': '+(p.value==null?'—（表に無い）':p.value.toLocaleString()+'台');}).join('<br>');
     }},
     series: years.map(function(yr,i){
       return { name:yr, type:'bar', data:allData[i].slice().reverse(),
@@ -11977,7 +11977,7 @@ function renderImpBrand() {
 function renderImpLuxury() {
   var c = mkImpChart('ec-imp-luxury'); if(!c) return;
   var d = IMP.luxury;
-  var years = ['2022年','2023年','2024年','2025年','2026年1-9月累計'];
+  var years = ['2022年','2023年','2024年','2025年','2026年1-10月累計'];
   var allData = [d.y2022,d.y2023,d.y2024,d.y2025,d.y2026];
   // 動的高さ
   var el = document.getElementById('ec-imp-luxury');
@@ -11989,7 +11989,7 @@ function renderImpLuxury() {
     yAxis: { type:'category', data:d.names.slice().reverse(), axisLabel:{fontSize:11} },
     barMaxWidth: getBarMaxWidth(20),
     tooltip: { formatter:function(params){
-      return params.map(function(p){return p.seriesName+': '+p.value.toLocaleString()+'台';}).join('<br>');
+      return params.map(function(p){return p.seriesName+': '+(p.value==null?'—（表に無い）':p.value.toLocaleString()+'台');}).join('<br>');
     }},
     series: years.map(function(yr,i){
       return { name:yr, type:'bar', data:allData[i].slice().reverse(),

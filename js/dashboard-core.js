@@ -6601,7 +6601,7 @@ function cdsSetMidTab(tab) {
     'zenntai':    'https://www.sohu.com/a/1099395111_115312',
     'export':     'https://www.sohu.com/a/1106645613_115312',
     'jishuhaiex': 'https://www.sohu.com/a/1085170493_115312',
-    'import':     'https://www.sohu.com/a/1092507419_115312',
+    'import':     'https://www.sohu.com/a/1107256295_115312',
     'china':      'https://www.sohu.com/a/1096741618_115312',
     'worldshare': 'https://www.sohu.com/a/1096060597_115312',
     'wfin':       'https://www.sohu.com/a/1018231789_115312',

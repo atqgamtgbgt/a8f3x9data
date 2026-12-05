@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-04T14:23:48+00:00",
- "total": 248,
+ "updated_at": "2026-12-05T03:24:51+00:00",
+ "total": 249,
  "articles": [
+  {
+   "id": "1110529383",
+   "title": "2026年1-10月世界新能源车分析",
+   "published_at": "2026-12-04T19:56+08:00",
+   "url": "https://www.sohu.com/a/1110529383_115312",
+   "topic": "world",
+   "topic_label": "世界市場",
+   "path": "cds/articles/2026/12/1110529383",
+   "image_count": 18,
+   "images_saved": 18,
+   "text_chars": 4655,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年1-10月世界新能源乘用车达到2134万台，同比增17%，其中10月新能源车销量270.3万台，同比增20%，环比9月下降1%，增速回到历史正常水平。2026年1-10月的新能源车份额达到26.3%，其中纯电动车的占比达到18.6%，插电混动达到7.7",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1110529383/img/01.jpg",
+   "fetched_at": "2026-12-05T03:24:50+00:00"
+  },
   {
    "id": "1110019262",
    "title": "【乘联分会论坛】2026年10月乘用车区域市场流向分析",
@@ -949,22 +965,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/09/1082790911/img/01.jpg",
    "fetched_at": "2026-10-10T12:58:21+00:00"
-  },
-  {
-   "id": "1082168367",
-   "title": "国内乘用车需求远未见顶，短期低迷属于阶段性扰动，长期市场仍具备巨大增长空间",
-   "published_at": "2026-09-29T12:03+08:00",
-   "url": "https://www.sohu.com/a/1082168367_115312",
-   "topic": "market",
-   "topic_label": "乗用車市場",
-   "path": "cds/articles/2026/09/1082168367",
-   "image_count": 1,
-   "images_saved": 1,
-   "text_chars": 5678,
-   "lead": "近期国内乘用车市场持续低温，26年2季度以来国内乘用车零售下滑20%左右，行业悲观情绪持续发酵，部分观点认为国内汽车市场已经触及需求天花板，总量增长时代彻底终结。我通过中国核心消费大省广东与日本市场的全方位对标，从人口体量、居民收入结构、汽车保有渗透率、新车销量周期、城乡消费差异、制度政策体系等多维度深度研判，系统论证",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/09/1082168367/img/01.jpg",
-   "fetched_at": "2026-10-10T12:57:56+00:00"
   }
  ]
 }

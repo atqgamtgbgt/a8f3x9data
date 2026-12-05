@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-04T14:23:48+00:00",
+ "updated_at": "2026-12-05T03:24:51+00:00",
  "articles": [
+  {
+   "id": "1110529383",
+   "title": "2026年1-10月世界新能源车分析",
+   "published_at": "2026-12-04T19:56+08:00",
+   "url": "https://www.sohu.com/a/1110529383_115312",
+   "topic": "world",
+   "topic_label": "世界市場",
+   "path": "cds/articles/2026/12/1110529383",
+   "image_count": 18,
+   "images_saved": 18,
+   "text_chars": 4655,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年1-10月世界新能源乘用车达到2134万台，同比增17%，其中10月新能源车销量270.3万台，同比增20%，环比9月下降1%，增速回到历史正常水平。2026年1-10月的新能源车份额达到26.3%，其中纯电动车的占比达到18.6%，插电混动达到7.7",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1110529383/img/01.jpg",
+   "fetched_at": "2026-12-05T03:24:50+00:00"
+  },
   {
    "id": "1110019262",
    "title": "【乘联分会论坛】2026年10月乘用车区域市场流向分析",

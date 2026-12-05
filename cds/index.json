@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-05T03:24:51+00:00",
+ "updated_at": "2026-12-05T14:21:59+00:00",
  "articles": [
+  {
+   "id": "1110693992",
+   "title": "2026年1-10月中国车企出口流向与海外自主品牌数据跟踪",
+   "published_at": "2026-12-05T11:21+08:00",
+   "url": "https://www.sohu.com/a/1110693992_115312",
+   "topic": "overseas",
+   "topic_label": "自主ブランド 海外販売",
+   "path": "cds/articles/2026/12/1110693992",
+   "image_count": 8,
+   "images_saved": 8,
+   "text_chars": 2298,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  自2021年以来，随着世界新冠疫情的爆发，中国汽车产业链的韧性较强的优势充分体现，中国汽车出口市场近两年表现超强增长。中国自主车企在海外部分地区销量特征较强。2025年中国自主车企在海外部分能持续统计的地区的当地销量354万台，同比增长28%；2026年10月的",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1110693992/img/01.jpg",
+   "fetched_at": "2026-12-05T14:21:57+00:00"
+  },
   {
    "id": "1110529383",
    "title": "2026年1-10月世界新能源车分析",

@@ -56,9 +56,10 @@
       path('M-2 -16L-5 -7L-10 0M3 -16L7 -9L10 0M3 -29L8 -21L13 -19M-2 -29L-8 -20','none',ink,3.4));
   }
   function bicycle(x,y) {
-    return group(x,y,.88,circle(-14,-9,10,paper,ink,2)+circle(15,-9,10,paper,ink,2)+
-      path('M-14 -9L-4 -24L3 -9H-14M3 -9L11 -24L15 -9','none',teal,2.5)+
-      circle(2,-45,5,'#d59a70',ink)+path('M0 -38L-7 -27L1 -22L-3 -12M0 -37L5 -29L12 -27','none',ink,4));
+    return group(x,y,1,rect(-25,-2,18,4,ink,2)+rect(10,-2,18,4,ink,2)+
+      path('M-16 0H17M13 -9V9','none',teal,2.4)+
+      path('M-2 -6L5 -10L13 -8M-2 6L5 10L13 8','none',ink,2.5)+
+      oval(-4,0,10,7,'#d19364',ink)+oval(3,0,5,5,'#efe4b8',ink));
   }
   function street() {
     return path('M0 120H400V150H0Z','#e1e5dc')+path('M0 120H400','none',line,1.5)+path('M0 144H400','none','white',2,' stroke-dasharray="30 22"');
@@ -69,7 +70,10 @@
   function dial(x,y,inside) {
     return rect(x-43,y-28,86,56,ink,12)+rect(x-37,y-22,74,44,'#edf3df',8)+group(x,y,1,inside);
   }
-  const camera=(x,y,s=1)=>group(x,y,s,rect(-21,-12,42,25,ink,6)+path('M-12 -11l4 -6h12l5 6',ink)+circle(0,0,9,glass)+circle(0,0,5,teal)+circle(-2,-2,1.7,'white'));
+  const camera=(x,y,s=1)=>group(x,y,s,
+    path('M-14 -12L-17 -18H14L11 -11','none','#667e78',3)+
+    rect(-19,-12,38,25,ink,8)+circle(2,0,9,'#677e7d')+circle(2,0,6.5,'#17363d')+
+    circle(2,0,3.6,'#4c8d92')+circle(0,-2,1.5,'white'));
   const phone=(x,y)=>group(x,y,1,rect(-13,-23,26,46,ink,5)+rect(-10,-18,20,32,'#d2eada',3)+circle(0,18,1.5,'white')+path('M-5 -1l4 4l7 -9','none',teal,2));
   const pin=(x,y)=>group(x,y,1,path('M0 0Q-12 -12 -10 -19A10 10 0 1 1 10 -19Q12 -12 0 0Z',clay)+circle(0,-18,3.6,paper));
   const tree=(x,y)=>group(x,y,1,path('M0 0v-20','none','#65827a',2)+oval(0,-23,9,15,'#c0d6bb'));
@@ -77,7 +81,7 @@
   const D={};
   D.front=mode=>street()+sedan(24,119,1)+sedan(254,119,.82,false)+
     path('M177 99H250M177 94v10M250 94v10','none',clay,2)+label(214,84,'車間が縮む',clay)+
-    (mode==='aeb'?path('M22 103h-10M21 110H6','none',clay,2.5)+label(91,172,'自車が自動で減速',teal):signal(93,32,.9)+label(91,172,'運転者に警告',clay))+label(311,172,'先行車');
+    (mode==='aeb'?path('M29 91h8','none','#d33e27',4)+path('M23 87l-5 -3M22 92h-6M23 97l-5 3','none',clay,1.7)+label(91,172,'自車が自動で減速',teal):signal(93,32,.9)+label(91,172,'運転者に警告',clay))+label(311,172,'先行車');
   function lane(mode) {
     const turn=mode==='lanechange', center=mode==='center';
     return lanes()+overhead(90,center?124:turn?126:108,1.1,center||turn?0:-9)+
@@ -90,7 +94,7 @@
   for(const key of ['ldw','lka','center','lanechange']) D[key]=()=>lane(key);
   D.bsd=()=>lanes()+path('M241 103L100 42H205Z','#f8d7af',clay,1)+overhead(242,121,1.12)+overhead(147,68,.95,0,false)+signal(240,89,.7)+label(153,24,'斜め後ろの死角',clay)+label(248,179,'ミラーに警告');
   D.rear=()=>lanes()+overhead(256,119,1.12)+overhead(88,119,1,0,false)+arrow('M130 119H193',clay)+waves(216,117,.7,180)+label(88,24,'後続車が急接近',clay)+label(255,179,'ハザードで後続車に警告');
-  D.dow=()=>lanes()+overhead(230,124,1.1)+path('M238 107l-18 -26','none',teal,5)+bicycle(115,86)+arrow('M145 68H201',clay,true)+signal(246,65)+label(193,178,'ドアを開ける側に自転車が接近');
+  D.dow=()=>lanes()+overhead(230,124,1.1)+path('M237 106L217 79L213 82L229 106Z','#79b7a3',ink,1.2)+bicycle(108,68)+label(106,27,'後方から来る自転車')+arrow('M145 68H201',clay,true)+signal(246,65)+label(193,178,'ドアを開ける側に自転車が接近');
   function screen(x,y,art) {
     return group(x,y,1,rect(-48,-33,96,66,ink,9)+rect(-42,-27,84,54,'#e6efdd',5)+art+path('M-11 39H11M0 33v6','none',ink,2));
   }
@@ -100,16 +104,34 @@
       path('M-32 -50Q-31 -57 -22 -52L-7 -10H29Q37 -9 37 0V6H-20Z','#93aaa0',ink,1.6)+
       path('M-18 9H30M-11 6v6M23 6v6','none',ink,2.5));
   }
-  function rider(x,y,s=1) {
+  function rider(x,y,s=1,driving=false) {
     return group(x,y,s,seat(0,0)+circle(-10,-59,10,'#daa179',ink,1.4)+
       path('M-12 -47Q-4 -49 0 -41L11 -16L3 -9L-6 -15L-15 -41Z','#418f84',ink,1.6)+
-      path('M5 -12L34 -13L45 17L54 18','none',ink,8)+path('M-4 -40L10 -27L29 -33','none','#c58b65',5));
+      path('M5 -12L34 -13L45 17L54 18','none',ink,8)+path(driving?'M-4 -40L12 -28L31 -38':'M-4 -40L9 -23L23 -17','none','#c58b65',5));
   }
+  // Driver's-eye view: a padded rim, separate switch spokes and the horn pad.
   function steering(x,y,s=1) {
-    return group(x,y,s,circle(0,0,21,'none',ink,4)+circle(0,0,6,teal)+path('M-18 -6L0 1L18 -6M0 3v15','none',ink,3.4));
+    return group(x,y,s,
+      path('M0 -23C14 -23 24 -13 24 0C24 12 17 21 8 23Q0 25 -8 23C-18 20 -24 11 -24 0C-24 -13 -14 -23 0 -23Z','none',ink,5.4)+
+      path('M-18 -14Q-11 -22 0 -22Q10 -22 16 -16','none','#748a89',1.3)+
+      path('M-22 -5L-8 -2H8L22 -5L21 1L10 5L4 19H-4L-10 5L-21 1Z','#455d60',ink,1)+
+      path('M-4 7L0 16L4 7Z','#aebbb8')+
+      path('M-11 -3Q-9 -8 0 -8Q9 -8 11 -3L8 5Q4 9 0 9Q-4 9 -8 5Z','#31494d',ink,1)+
+      path('M-18 -1h4M14 -1h4','none','#d8e1d9',1.3));
+  }
+  function overheadSteering(x,y) {
+    return group(x,y,1,path('M0 0L15 1','none','#697f79',4)+
+      oval(0,0,4.6,12,'none',ink)+path('M0 -10L2 -3V4L0 10M2 0h-5','none',ink,1.7)+
+      oval(1,0,2.5,4.4,'#425b59'));
+  }
+  function sideSteering(x,y) {
+    return group(x,y,1,path('M1 0L25 13','none','#526b66',6)+
+      group(0,0,1,oval(0,0,3,17,'none',ink)+path('M0 -15v30','none',ink,2)+
+        path('M0 -4l4 2v5l-4 2Z','#425b59',ink),22));
   }
   D.fatigue=()=>rider(111,128,1.16)+cabinCam(208,46)+signal(285,83)+label(125,168,'眠気の兆候を検知')+label(287,130,'休憩を促す',clay);
-  D.ecall=()=>sedan(24,123,1)+arrow('M177 85Q208 57 247 83')+
+  D.ecall=()=>sedan(24,123,1)+path('M90 57L74 35','none',line,1.3)+
+    rect(44,13,59,25,ink,7)+label(74,31,'SOS',paper,15)+arrow('M177 85Q208 57 247 83')+
     rect(263,66,83,62,'#cadace',5,ink)+rect(293,96,22,32,teal,3)+
     path('M297 77h14m-7 -7v14','none',teal,3)+label(101,157,'車内のSOSボタン')+label(306,157,'救援センター');
   D.dashcam=()=>sedan(13,126,1.12)+camera(125,49,.6)+arrow('M190 87H235')+
@@ -117,7 +139,7 @@
     label(99,163,'内蔵カメラ')+label(302,163,'走行映像を記録');
   D.sentry=()=>oval(130,101,102,49,'#deebdf',teal)+sedan(65,119,.88)+human(55,112,.7)+
     arrow('M239 94H279')+phone(317,94)+label(131,168,'駐車中の接近を検知')+label(319,168,'録画・通知');
-  const bays=()=>rect(12,17,376,140,'#e0e6dd',10)+path('M21 80H379M35 80v64h83V80M135 80v64h83V80M235 80v64h83V80','none',paper,3);
+  const bays=()=>rect(12,17,376,140,'#e0e6dd',10)+path('M35 80v64h83V80M135 80v64h83V80M235 80v64h83V80','none',paper,3);
   D.apa=()=>bays()+overhead(76,51,.82)+overhead(77,112,.72,90,false)+overhead(279,112,.72,90,false)+
     arrow('M114 51H145Q177 51 177 81V112')+label(200,179,'空き区画を見つけ、駐車操作を支援');
   D.rpa=()=>bays()+overhead(178,89,.88,90)+arrow('M177 128v13')+human(311,65,.8)+phone(338,44)+
@@ -140,25 +162,36 @@
   D.transparent=()=>rect(18,22,364,130,'#dde3d7',10)+path('M30 119L156 59L207 87L276 46','none','#a3aea0',7)+
     `<g opacity=".48">${overhead(199,86,2.3)}</g>`+
     path('M159 62L186 72L197 67L209 86L174 95L151 86Z','#c4ad8c',ink,1.4)+label(200,177,'過去の路面映像を合成し、車体の下を表示');
-  D.handsoff=()=>steering(105,92,1.65)+path('M61 133l-12 9M149 133l12 9','none',clay,3)+arrow('M174 93H222')+dial(295,93,signal(0,0))+
+  D.handsoff=()=>path('M22 119Q32 81 52 66Q72 47 105 47Q142 47 162 69L179 97','none','#c0cec6',4)+
+    rect(81,56,48,19,'#536c67',8)+path('M88 68q5 -10 11 0M111 68q5 -10 11 0','none','#d6e5d6',1.5)+
+    steering(105,100,1.66)+arrow('M181 93H222')+dial(295,93,signal(0,0))+
     label(105,172,'手を離した状態')+label(295,172,'握り直すよう警告',clay);
-  function tire(x,y,r=28) { return wheel(x,y,r)+path(`M${x-r*.42} ${y-r*.56}l${r*.33} ${r*.38}`,'none',paper,3); }
+  function tire(x,y,r=28,angle=0) {
+    const spokes=Array.from({length:5},(_,i)=>group(0,0,1,
+      path('M-2 -4L-4 -16L1 -19L3 -5Z','#819491'),i*72)).join('');
+    return group(x,y,r/28,circle(0,0,28,ink)+circle(0,0,20,'#cdd6d1')+
+      group(0,0,1,spokes+circle(0,0,5,'#617775')+
+        path('M-3 -24h6','none','#cbd4ca',2),angle));
+  }
   D.esc=()=>lanes()+overhead(98,123,1.05,-12)+arrow('M145 115Q204 101 255 56',clay,true)+arrow('M148 124Q222 120 313 125')+
     label(282,32,'横滑りの方向',clay)+label(202,178,'各輪の制動で車の向きを整える',teal);
-  D.abs=()=>tire(77,91,35)+tire(202,91,35)+tire(327,91,35)+
+  D.abs=()=>tire(77,91,35)+tire(202,91,35,55)+tire(327,91,35,113)+
     arrow('M119 90H147')+arrow('M244 90H272')+
     label(77,152,'強く制動')+label(202,152,'制動を緩める',teal)+label(327,152,'再び制動')+
     path('M321 47Q201 12 84 47','none',teal,2,dots)+label(202,18,'繰り返す',teal);
   D.ebd=()=>overhead(188,96,2.25)+
-    path('M125 60v-12M123 131v12M245 59V35M245 132v24','none',clay,5)+
+    [60,132].map(y=>rect(126,y-5,19,10,ink,3)+rect(226,y-5,24,10,ink,3)+
+      path(`M131 ${y}h8M231 ${y}h14`,'none',orange,2.8)).join('')+
     label(115,30,'後輪')+label(256,23,'前輪')+label(200,181,'荷重に応じ、前後などの制動力を配分');
   D.ba=()=>path('M61 120h282','none',line,2)+rect(95,80,58,40,'#829b92',4)+rect(244,80,58,40,'#829b92',4)+
     rect(244,39,58,41,teal,4)+arrow('M167 94H224')+label(273,63,'補助','#fff',13)+
     label(123,152,'急いで踏む')+label(272,152,'制動力を上乗せ',teal);
   D.tcs=()=>tire(91,97,31)+path('M40 135q16 -9 33 0t33 0t33 0','none','#5894a1',3)+
     arrow('M142 90H201')+sedan(218,124,.96)+label(92,168,'駆動輪が空転',clay)+label(290,168,'駆動力を調整',teal);
-  D.rollover=()=>group(109,111,1,path('M-39 -12L-30 -55Q0 -64 29 -55L38 -14V0H-39Z','#7dc4af',ink,2)+
-    path('M-26 -48Q0 -54 24 -48L29 -27H-29Z',glass,ink)+rect(-37,0,12,10,ink,3)+rect(23,0,12,10,ink,3),-13)+
+  D.rollover=()=>group(109,114,1,path('M-39 -12L-35 -27L-29 -48Q-26 -55 -17 -56H18Q27 -55 30 -47L36 -28L39 -17V-4Q37 1 30 1H-29Q-38 0 -39 -4Z','#7dc4af',ink,2)+
+    path('M-26 -48Q0 -54 24 -48L29 -27H-29Z',glass,ink)+rect(-36,-3,12,13,ink,3)+rect(23,-3,12,13,ink,3)+
+    path('M-33 -22l14 3M33 -22l-14 3','none','#fff2bd',3)+
+    path('M-17 -10Q0 -7 17 -10','none',ink,3),-13)+
     path('M42 131H174','none',line,2)+arrow('M178 93H221')+dial(292,93,label(0,6,'制動',teal,19))+
     label(102,167,'横転の兆候')+label(290,167,'車体の傾きを抑制');
   D.isofix=()=>seat(112,125,1.35)+path('M94 104h17v10H94Z','none',clay,3)+
@@ -167,24 +200,31 @@
     label(115,168,'後席の座面と背もたれの間')+label(278,160,'固定金具に接続',clay);
   // Passenger compartment viewed from above. Front of the vehicle points right.
   function interior() {
-    const chair=(x,y)=>group(x,y,1,rect(-17,-15,33,30,'#a8c4b7',7,ink)+rect(-20,-10,9,20,'#76998b',4,ink)+path('M-4 -11v22M4 -10v20','none','#83a498',1));
+    const chair=(x,y)=>group(x,y,1,
+      path('M-14 -16Q-7 -18 0 -15L12 -16Q18 -16 18 -9V10Q18 16 12 16L0 15Q-7 18 -14 16Q-19 12 -18 0Q-19 -12 -14 -16Z','#b0c9b9',ink,1.2)+
+      path('M-11 -12Q-3 -9 11 -11M-11 12Q-3 9 11 11M-8 -8V8','none','#819d90',1.1)+
+      rect(-21,-8,9,16,'#78998a',4,ink));
     return path('M59 46Q64 31 93 30H269Q306 30 327 48Q346 71 344 94Q343 132 315 144Q295 154 267 154H91Q56 152 52 128Q43 96 59 46Z','#a8d3bb',ink,2)+
       path('M74 54Q78 42 99 42H261Q288 44 302 54L310 128Q294 143 260 142H99Q75 142 70 131Z','#edf0df',ink,1.2)+
+      path('M267 45Q280 77 277 138L288 136Q292 83 278 47Z','#859b94',ink,1)+
       path('M282 48Q323 62 322 94Q320 126 294 137L286 127Q300 91 275 55Z',glass,ink)+
       chair(222,67)+chair(222,117)+rect(107,48,46,88,'#aec5b5',9,ink)+rect(101,53,14,78,'#88a998',5,ink)+
-      path('M115 78h35M115 106h35','none','#7f9c90',1.3)+steering(260,66,.42);
+      path('M115 78h35M115 106h35','none','#7f9c90',1.3)+overheadSteering(256,66);
   }
   const cushion=(x,y,rx,ry)=>oval(x,y,rx,ry,'#ffbd79',clay)+path(`M${x-rx*.48} ${y+ry*.23}q${-rx*.16} ${-ry*.7} ${rx*.56} ${-ry*.84}`,'none','#fff2ca',2);
-  D.centerbag=()=>interior()+cushion(222,92,23,8)+label(200,178,'前席の間でふくらみ、乗員同士の接触を緩和');
+  D.centerbag=()=>interior()+[67,117].map(y=>group(216,y,1,
+    rect(-6,-12,13,24,'#4f8079',6,ink)+oval(-3,0,7,6,'#d5a582',ink))).join('')+cushion(222,92,20,9)+label(200,178,'前席の間でふくらみ、乗員同士の接触を緩和');
   D.sideBag=()=>interior()+cushion(220,47,21,7)+cushion(220,137,21,7)+label(200,178,'座席の外側から展開し、胸や腰を保護');
-  D.frontBag=()=>interior()+cushion(245,66,12,16)+cushion(252,117,17,16)+label(200,178,'ハンドルとダッシュボードから前席の乗員を保護');
-  D.curtain=()=>sedan(25,142,2.02)+path('M92 54Q112 15 174 8L209 16L236 44L215 49Q203 44 189 51Q172 45 157 54Q140 48 125 56Z','#ffbf82',clay,1.7)+
-    path('M133 31v19M159 22v25M188 21v23','none','#d6864e',1.4)+label(200,177,'側面の窓に沿って下り、頭部を保護');
+  D.frontBag=()=>interior()+cushion(247,66,11,14)+path('M274 104Q262 100 253 102Q239 105 239 118Q239 131 253 133Q266 134 275 126Z','#ffbd79',clay,1.2)+label(200,178,'ハンドルとダッシュボードから前席の乗員を保護');
+  D.curtain=()=>sedan(25,142,2.02)+group(25,142,2.02,
+    path('M24 -45L45 -63Q52 -68 74 -67L88 -64L102 -49L93 -48Q87 -51 79 -48Q72 -45 64 -48Q56 -50 49 -47Q42 -44 36 -46Z','#ffbf82',clay,.9)+
+    path('M48 -61l-3 11M67 -64v12M83 -61l4 9','none','#d6864e',.9))+
+    label(200,177,'側面の窓に沿って下り、頭部を保護');
   function legProtection(mode) {
     const knee=mode!=='seat';
-    return rider(139,130,1.2)+(knee?path('M209 64H274L290 118H222Z','#ccd8cb',ink,1.6):path('M124 89L151 120L170 113','none',ink,3))+
-      (mode==='d'?steering(201,69,.7):'')+
-      (knee?cushion(201,118,17,19):cushion(158,125,24,9))+
+    return rider(139,130,1.2,mode==='d')+(knee?path('M199 65Q212 60 247 62L274 67L282 117H222Q214 112 213 102L202 91Z','#ccd8cb',ink,1.6):path('M124 89L151 120L170 113','none',ink,3))+
+      (mode==='d'?sideSteering(180,79):'')+
+      (knee?path('M218 100Q225 110 219 126Q213 139 197 135Q181 131 181 116Q180 106 189 101Q199 96 210 99Z','#ffbd79',clay,1.4)+path('M187 117Q186 108 195 106','none','#fff2ca',2):cushion(158,125,24,9))+
       label(205,28,knee?(mode==='p'?'助手席のダッシュボード下':mode==='d'?'運転席のハンドル下':'ひざの前（座席区分は不明）'):'後席の座面の前側',clay)+
       label(202,177,knee?'脚が内装に当たる衝撃を緩和':'腰がベルトの下へ滑り込むのを抑える');
   }
@@ -218,7 +258,7 @@
   D.night=()=>rect(12,18,376,136,'#19353c',12)+path('M20 142L147 75H194L241 142Z','#344d50')+
     path('M102 141L156 85L137 140Z','#73795c')+human(183,103,.66)+
     group(301,89,1,rect(-53,-40,106,80,'#54706b',9)+rect(-48,-34,96,68,'#102a33',6)+
-      path('M-15 22L-8 -3L1 -4L14 22M-9 -4L-14 8M0 -3L9 5','none','#fbd788',4)+circle(-5,-12,5,'#fbd788'))+
+      path('M-6 -4L-4 7L-9 20M-4 7L3 11L8 20M-5 -4L-10 2L-13 7M-4 -3L1 3L6 4','none','#fbd788',4)+circle(-5,-12,5,'#fbd788'))+
     label(103,175,'夜間の前方')+label(298,175,'赤外線映像の例');
   D.mod=()=>oval(161,98,127,54,'#dfebdc',teal)+overhead(158,104,1.25)+human(247,94,.75)+arrow('M238 103l-16 16',clay,true)+signal(315,92)+label(200,178,'低速時などに、車の周りを動く人や物を警告');
   D.acc=()=>lanes()+overhead(73,69,.72)+arrow('M108 69H185')+label(285,75,'定速：設定速度を保つ')+

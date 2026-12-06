@@ -344,13 +344,13 @@ footer b{color:var(--ink2)}
 
 <footer>
   集計対象 = Autohome 月次販売ランキング（全体／合弁／エネルギー別）。各車種は複数グレードを持つため、<b>1グレードでも ● が付けば「標準装備あり」</b>、●はないが ○ なら「オプション設定」と車種単位で判定。
-  <br><b>分母について：</b>「全車基準」=対象全車を分母にし、仕様表に項目が載っていない車種は非搭載扱い。「掲載車基準」=その装備項目が仕様表に載っている車種だけを分母にする（＝未掲載車を判定から除外）。
+  <br><b>分母について：</b>「全車基準」=対象全車を分母にし、仕様表に項目が載っていない車種は非搭載扱い。「掲載車基準」=その装備項目が仕様表に載っている車種だけを分母にする（＝未掲載車を判定から除外）。「分布」の行は仕様表に載っていない車種と「なし」を区別できないため、常に全車基準。スペアタイヤの「なし」など、装備が無いことを表す区分は「あり」に数えない。グレードで区分が違う車種は、強弱のある区分（ヘッドライト・スペアタイヤなど）ではいちばん上の区分に、ブランドや方式のように順序の無い区分（地図・チップ・変速機・電池など）では最も多くのグレードが採用している区分に数える。
   モーダルでは「全グレード標準／一部グレードのみ標準／OPのみ／非搭載／未掲載」を分けて表示。
   <br><b>メーカー別（全車種）について：</b>汽车之家の車系月販ランキング（全件・約650車系）で最新月に販売実績がある車種のうち、販売台数で市場の約95%を占める主要メーカー（汽车之家のブランド単位・約50ブランド）のもの。停售（販売終了）の車系は除く。仕様表を取得できた車種だけで集計する。
   メーカーの選択肢は、中国ブランドを企業グループ（BYD・吉利など）、海外ブランドを国ごとにまとめて月販の多い順に並べ、「▸ グループ全体」を選ぶとそのグループのブランドをまとめて集計する。
   エネルギーは車系の中のグレードに含まれる種類で判定（ICEとHEVのグレードがある車系は両方に数える）。縦線は、同じボディ・エネルギー条件で全メーカーの車種をまとめた装着率。
   <br><b>数え方：</b>「車種数」＝車種の数で数える。「販売台数」＝各車種の月販台数で重み付けし、売れた台数のうち何%に付いているかを出す（メーカー別・総合ランキングで使える）。
-  <br><b>推移について：</b>2025年9月から。各月に販売実績のある車種（総合ランキングは各月の上位N位）を、その月の翌月中旬に近い時点の仕様表で判定。
+  <br><b>推移について：</b>2025年9月から。各月に販売実績のある車種（総合ランキングは各月の上位N位。最新月はバーと同じ汽车之家の总榜の順位）を、その月の翌月中旬に近い時点の仕様表で判定。
   汽车之家の月販ランキングは直近12か月しか公開されないため、それより前の月（2025年9・10月）は、このサイトで保存しておいた総合ランキングTop100の販売台数で集計している。
   そのためメーカー別では、その月はTop100に入った車種だけの参考値として点線で表示し、Top100の車種がそのメーカーの販売の6割未満なら表示しない。
   当時ランキング圏外だった車種は過去の仕様表が無いことがあり、古い月は主に売れ筋の車種で集計している（販売台数ベースでは販売の8〜9割以上をカバー）。今後は毎月の蓄積で延びる。
@@ -372,7 +372,7 @@ footer b{color:var(--ink2)}
 <script>
 const CAT_COLORS={'安全・運転支援':'var(--safe)','快適・利便':'var(--comf)','コネクト・スマート':'var(--conn)','外装・灯火':'var(--light)','パワートレイン・足回り':'var(--power)','スペック・構造':'#0891b2','その他':'var(--misc)'};
 const SEG_COLORS=['#bfdbfe','#93c5fd','#60a5fa','#3b82f6','#2563eb','#1e40af','#0e7490','#0891b2','#7c3aed','#9333ea','#db2777','#e11d48','#ea580c','#d97706','#ca8a04','#65a30d','#16a34a','#059669','#0d9488','#6366f1']; // 多区分でも区別できる拡張パレット
-function segColor(k,cats){const l=cats&&cats[k-1]; if(l&&l.indexOf('その他')>=0) return '#94a3b8'; return SEG_COLORS[Math.min(k,SEG_COLORS.length-1)];}
+function segColor(k,cats){const l=cats&&cats[k-1]; if(l&&l.indexOf('その他')>=0) return '#94a3b8'; if(l==='なし'||l==='不可') return '#cbd5e1'; return SEG_COLORS[Math.min(k,SEG_COLORS.length-1)];}
 const B36='0123456789abcdefghijklmnopqrstuvwxyz';
 const d36=ch=>{const i=B36.indexOf(ch);return i<0?0:i;};
 const DS_GROUP_NAMES={guochan:'中国系メーカー',hezi:'合弁メーカー'};
@@ -393,6 +393,9 @@ function datasetLabel(key=dsKey()){
 function originalName(f){return state.showOriginal&&f.zh?`<span class="sec">原語：${esc(f.zh)}</span>`:'';}
 function originalModalLabel(f){return state.showOriginal&&f.zh?`（原語：${esc(f.zh)}）`:'';}
 function distributionLabel(value){return DIST_LABELS[value]||value;}
+// 分布の区分のうち「その装備が無い」ことを表すもの（スペアタイヤ＝なし、後席格納＝不可）。「あり」に数えない
+const NONE_CATS=new Set(['なし','不可']);
+function isHaveCat(f,k){ return k>0&&!(f&&f.cats&&NONE_CATS.has(f.cats[k-1])); }
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 
 function computeRows(){
@@ -409,9 +412,9 @@ function computeRows(){
   });
   let drows=DISTFEATS.map((f,j)=>{
     const dist=T.dists[j];
-    const have=dist.reduce((a,b,idx)=>idx>0?a+b:a,0);
+    const have=dist.reduce((a,b,idx)=>isHaveCat(f,idx)?a+b:a,0);
     let base=null;
-    if(B){const bh=B.dists[j].reduce((a,b,idx)=>idx>0?a+b:a,0); base=B.total?bh/B.total*100:0;}
+    if(B){const bh=B.dists[j].reduce((a,b,idx)=>isHaveCat(f,idx)?a+b:a,0); base=B.total?bh/B.total*100:0;}
     return {kind:'dist',f,j,o:(f.o!=null?f.o:1e9),tie:1e6+j,dist,have,total,
             sortVal:total?have/total*100:0,base};
   });
@@ -463,7 +466,12 @@ function fmtN(n){ return useUnits()?fmtUnits(n):String(Math.round(n||0)); }
 // ---- 推移（equip_history.json：2025年9月からの月別の装備と販売台数。top100Months の月は総合Top100の分だけ）----
 let HIST=null, histPromise=null, histError='', histCache={key:'',sel:null,base:null};
 function histWanted(){ return isMaker()||state.primary==='overall'; }
-function histReady(){ return !!(HIST&&HIST.nfeat===FEATS.length&&HIST.ndist===DISTFEATS.length); }
+// 分布項目の区分名の並び（区分の並びを変えた後に、古い推移を新しい区分名で読まないよう照合する）
+let distSigFor=null, distSigVal='';
+function distSig(){ if(distSigFor!==DISTFEATS){ distSigFor=DISTFEATS; distSigVal=JSON.stringify(DISTFEATS.map(f=>f.cats||[])); } return distSigVal; }
+let HIST_NEEDS_DCATS=false;   // equip_data/lineup が historyNeedsDcats なら、dcats の無い（区分の並びが分からない）推移は使わない
+function histReady(){ return !!(HIST&&HIST.nfeat===FEATS.length&&HIST.ndist===DISTFEATS.length
+  &&(HIST._dsig?HIST._dsig===distSig():!HIST_NEEDS_DCATS)); }
 function loadHist(){
   if(HIST) return Promise.resolve(HIST);
   if(!histPromise){
@@ -472,6 +480,7 @@ function loadHist(){
       if(!res.ok) throw new Error(res.status===404?'まだ公開されていません（404）':'HTTP '+res.status);
       const d=await res.json();
       if(!Array.isArray(d.months)||!Array.isArray(d.cars)) throw new Error('データ形式が正しくありません');
+      d._dsig=Array.isArray(d.dcats)?JSON.stringify(d.dcats):null;
       HIST=d; histError=''; histCache={key:'',sel:null,base:null}; return d;
     })().catch(e=>{histError=String(e&&e.message||e); histPromise=null; throw e;});
   }
@@ -489,6 +498,7 @@ function histCars(kind){
 function histCompute(cars,topN){
   // 月ごとに、その月に売れていた車（総合は上位N位）の装備で搭載率を出す。仕様が分かる割合が半分未満の月は欠測
   const W=useUnits(), M=HIST.months.length, F=FEATS.length, D=DISTFEATS.length;
+  const noneCode=DISTFEATS.map(f=>(f.cats||[]).map((c,i)=>NONE_CATS.has(c)?i+1:0).filter(Boolean));
   const bin=Array.from({length:F},()=>new Array(M).fill(null));
   const dist=Array.from({length:D},()=>new Array(M).fill(null));
   const cover=new Array(M).fill(null), totals=new Array(M).fill(0), counts=new Array(M).fill(0);
@@ -499,13 +509,14 @@ function histCompute(cars,topN){
       const e=c.m[i]; if(!e) continue;
       const si=e[0], u=e[1], rk=e[2];
       if(topN){ if(!(rk>0&&rk<=topN)) continue; } else if(!(u>0)) continue;
-      const w=W?u:1; if(!w) continue;
+      // 総合ランキングは、バーと同じ表（总榜）の台数が全件表と違う車種だけ e[3] に入っている
+      const w=W?((topN&&e.length>3)?e[3]:u):1; if(!w) continue;
       all+=w; if(si<0) continue;
       total+=w; n++;
       const sd=c.snaps[si], sv=sd[0], dc=sd[1];
       for(let f=0;f<F;f++){const ch=sv.charCodeAt(f);
         if(ch===51){std[f]+=w;lst[f]+=w;}else if(ch===50){opt[f]+=w;lst[f]+=w;}else if(ch===49){lst[f]+=w;}}
-      for(let j=0;j<D;j++){ if(dc.charCodeAt(j)!==48) have[j]+=w; }
+      for(let j=0;j<D;j++){ const code=d36(dc[j]); if(code>0&&!noneCode[j].includes(code)) have[j]+=w; }
     }
     cover[i]=all?total/all:null; totals[i]=total; counts[i]=n;
     if(!total||total/all<0.5) continue;
@@ -683,7 +694,9 @@ function makerCars(){
   const set=selBidSet();
   return LINEUP.cars.filter(c=>set.has(c.bid) && (!state.mk||c.mk===state.mk) && carPasses(c));
 }
-function curCars(){ return isMaker()? makerCars() : curDS().cars.slice(0,state.scope); }
+// ランキングの車種のうち、仕様表を取得できなかった車種（t=0）は判定できないので集計から外す
+function rankCars(){ return curDS().cars.slice(0,state.scope); }
+function curCars(){ return isMaker()? makerCars() : rankCars().filter(c=>c.t>0); }
 function baseline(){
   if(!isMaker()||!state.cmp||!LINEUP) return null;
   const key=state.body+'|'+state.men+'|'+FEATS.length+'|'+useUnits();
@@ -715,7 +728,8 @@ function renderNote(total){
   const mlbl=useUnits()?` ・ 数え方=販売台数（月販計 ${fmtUnits(total)}）`:'';
   if(!isMaker()){
     mnote.style.display='none';
-    document.getElementById('dsnote').innerHTML=`<b>${esc(datasetLabel())}</b> ・ 対象 ${n}車種（${state.scope===999?'全件':'上位'+state.scope}）・ 分母=${dlbl}${mlbl}`;
+    const noSpec=rankCars().length-n;
+    document.getElementById('dsnote').innerHTML=`<b>${esc(datasetLabel())}</b> ・ 対象 ${n}車種（${state.scope===999?'全件':'上位'+state.scope}${noSpec>0?`。仕様表が取得できない${noSpec}車種を除く`:''}）・ 分母=${dlbl}${mlbl}`;
     return;
   }
   const b=curBrand();
@@ -760,7 +774,7 @@ function binBreakdown(fi){
 function binTip(r){
   const b=binBreakdown(r.i), listedOnly=state.denom==='listed';
   const den=b.full+b.part+b.opt+b.none+(listedOnly?0:b.un);
-  const fmt=n=>useUnits()?fmtUnits(n):Math.round(n)+'台', pct=n=>den?Math.round(n/den*100):0;
+  const fmt=n=>useUnits()?fmtUnits(n):Math.round(n)+'車種', pct=n=>den?Math.round(n/den*100):0;
   const row=(sw,lab,n)=>`<div class="tiprow"><i style="${sw}"></i><span>${lab}</span><b>${fmt(n)} (${pct(n)}%)</b></div>`;
   let h=`<div class="tiptitle">${esc(r.f.item)}</div>`;
   if(b.full) h+=row('background:var(--std2)','標準（全グレード）',b.full);
@@ -780,12 +794,12 @@ function distRow(r){
     const n=r.dist[k]; if(!n) continue;
     const w=n/total*100, col=segColor(k,r.f.cats);
     seg+=`<div class="segpart" style="width:${w.toFixed(1)}%;min-width:4px;background:${col}"></div>`;
-    tip+=`<div class="tiprow"><i style="background:${col}"></i><span>${esc(distributionLabel(r.f.cats[k-1]))}</span><b>${useUnits()?fmtUnits(n):n+'台'} (${Math.round(w)}%)</b></div>`;
+    tip+=`<div class="tiprow"><i style="background:${col}"></i><span>${esc(distributionLabel(r.f.cats[k-1]))}</span><b>${useUnits()?fmtUnits(n):n+'車種'} (${Math.round(w)}%)</b></div>`;
   }
   const none=r.dist[0];
   if(none){const w=none/total*100;
     seg+=`<div class="segpart" style="width:${w.toFixed(1)}%;background:var(--panel2)"></div>`;
-    tip+=`<div class="tiprow"><i style="background:#e2e8f0;border:1px solid var(--line)"></i><span>なし / 未掲載</span><b>${useUnits()?fmtUnits(none):none+'台'} (${Math.round(w)}%)</b></div>`;}
+    tip+=`<div class="tiprow"><i style="background:#e2e8f0;border:1px solid var(--line)"></i><span>なし / 未掲載</span><b>${useUnits()?fmtUnits(none):none+'車種'} (${Math.round(w)}%)</b></div>`;}
   const hasBase=r.base!=null;
   if(hasBase) tip+=`<div class="tiprow"><i style="background:#0f172a;width:3px"></i><span>全メーカー平均（あり）</span><b>${Math.round(r.base)}%</b></div>`;
   tip+=`<div class="tiphint">クリックで車種の一覧</div>`;
@@ -855,7 +869,7 @@ function syncFeatures(){
   // ランキング用（equip_data.json）とメーカー別（equip_lineup.json）で装備リストを切り替える
   const d=isMaker()?LINEUP:MAIN;
   if(!d||FEATS===d.features) return;
-  FEATS=d.features; DISTFEATS=d.distFeatures; CATS=d.cats; baseCache={key:'',val:null};
+  FEATS=d.features; DISTFEATS=d.distFeatures; CATS=d.cats; baseCache={key:'',val:null}; HIST_NEEDS_DCATS=d.historyNeedsDcats===true;
   if(state.cat!=='ALL'&&!CATS.includes(state.cat)) state.cat='ALL';
   buildCattabs();
 }
@@ -982,14 +996,14 @@ function openBin(fi){
     if(den) uShare=` ・ <b>販売台数ベース：標準 ${Math.round((sumU(allStd)+sumU(partStd))/den*100)}%・OPのみ ${Math.round(sumU(optOnly)/den*100)}%</b>`;
   }
   document.getElementById('mSub').innerHTML=`${esc(f.cat)}${originalModalLabel(f)} ・ ${esc(viewLabel())} ${cars.length}車種　|　`
-    +`<b style="color:var(--std2)">標準あり ${stdCars}台</b>（${Math.round(stdCars/denom*100)}%）= 全グレード ${allStd.length} ＋ 一部 ${partStd.length}`
+    +`<b style="color:var(--std2)">標準あり ${stdCars}車種</b>（${Math.round(stdCars/denom*100)}%）= 全グレード ${allStd.length} ＋ 一部 ${partStd.length}`
     +` ・ <b style="color:#d97706">OPのみ ${optOnly.length}</b> ・ 非搭載 ${absent.length} ・ 未掲載 ${unlisted.length}`+uShare+exInline(f,'b'+fi);
   const gr=(rec,type)=>{if(!rec.t)return '';
     const nsT=(rec.ns===35&&rec.t>35)?(rec.full?rec.t:'35+'):rec.ns, noT=(rec.no===35&&rec.t>35)?'35+':rec.no;
     if(type==='std')return `<span class="grade"><b class="g-std">標準 ${nsT}/${rec.t}</b>${rec.no?` <span class="g-opt">OP ${noT}</span>`:''}</span>`;
     if(type==='opt')return `<span class="grade"><b class="g-opt">OP ${noT}/${rec.t}</b></span>`;
     return `<span class="grade g-non">0/${rec.t}</span>`;};
-  const blk=(title,arr,type,dim)=>arr.length?`<div class="mcol"><h4>${title} — ${arr.length}台</h4>${arr.map(r=>carRow(r.c,gr(r,type),dim)).join('')}</div>`:'';
+  const blk=(title,arr,type,dim)=>arr.length?`<div class="mcol"><h4>${title} — ${arr.length}車種</h4>${arr.map(r=>carRow(r.c,gr(r,type),dim)).join('')}</div>`:'';
   let h=blk('● 全グレード標準',allStd,'std',false)+blk('◐ 一部グレードのみ標準',partStd,'std',false)
        +blk('○ オプションのみ',optOnly,'opt',false)+blk('— 非搭載（掲載あり）',absent,'non',true)
        +blk('・ 未掲載',unlisted,'non',true);
@@ -1006,9 +1020,9 @@ function openDist(j){
   document.getElementById('mSub').innerHTML=`${esc(f.cat)}${originalModalLabel(f)} ・ ${esc(viewLabel())} ${cars.length}車種　|　`+parts.map(esc).join(' ・ ')+exInline(f,'d'+j);
   let h='';
   for(let k=K;k>=1;k--){const col=segColor(k,f.cats);
-    if(groups[k].length) h+=`<div class="mcol"><h4><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};margin-right:5px"></span>${esc(distributionLabel(f.cats[k-1]))} — ${groups[k].length}台</h4>`
+    if(groups[k].length) h+=`<div class="mcol"><h4><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};margin-right:5px"></span>${esc(distributionLabel(f.cats[k-1]))} — ${groups[k].length}車種</h4>`
       +groups[k].map(c=>carRow(c,'',false)).join('')+'</div>';}
-  if(groups[0].length) h+=`<div class="mcol"><h4>なし / 未掲載 — ${groups[0].length}台</h4>`+groups[0].map(c=>carRow(c,'',true)).join('')+'</div>';
+  if(groups[0].length) h+=`<div class="mcol"><h4>なし / 未掲載 — ${groups[0].length}車種</h4>`+groups[0].map(c=>carRow(c,'',true)).join('')+'</div>';
   showModal(h);
 }
 let modalPreviousFocus=null;

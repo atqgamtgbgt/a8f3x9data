@@ -106,6 +106,10 @@ if (fs.existsSync(historyPath)) {
   if (h.nfeat !== data.features.length || h.ndist !== data.distFeatures.length) {
     throw new Error('equip_history.json: feature count differs from equip_data.json (' + h.nfeat + '/' + h.ndist + ')');
   }
+  // 分布項目の区分の並び（画面は dcats が一致しない推移を使わない）
+  if (h.dcats !== undefined && JSON.stringify(h.dcats) !== JSON.stringify(data.distFeatures.map(f => f.cats))) {
+    throw new Error('equip_history.json: dcats differ from equip_data.json distFeatures[].cats (built with another catalog)');
+  }
   if (h.top100Months !== undefined) {
     if (!Array.isArray(h.top100Months) || h.top100Months.some(i => !Number.isInteger(i) || i < 0 || i >= h.months.length)) {
       throw new Error('equip_history.json: top100Months must be month indexes');
@@ -119,6 +123,7 @@ if (fs.existsSync(historyPath)) {
       if (sn[0].length !== h.nfeat || sn[1].length !== h.ndist) throw new Error('History snapshot length mismatch: ' + car.name);
     }
     for (const e of car.m) {
+      if (!Array.isArray(e) || (e.length !== 3 && e.length !== 4)) throw new Error('History month entry must be [snap, units, rank(, rankUnits)]: ' + car.name);
       if (e[0] >= (car.snaps || []).length) throw new Error('History snapshot index out of range: ' + car.name);
     }
   }

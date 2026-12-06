@@ -6600,7 +6600,7 @@ function cdsSetMidTab(tab) {
   var CDS_SOURCE_URLS = {
     'zenntai':    'https://www.sohu.com/a/1099395111_115312',
     'export':     'https://www.sohu.com/a/1106645613_115312',
-    'jishuhaiex': 'https://www.sohu.com/a/1085170493_115312',
+    'jishuhaiex': 'https://www.sohu.com/a/1110693992_115312',
     'import':     'https://www.sohu.com/a/1107256295_115312',
     'china':      'https://www.sohu.com/a/1110019262_115312',
     'worldshare': 'https://www.sohu.com/a/1096060597_115312',

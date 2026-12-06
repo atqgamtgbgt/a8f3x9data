@@ -3268,6 +3268,8 @@ div[style*="position: absolute"][style*="z-index: 9999999"] {
     column-gap: 6px;
   }
   .cds-gc-label { font-size: 0.64rem; line-height: 1.25; letter-spacing: 0; white-space: normal; }
+  /* 見出しの無いグループ（利益率・在庫・値引き率・中国系など）は、ボタンが見出し用の狭い列に入らないよう全幅を使う */
+  .cds-gc > .cds-gc-items:first-child { grid-column: 1 / -1; }
   .cds-gc-items .nav-link { padding: 3px 10px; font-size: 0.78rem; }
 }
 

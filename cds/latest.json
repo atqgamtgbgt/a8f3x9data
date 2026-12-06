@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-06T03:25:08+00:00",
- "total": 250,
+ "updated_at": "2026-12-06T14:22:58+00:00",
+ "total": 251,
  "articles": [
+  {
+   "id": "1111074957",
+   "title": "乘用车新车的分级测算探讨—11月",
+   "published_at": "2026-12-06T15:29+08:00",
+   "url": "https://www.sohu.com/a/1111074957_115312",
+   "topic": "segment",
+   "topic_label": "セグメント・車種",
+   "path": "cds/articles/2026/12/1111074957",
+   "image_count": 9,
+   "images_saved": 9,
+   "text_chars": 3984,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  近期乘用车市场的传统车市场推出新车型逐步放缓，新能源大幅增加新品投放。目前主力车企产品逐步进入多生孩子好竞争的局面，车企呈现剧烈的价格竞争和破圈趋势。这些传统车和新能源车的新车型如何归类也是很重要的，每家都有自己的分级模式，但我们还是习惯用行业相对主流的源自于德",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1111074957/img/01.jpg",
+   "fetched_at": "2026-12-06T14:22:57+00:00"
+  },
   {
    "id": "1110693992",
    "title": "2026年1-10月中国车企出口流向与海外自主品牌数据跟踪",
@@ -949,22 +965,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1083353151/img/01.jpg",
    "fetched_at": "2026-10-10T12:58:37+00:00"
-  },
-  {
-   "id": "1083062554",
-   "title": "全国分省区汽车生产分析-长四角的汽车制造优势凸显",
-   "published_at": "2026-10-01T12:30+08:00",
-   "url": "https://www.sohu.com/a/1083062554_115312",
-   "topic": "stats",
-   "topic_label": "産業統計",
-   "path": "cds/articles/2026/10/1083062554",
-   "image_count": 7,
-   "images_saved": 7,
-   "text_chars": 2303,
-   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2015-2026年国内汽车产量结构持续重构，新能源转型进一步放大区域产量分化，核心是各地产量此消彼长，并非简单的产能增减。总量上，全国汽车产量历经周期波动后回升，2026 年1-8 月总产量同比小幅下滑3%，增长动力主要依靠新能源拉动。  区域层面，长四角（长",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/10/1083062554/img/01.jpg",
-   "fetched_at": "2026-10-10T12:58:26+00:00"
   }
  ]
 }

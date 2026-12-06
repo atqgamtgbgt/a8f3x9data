@@ -1700,6 +1700,34 @@ window.INFO_REGISTRY = {
   },
 
   // ── 中国系海外販売（中国系ブランド輸出）グループ ──
+  'cnoverseas-2026-1to10': {
+    title: '2026年1-10月 中国系ブランドの海外販売481万台（+71%）— 10月53.1万台（+48%）、海外シェア8.7%',
+    source: '崔東樹',
+    date: '2026年12月5日',
+    url: 'https://www.sohu.com/a/1110693992_115312',
+    highlights: [
+      '海外の統計可能な市場での中国系ブランドの販売は、<strong>2026年1-10月 481万台（+71%）</strong>。9月は58.9万台で過去最高、10月は<strong>53.1万台（+48%）</strong>で1-5月の水準を上回る。',
+      'この記事で2021年以降の月次が改訂された（集計できる市場が増えた）。2026年1-8月は336万台→<strong>369万台</strong>、2025年通年は354万台（+28%）のまま。',
+      '地域別（1-10月）は<strong>EU 120.2万台（+108%）</strong>・中南米118.3万台（+146%）・ロシア中央アジア75.4万台（−1%）・東南アジア51.0万台（+69%）・中東49.5万台（+60%）。構成比はEU 25.0%・中南米24.6%で、ロシア中央アジアは15.7%（−11pt）に下がった。',
+      '海外市場での中国系のシェアは1-10月 <strong>8.7%（+3pt）</strong>。南半球22.9%、欧州12.9%、アジアその他6.9%。10月単月は欧州15.9%・南半球25.3%。',
+      '中国系NEVの海外シェアは1-10月 <strong>25.8%（+10pt）</strong>。南半球79.7%、アジアその他46.9%、欧州19.6%（イタリア40.9%、英国29.3%）。',
+      '地域別ブランドシェア（1-10月）：ロシア中央アジアで<strong>中国系51.7%</strong>の首位。オセアニア27.9%・アフリカ22.5%・中南米21.5%・中東16.3%・東南アジア15.4%・EU 9.1%。前年からオセアニア+11.9pt・中南米+11.3pt。',
+      'メーカー別の地域シェア（1-10月）：BYDはオセアニア8.2%（+4.3pt）・中南米4.1%（+2.0pt）、奇瑞はロシア中央アジア16.9%。トヨタはアフリカ−4.8pt・中東−3.8pt・オセアニア−3.4pt。',
+      '国別（1-10月、全体）：ロシアは奇瑞22.0万・長城16.2万・吉利12.6万台、ブラジルはBYD 18.8万・奇瑞10.2万台、英国は奇瑞13.7万・上汽9.3万・BYD 7.5万台、インドは上汽6.7万台。'
+    ],
+    sections: [
+      { heading:'1. 海外販売の推移', body:'<p>海外の統計可能な市場での中国系ブランドの小売（改訂後）は、2021年79.2万台 → 2022年105.4万台 → 2023年185.2万台 → 2024年275.6万台 → <strong>2025年353.6万台（+28%）</strong>。2026年は1月37.7万台、6月55.1万台、9月58.9万台（過去最高）、10月53.1万台で、<strong>1-10月481万台（+71%）</strong>。夏に高くなる「ジェットコースター型」の動きだが、10月も1-5月のピークを上回った。</p>' },
+      { heading:'2. 地域別', body:'<p>1-10月：EU 120.2万台（+108%）、中南米118.3万台（+146%）、ロシア中央アジア75.4万台（−1%）、東南アジア51.0万台（+69%）、中東49.5万台（+60%）、オセアニア33.3万台（+80%）、アフリカ21.1万台（+74%）、南アジア9.4万台（+56%）、日韓2.7万台（+275%）。<br>以前は統計の取りにくいアフリカなどへの輸出が多かったが、いまは東南アジア・中南米・EUなどでの伸びが目立つ。前年までの基数が大きいロシア中央アジアは横ばい。</p>' },
+      { heading:'3. 海外シェア', body:'<p>中国系の海外シェアは2021年1.4% → 2025年5.7% → <strong>2026年1-10月8.7%</strong>（3Q 9.8%、10月9.5%）。南半球22.9%、欧州12.9%（英国15.7%、イタリア12.4%、ノルウェー14.3%）、アジアその他6.9%、北米2.0%。<br>NEVでは2025年15.8% → <strong>1-10月25.8%</strong>。南半球79.7%、アジア（中国を除く）34.8%（うち日韓以外のアジア46.9%）、欧州19.6%。中国からのNEV輸出が好調なうえ、米国のNEV市場が縮んだことも効いている。</p>' },
+      { heading:'4. ブランド系・メーカー別・国別', body:'<p>海外全体のブランド系シェアは日系32.3%、米系14.8%、欧系14.2%、独系13.6%、韓系10.4%、中国系8.7%。中国系はロシア中央アジアで首位、オセアニア・アフリカ・東南アジアでは日系に次ぐ2位、EU・中東・中南米では欧州系・日系に次ぐ3位。<br>国別（主要30か国）ではロシア・ブラジル・英国・オーストラリア・タイが大きく、NEV（主要34か国）はBYDがブラジル18.8万台・オーストラリア9.0万台・英国7.5万台など。インドは上汽（MG）が中心。</p>' }
+    ],
+    rawText: `2025年中国自主车企在海外部分能持续统计的地区的当地销量354万台，同比增长28%；2026年10月的中国海外市场自主品牌销量53.1万台，同比增长48%，1-10月的中国海外市场自主品牌可统计销量481万台，同比增长71%，中国自主的海外部分可统计市场的零售表现很好。
+
+我们总体自主汽车销量2026年1-10月在海外市场的份额8.7%，同比提升3个百分点。自主汽车在全球各地销量差异巨大，南半球23%，欧洲13%，东南亚和中东在10%左右，但出口美国、日韩还是很谨慎的。2026年1-10月自主新能源乘用车海外市场销量份额25.8%，同比2025年同期提升10个百分点。其中自主品牌在南半球的新能源份额79.7%，在东南亚等地区达到47%，欧洲达到19.6%。
+
+目前2026年1-10月中国自主海外销量份额主要是俄罗斯超强，大洋洲、中南美、非洲等地区超20%，中东、东南亚份额在15%左右，欧盟9%，日韩和美国几乎为零。`
+  },
+
   'cnoverseas-2026-1to8': {
     title: '2026年1-8月 中国系ブランドの海外販売336万台（+59%）— 8月44.2万台（+52%）、海外シェア7.8%',
     source: '崔東樹',
@@ -3182,22 +3210,22 @@ window.INFO_PANE_MAP = {
   'dc-newforces':    'cndc-2025',
   'dc-import':       'cndc-2025',
   // 中国系海外販売（自主品牌輸出）グループ
-  'jh-monthly-trend':           'cnoverseas-2026-1to8',
-  'jh-yoy-trend':               'cnoverseas-2026-1to8',
-  'jh-yoy-trend-tabs':          'cnoverseas-2026-1to8',
-  'jh-brand-share':             'cnoverseas-2026-1to8',
-  'jh-region-share':            'cnoverseas-2026-1to8',
-  'jh-region-share-tabs':       'cnoverseas-2026-1to8',
-  'jh-region-volume':           'cnoverseas-2026-1to8',
-  'jh-country-share':           'cnoverseas-2026-1to8',
-  'jh-country-share-tabs':      'cnoverseas-2026-1to8',
-  'jh-country-maker':           'cnoverseas-2026-1to8',
-  'jh-country-maker-nev':       'cnoverseas-2026-1to8',
+  'jh-monthly-trend':           ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-yoy-trend':               ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-yoy-trend-tabs':          ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-brand-share':             ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-region-share':            ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-region-share-tabs':       ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-region-volume':           ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-country-share':           ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-country-share-tabs':      ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-country-maker':           ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
+  'jh-country-maker-nev':       ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
   'jh-maker-nev':               'cnoverseas-2026-1to2',
   'jh-maker-total':             'cnoverseas-2026-1to2',
   'jh-russia-detail':           'cnoverseas-2026-1to2',
   'jh-russia-tabs':             'cnoverseas-2026-1to2',
-  'jh-world-maker-region':      'cnoverseas-2026-1to8',
+  'jh-world-maker-region':      ['cnoverseas-2026-1to10','cnoverseas-2026-1to8'],
   'jh-world-maker-region-tabs': 'cnoverseas-2026-1to8',
   // NEV新エネ車製品技術線路グループ
   'nev-tax-reduction': ['cnnev-newproducts-2026-11','cnnev-newproducts-2026-10'],
@@ -3218,6 +3246,9 @@ window.INFO_PANE_MAP = {
   'topic-reg-city':     'cntopic-mps-2026h1',
   'topic-mcap':         'cntopic-mcap-2026-9',
   'topic-mcap-stock':   'cntopic-mcap-2026-9',
+  'topic-mcap-parts':   'cntopic-mcap-2026-9',
+  'topic-h1-battery':   'cntopic-h1-2026',
+  'topic-g500-co':      'cntopic-g500-2025',
   'topic-scrap':        'cntopic-scrap-2025',
   'topic-scrap-pop':    'cntopic-scrap-2025',
   'topic-used':         'cntopic-used-2026-8',

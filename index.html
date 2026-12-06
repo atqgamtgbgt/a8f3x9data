@@ -5199,6 +5199,7 @@ body.tray-open { padding-bottom: 105px; }
                     <button class="nav-link" data-cds-topic-target="#topic-h1-stock">📦 在庫・支払サイト</button>
                     <button class="nav-link" data-cds-topic-target="#topic-h1-cost">📊 粗利率・費用率</button>
                     <button class="nav-link" data-cds-topic-target="#topic-h1-cash">💴 キャッシュフロー</button>
+                    <button class="nav-link" data-cds-topic-target="#topic-h1-battery">🔋 電池・販売店</button>
                   </div>
                 </div>
                 <div class="cds-gc">
@@ -5218,6 +5219,7 @@ body.tray-open { padding-bottom: 105px; }
                     <button class="nav-link" data-cds-topic-target="#topic-g500-auto">🏆 グローバル500の自動車企業（2025年版）</button>
                     <button class="nav-link" data-cds-topic-target="#topic-g500-all">🌐 グローバル500の国別・全体（2025年版）</button>
                     <button class="nav-link" data-cds-topic-target="#topic-g500-ind">🏭 グローバル500の業種別（2025年版）</button>
+                    <button class="nav-link" data-cds-topic-target="#topic-g500-co">🏢 グローバル500の業種別の上位10社（2025年版）</button>
                   </div>
                 </div>
                 <div class="cds-gc">
@@ -5276,6 +5278,7 @@ body.tray-open { padding-bottom: 105px; }
                   <div class="cds-gc-items">
                     <button class="nav-link" data-cds-topic-target="#topic-mcap">💹 時価総額（26年9月）</button>
                     <button class="nav-link" data-cds-topic-target="#topic-mcap-stock">🏢 企業別の時価総額（26年9月）</button>
+                    <button class="nav-link" data-cds-topic-target="#topic-mcap-parts">🔩 部品・電池の時価総額（26年9月）</button>
                   </div>
                 </div>
                 <div class="cds-gc">
@@ -6819,7 +6822,7 @@ body.tray-open { padding-bottom: 105px; }
             <div class="cds-pane" id="jh-yoy-trend">
               <div class="chart-card">
                 <div class="chart-title">📊 中国系ブランド 海外販売 前年比伸び率（年次）</div>
-                <div class="chart-subtitle">1-7月・8月・1-8月累計・9-12月・通年（2021年の前年比は通年のみ）</div>
+                <div class="chart-subtitle">1-9月・10月・1-10月累計・11-12月・通年（2021年の前年比は通年のみ）。2026年12月の記事で2021年以降の月次が改訂された（2026年1-8月は336万台→369万台）</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="jh-yoy-trend-tabs">
                   <button class="btn btn-sm btn-primary active" onclick="jhSetYoyView('growth',this)">前年比伸び率（%）</button>
                   <button class="btn btn-sm btn-outline-secondary" onclick="jhSetYoyView('volume',this)">販売量（万台）</button>
@@ -6830,16 +6833,16 @@ body.tray-open { padding-bottom: 105px; }
             <div class="cds-pane" id="jh-region-volume">
               <div class="chart-card">
                 <div class="chart-title">🌍 地域別 中国系海外販売台数推移（万台）</div>
-                <div class="chart-subtitle">2020〜2025年は通年、右端2本は2025年・2026年の1-8月累計</div>
+                <div class="chart-subtitle">2020〜2025年は通年、右端2本は2025年・2026年の1-10月累計（25年1-10月は記事の前年比から計算）</div>
                 <div id="ec-jh-region-volume" class="echart-box" style="height:460px"></div>
               </div>
             </div>
             <div class="cds-pane" id="jh-region-share">
               <div class="chart-card">
-                <div class="chart-title">🥧 地域別 中国系海外販売構成比（2026年1-8月）</div>
+                <div class="chart-title">🥧 地域別 中国系海外販売構成比（2026年1-10月）</div>
                 <div class="chart-subtitle">地域別シェア比較</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="jh-region-share-tabs">
-                  <button class="btn btn-sm btn-primary active" onclick="jhSetRegionShareView('pie26',this)">2026年1-8月（円グラフ）</button>
+                  <button class="btn btn-sm btn-primary active" onclick="jhSetRegionShareView('pie26',this)">2026年1-10月（円グラフ）</button>
                   <button class="btn btn-sm btn-outline-secondary" onclick="jhSetRegionShareView('bar',this)">年次推移（棒グラフ）</button>
                 </div>
                 <div id="ec-jh-region-share" class="echart-box" style="height:440px"></div>
@@ -6848,21 +6851,21 @@ body.tray-open { padding-bottom: 105px; }
             <div class="cds-pane" id="jh-maker-total">
               <div class="chart-card">
                 <div class="chart-title">🚗 メーカー別 中国系海外販売台数（台）</div>
-                <div class="chart-subtitle">主要メーカー（2026年は1-2月まで。8月までの記事にはメーカー別の年次表がないため未更新）</div>
+                <div class="chart-subtitle">主要メーカー（2026年は1-2月まで。8月・10月までの記事にはメーカー別の年次表がないため未更新）</div>
                 <div id="ec-jh-maker-total" class="echart-box" style="height:1200px"></div>
               </div>
             </div>
             <div class="cds-pane" id="jh-maker-nev">
               <div class="chart-card">
                 <div class="chart-title">⚡ NEVメーカー別 中国系海外販売台数（台）</div>
-                <div class="chart-subtitle">主要メーカー（2026年は1-2月まで。8月までの記事にはメーカー別の年次表がないため未更新）</div>
+                <div class="chart-subtitle">主要メーカー（2026年は1-2月まで。8月・10月までの記事にはメーカー別の年次表がないため未更新）</div>
                 <div id="ec-jh-maker-nev" class="echart-box" style="height:1100px"></div>
               </div>
             </div>
 
             <div class="cds-pane" id="jh-brand-share">
               <div class="chart-card">
-                <div class="chart-title">🏷️ 地域別 ブランド系シェア（2026年1-8月）</div>
+                <div class="chart-title">🏷️ 地域別 ブランド系シェア（2026年1-10月）</div>
                 <div class="chart-subtitle">中国系・日系・独系・米系・欧系・韓系・アジア系・ロシア系</div>
                 <div id="ec-jh-brand-share" class="echart-box" style="height:480px"></div>
               </div>
@@ -6870,7 +6873,7 @@ body.tray-open { padding-bottom: 105px; }
             <div class="cds-pane" id="jh-country-share">
               <div class="chart-card">
                 <div class="chart-title">🌐 国別・地域別 中国系シェア推移（%）</div>
-                <div class="chart-subtitle">中国系ブランドの海外各市場シェア（2021〜2025年は通年、2026年は四半期と1-8月累計）</div>
+                <div class="chart-subtitle">中国系ブランドの海外各市場シェア（2021〜2025年は通年、2026年は四半期・10月単月・1-10月累計。2026年12月の記事で26年1Q・2Qの値も改訂された）</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="jh-country-share-tabs">
                   <button class="btn btn-sm btn-primary active" onclick="jhSetCountryShareView('total',this)">全体（中国系海外シェア）</button>
                   <button class="btn btn-sm btn-outline-secondary" onclick="jhSetCountryShareView('nev',this)">NEV（中国系NEV海外シェア）</button>
@@ -6880,7 +6883,7 @@ body.tray-open { padding-bottom: 105px; }
             </div>
             <div class="cds-pane" id="jh-world-maker-region">
               <div class="chart-card">
-                <div class="chart-title">🏭 メーカー×地域 世界シェアマトリクス（2026年1-8月）</div>
+                <div class="chart-title">🏭 メーカー×地域 世界シェアマトリクス（2026年1-10月）</div>
                 <div class="chart-subtitle">主要グローバルメーカーの各地域シェア（％）／25年比変化幅</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="jh-world-maker-region-tabs">
                   <button class="btn btn-sm btn-primary active" onclick="jhSetWorldMakerView('share',this)">26年シェア（%）</button>
@@ -6891,22 +6894,22 @@ body.tray-open { padding-bottom: 105px; }
             </div>
             <div class="cds-pane" id="jh-country-maker">
               <div class="chart-card">
-                <div class="chart-title">🗺️ 国別×メーカー別 販売台数（26年1-8月・全体）</div>
-                <div class="chart-subtitle">上位44カ国　主要メーカー別内訳（積み上げ）</div>
+                <div class="chart-title">🗺️ 国別×メーカー別 販売台数（26年1-10月・全体）</div>
+                <div class="chart-subtitle">記事の表の30カ国　主要15社の内訳（積み上げ）</div>
                 <div id="ec-jh-country-maker" class="echart-box" style="height:980px"></div>
               </div>
             </div>
             <div class="cds-pane" id="jh-country-maker-nev">
               <div class="chart-card">
-                <div class="chart-title">⚡ 国別×メーカー別 NEV販売台数（26年1-8月）</div>
-                <div class="chart-subtitle">上位42カ国　主要NEVメーカー別内訳（積み上げ）</div>
+                <div class="chart-title">⚡ 国別×メーカー別 NEV販売台数（26年1-10月）</div>
+                <div class="chart-subtitle">記事の表の34カ国　主要13社の内訳（積み上げ）</div>
                 <div id="ec-jh-country-maker-nev" class="echart-box" style="height:960px"></div>
               </div>
             </div>
             <div class="cds-pane" id="jh-russia-detail">
               <div class="chart-card">
                 <div class="chart-title">🇷🇺 ロシア市場 中国系ブランド詳細（企業別・ブランド別）</div>
-                <div class="chart-subtitle">2024年〜2026年1-2月　前年比伸び率付き（8月までの記事にロシア企業別の表がないため未更新）</div>
+                <div class="chart-subtitle">2024年〜2026年1-2月　前年比伸び率付き（8月・10月までの記事にロシア企業別の表がないため未更新）</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="jh-russia-tabs">
                   <button class="btn btn-sm btn-primary active" onclick="jhSetRussiaView('group',this)">企業別シェア（2026年1-2月）</button>
                   <button class="btn btn-sm btn-outline-secondary" onclick="jhSetRussiaView('trend',this)">企業別月次推移</button>
@@ -8484,6 +8487,15 @@ body.tray-open { padding-bottom: 105px; }
                 <div class="chart-subtitle">ラベル＝2026年1-10月（前年比）。国内は9社とも前年割れで、長城は8.3万台（−30%）。10月の国内シェアは長城が50%近い（本文）。吉利（Radar）は−10%と小幅な減少にとどまり、10月は江西いすゞを上回った</div>
                 <div id="ec-pk-maker-dom" class="echart-box" style="height:400px"></div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">主要メーカーの月別の国内販売・輸出（2025年8月〜2026年10月、台）</div>
+                <div class="chart-subtitle">崔東樹 2026年11月（図9・図10）。数値ラベルの無い折れ線から読み取った概算（±200台程度）。国内は長城が3月に1.4万台まで伸びたあと減り、10月は6,100台。輸出は上汽大通が9月に1.35万台と急増し、長城・江淮・長安・BYDが4,000〜9,000台で続く。国内の1-10月の合計は図12（保険登録）の各社の合計とほぼ一致</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="pk-mon-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="pkMonView('dom',this)">国内販売（5社）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="pkMonView('exp',this)">輸出（8社）</button>
+                </div>
+                <div id="ec-pk-mon" class="echart-box" style="height:400px"></div>
+              </div>
             </div>
             <div class="cds-pane" id="pk-region">
               <div class="topic-grid2" style="margin-top:0">
@@ -8524,6 +8536,11 @@ body.tray-open { padding-bottom: 105px; }
                 <div id="ec-topic-h1-profit" class="echart-box" style="height:640px"></div>
                 <div style="margin-top:12px;padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444;"><b>📖 読みどころ</b><br>・中国21社の純利益は合計<b>145億元</b>（前年同期281億元）で、純利益率は<b>1%</b>まで低下。トヨタ1社（888億元・7%）にも遠く及ばない。<br>・利益を支えるのは<b>奇瑞・吉利・上汽</b>。<b>広汽は粗利率がマイナス（−1%）で59億元の赤字</b>、北汽藍谷は純利益率−23%。Li Auto・XPeng・NIOなど新興メーカーも赤字が続く。<br>・崔氏は、価格競争で粗利が高い販売費・研究開発費に食われる構図とみる。海外は粗利が国内より明らかに高く、<b>海外進出が最も重要な打開策</b>と指摘。</div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">純利益率の推移（上半期、%）</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図7）。青＝黒字・赤＝赤字（色は±20%で頭打ち）。中国21社の合計は4%（21年）→1%（26年）、国際5社は7%→5%。広汽（21年13%→26年−13%）・北京汽車（10%→−1%）は悪化し、NIO（23年−66%→−2%）・Leapmotor（22年−48%→1%）は改善。空欄は表に値が無い。ツールチップに純利益</div>
+                <div id="ec-topic-h1-nm" class="echart-box" style="height:720px"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-h1-revenue">
@@ -8560,6 +8577,11 @@ body.tray-open { padding-bottom: 105px; }
                 <div class="chart-subtitle">26年上半期の買掛金（支払手形・買掛金）：中国21社 1兆1,544億元／国際5社 8,334億元</div>
                 <div id="ec-topic-h1-paydays" class="echart-box" style="height:640px"></div>
                 <div style="margin-top:12px;padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444;"><b>📖 読みどころ</b><br>・中国21社の在庫日数は<b>101日</b>（21年54日）に悪化し、国際大手（73日）を大きく上回る。<b>広汽187日・一汽解放161日・XPeng 151日</b>、長安・奇瑞・長城・上汽も100日超。セレス（14日）・Li Auto（62日）は在庫の回転が速い。<br>・支払サイトは<b>321日</b>で国際大手（91日）の約3.5倍。上汽（2,796億元）・奇瑞（1,457億元）・吉利（1,227億元）の買掛金が大きい。<br>・崔氏は、価格競争と高在庫のもとで<b>資金負担を部品メーカーに転嫁</b>している構図で、産業チェーン全体のリスクが高まっているとみる。</div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">売掛金の回収日数（上半期、日）</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図11）。中国21社は88日（前年86日）で、支払日数（321日）より233日短い＝部品メーカーへの支払いを遅らせて資金を確保している。国際5社は129日→88日（フォードの売掛金が大きく減った）。北汽藍谷247日・東風汽車225日・中国重汽210日が長い</div>
+                <div id="ec-topic-h1-ar" class="echart-box" style="height:640px"></div>
               </div>
             </div>
 
@@ -8611,6 +8633,44 @@ body.tray-open { padding-bottom: 105px; }
               </div>
               <div class="chart-card" style="margin-top:14px">
                 <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・中国21社の営業キャッシュフローは<b>997億元</b>に回復したが、国際大手（3,194億元）の約3分の1。<br>・現金を生んでいるのは上汽・奇瑞・吉利など規模の大きい会社で、広汽・長安・Li Auto・セレスなどは<b>流出</b>。<br>・支払サイト300日超（「在庫・支払サイト」のページ）と合わせると、キャッシュフローは仕入先への支払いを遅らせて生んでいる面があり、弱い会社の資金繰りは厳しい。<br>・お金は上流に集中：電池9社の期末現金は<b>4,404億元</b>（CATLは3,406億元）、販売・サービスは253億元にとどまる。</div>
+              </div>
+            </div>
+
+            <div class="cds-pane" id="topic-h1-battery">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center" id="topic-h1-battery-tabs">
+                <button class="btn btn-sm btn-primary active" onclick="topicH1Up('bat',this)">🔋 電池（上流）</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="topicH1Up('svc',this)">🏪 販売店・サービス（下流）</button>
+                <span id="topic-h1-battery-label" style="font-size:12px;color:#6b7280"></span>
+              </div>
+              <div class="chart-card">
+                <div class="chart-title">売上高（2025年上半期と2026年上半期、億元）</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図2）。ラベル＝26年上半期（前年比）。合計は電池9社が7,913億元（+19%）、販売店・サービスが1,441億元（−12%）。電池9社は5年で1,678億元→7,913億元（+371%）、CATLは前年比+55%。販売店・サービスは2,089億元→1,441億元（−31%）で、中升（−18%）・永達（−23%）・美東（−27%）が縮小。ツールチップに21年からの推移</div>
+                <div id="ec-topic-h1up-rev" class="echart-box" style="height:440px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">純利益（上半期、億元）と純利益率</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図4・図8）。ラベル＝26年上半期の純利益（純利益率）。電池9社は683億元（9%）で、うちCATLが470億元（17%）。BYDは123億元（4%）。販売店・サービスは合計−1億元で、中升は30億元（23年）→1億元、正通は4期連続の赤字。ツールチップに粗利率</div>
+                <div id="ec-topic-h1up-np" class="echart-box" style="height:440px"></div>
+              </div>
+              <div class="topic-grid2">
+                <div class="chart-card">
+                <div class="chart-title">在庫日数（上半期末、日）</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図10）。電池9社は136日→179日（BYD 198日・Gotion 192日）。販売店・サービスは74日→81日（21年は43日）</div>
+                <div id="ec-topic-h1up-inv" class="echart-box" style="height:420px"></div>
+              </div>
+                <div class="chart-card">
+                <div class="chart-title">売掛金の回収日数と買掛金の支払日数（2026年上半期末、日）</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図12）。電池9社は回収110日に対し支払348日で、CATLの買掛金は2,104億元→3,555億元。販売店・サービスは回収65日・支払114日</div>
+                <div id="ec-topic-h1up-arap" class="echart-box" style="height:420px"></div>
+              </div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">費用率の内訳（2026年上半期、売上高に対する%）</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図6）。ラベル＝合計。電池9社は11.3%（CATLは6.8%、BYDは14.9%）。販売店・サービスは8.6%→10.2%に上がり、易鑫（23.2%）・途虎（18.6%）は販売費が大きい。CALB・正力新能などの研究開発費0%は記事の表の値</div>
+                <div id="ec-topic-h1up-exp" class="echart-box" style="height:420px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444;"><b>📖 読みどころ</b><br>・利益は上流の電池に集中：電池9社の純利益は376億元（23年）→683億元（26年上半期）、純利益率9%。CATL 1社で470億元。<br>・下流の販売店は売上が5年で3割減り、純利益は赤字（−1億元）。在庫日数は43日（21年）→81日、支払日数は85日（24年）→114日に延びた。<br>・電池9社の買掛金は7,641億元（売掛金2,428億元の3倍）。支払日数348日は完成車の321日をも上回り、材料メーカーに資金負担を回している（本文）。</div>
               </div>
             </div>
 
@@ -8667,6 +8727,24 @@ body.tray-open { padding-bottom: 105px; }
               <div class="chart-card" style="margin-top:14px">
                 <div style="margin-top:12px;padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444;margin-top:0"><b>📖 読みどころ</b><br>・2026年6月末の自動車保有は<b>3.71億台</b>。上半期の新規登録は<b>1,051万台（−15.9%）</b>で、保有の純増は約500万台に鈍化。<br>・崔氏の推計では廃車は2008〜09年の登録規模に近く、<b>平均15年で廃車</b>される計算。今後数年で廃車は大きく増える。<br>・中古車の名義変更は2020年以降6年続けて新車登録を上回り、26年上半期は<b>新車の162%</b>。NEVの保有は4,897万台で自動車全体の13.19%、上半期の新規登録の49.42%がNEV。</div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">機動車の新規登録：自動車・二輪車・その他（万台）</div>
+                <div class="chart-subtitle">公安部（崔東樹 2026年7月 図1）。二輪車の新規登録は2022年の1,130万台をピークに減ったが、2026年上半期は511万台（+23%）と再び増え、自動車は1,051万台（−16%）。機動車の保有は4.76億台（うち自動車3.71億台・二輪車など1.05億台）。ラベルは計。その他＝トラクター・トレーラーなど（機動車−自動車−二輪車）</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-reg-moto-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicRegMoto('year',this)">年間（2017〜2025年）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicRegMoto('half',this)">上半期（2024〜26年）</button>
+                </div>
+                <div id="ec-topic-reg-moto" class="echart-box" style="height:380px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">自動車の新規登録と廃車・転出の長期推移（万台）</div>
+                <div class="chart-subtitle">崔東樹 2026年7月（図2）。廃車・転出は保有の増加から逆算した推計（2012年から）。2025年の廃車1,319万台は2009年の新規登録（1,246万台）とほぼ同じで、平均すると約15年で廃車になる計算。NEVの廃車は2025年36万台で、2015年の新規登録（20万台）に近く約10年。26年上半期は新規1,051万台・廃車551万台（NEVは519.5万台・19.5万台）</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-reg-long-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicRegLong('all',this)">自動車（2002〜2025年）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicRegLong('nev',this)">NEV（2014〜2025年）</button>
+                </div>
+                <div id="ec-topic-reg-long" class="echart-box" style="height:380px"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-reg-city">
@@ -8701,6 +8779,15 @@ body.tray-open { padding-bottom: 105px; }
               <div class="chart-card" style="margin-top:14px">
                 <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・2025年の自動車保有は<b>3.59億台（+4%）</b>、人口は14.03億人（-0.2%）。千人当たり保有は2016年の134台から<b>256台</b>に（乗用車229台・商用車27台）。<br>・新規登録は<b>2,617万台（-3%）</b>に減った一方、廃車・転出は<b>1,262万台（+23%）</b>。乗用車の廃車率は2017年11%→<b>2025年42%</b>、商用車は<b>97%</b>で「1台買って1台廃車」に近い。<br>・省別では<b>北京76%・上海71%・山東58%・遼寧53%</b>が高い。遼寧（2023年2%→53%）など直近3年で急上昇した省が多く、新疆はマイナス、甘粛・青海は低い。<br>・運転免許の保有者は5.25億人（+1,840万人）で、人口に占める比率は2017年24%→37%。市場は「初めての購入」から「保有車の置き換え」中心へ移っている。</div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">省別の乗用車の新規登録と「保険と登録の差」</div>
+                <div class="chart-subtitle" id="topic-scrap-reg-sub"></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-scrap-reg-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicScrapReg('reg',this)">新規登録（2024年→2025年、万台）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicScrapReg('ins',this)">保険と登録の差（2025年、%）</button>
+                </div>
+                <div id="ec-topic-scrap-reg" class="echart-box" style="height:760px"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-scrap-pop">
@@ -8731,6 +8818,11 @@ body.tray-open { padding-bottom: 105px; }
                 <div class="chart-subtitle">廃車率＝廃車・転出÷新規登録（図5）。全国は97%で「1台登録して1台廃車」に近い。遼寧135%・江西133%・広東128%が高く、雲南61%・新疆68%は低い。※記事の表は率の列の年の見出しが1年ずれているため、台数から確かめた年で表示</div>
                 <div id="ec-topic-scrap-cv" class="echart-box" style="height:740px"></div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">千人当たりの保有台数：乗用車と商用車（台）</div>
+                <div class="chart-subtitle">崔東樹 2026年11月（図2・図3）。保有台数÷人口（記事の表の値から計算）。2025年は乗用車229台・商用車27台の計256台（2016年は134台）。商用車は2004年の9台から27台に増えたが、伸びの大半は乗用車。ラベルは計（2004・2017・2025年）。2019年までは記事の表にある年のみ（2〜3年おき）</div>
+                <div id="ec-topic-scrap-per1000" class="echart-box" style="height:360px"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-used">
@@ -8751,6 +8843,11 @@ body.tray-open { padding-bottom: 105px; }
               </div>
               <div class="chart-card" style="margin-top:14px">
                 <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・8月の取引は<b>151.6万台（前年比-11%）</b>、1-8月は<b>1,279万台（-1%）</b>・8,400億元（+0.5%）。2019年1,492万台→2025年2,011万台と伸びてきたが、2026年は7-8月に一段と弱含んだ。<br>・平均取引額は2025年6.4万元、2026年1-8月6.6万元とほぼ横ばい。<br>・車種はSUV・MPVの比率が上がり、基本型乗用車は59%に低下。価格帯は3万元以下が2019年39%→27%に下がり、<b>5〜8万元が16%→21%</b>に上がった。<br>・車齢は3年以内31.7%・3〜6年45.1%（8月）と新しい車が中心で、10年以上は8.7%。中国は市場の歴史が短く、取引される車の車齢が欧米・日本より短い。</div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">中古車の取引台数（月別、万台）</div>
+                <div class="chart-subtitle">中国汽車流通協会（崔東樹 2026年10月 図1）。2026年1-8月は1,279万台（前年同期比−1%）。1月は+18%と好調だったが、4月以降は前年を下回り、8月は152万台（−11%）。26年は図の数値ラベル、23〜25年は折れ線からの読み取り値（概算）</div>
+                <div id="ec-topic-used-mon" class="echart-box" style="height:380px"></div>
               </div>
             </div>
 
@@ -8816,6 +8913,11 @@ body.tray-open { padding-bottom: 105px; }
               <div class="chart-card" style="margin-top:14px">
                 <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・2026年1-9月の対EU輸出は<b>183万台（+87%）</b>、9月は<b>27.9万台（前年比+128%）</b>で過去最高。EUの相殺関税の下でも急増している。<br>・伸びの中心は<b>PHEV（EREVを含む）</b>：1-9月65.4万台（+372%）。BEVへの高関税を避ける形で、BYDが40.6万台を占める。HEVは18.4万台（+91%）で、上汽乗用車（MG）が7割。<br>・メーカー別では<b>BYD 67.5万台（+295%）</b>、奇瑞27.0万台（+214%）、上汽乗用車26.9万台（+20%、関税の影響が最大）。吉利（+991%）・Leapmotor（+427%）も急伸。<br>・乗用車協会の集計（乗用車172.5万台）は税関統計（178.5万台）の97%をカバーする。※記事本文の「BEVはテスラ2位・吉利3位」は表の値（Leapmotor・上汽乗用車がテスラより多い）と合わないため、グラフは表の値によっている。</div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">乗用車の対EU輸出：税関統計と業界集計（月別、万台）</div>
+                <div class="chart-subtitle">崔東樹 2026年11月（図3）。メーカー各社の仕向け地の集計（業界集計）と税関統計の比較。業界集計のカバー率は2024年43%→2025年71%→2026年1-9月97%に上がり、各社の集計が税関統計にほぼ追いついた。2026年1-9月は税関178.5万台・業界集計172.5万台。ツールチップにカバー率</div>
+                <div id="ec-topic-eu-cmp" class="echart-box" style="height:380px"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-outlook">
@@ -8847,6 +8949,11 @@ body.tray-open { padding-bottom: 105px; }
                   </ol>
                   <div style="font-size:12px;color:#6b7280;margin-top:6px">前提は、政策と環境が想定外に変わらないこと。メーカー間の分化はさらに進むとみている。</div>
                 </div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">乗用車の国内小売（月別、万台）</div>
+                <div class="chart-subtitle">乗用車協会（狭義）。崔東樹 2026年10月（図1）。2026年は1-9月が1,332万台（前年同期比−22%）で、9月は162万台（−28%）。年1,850万台の見込みに届くには10-12月に月平均約173万台が要る。25年・26年は図の数値ラベル、22〜24年は折れ線からの読み取り値（概算）</div>
+                <div id="ec-topic-outlook-mon" class="echart-box" style="height:380px"></div>
               </div>
             </div>
 
@@ -8887,6 +8994,20 @@ body.tray-open { padding-bottom: 105px; }
                   <div id="ec-topic-mcap-mix" class="echart-box" style="height:400px"></div>
                 </div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">取引所別の完成車メーカーの時価総額（2024年1月＝100）</div>
+                <div class="chart-subtitle">崔東樹 2026年10月（図2）。数値ラベルの無い折れ線から読み取った概算を、2024年1月＝100の指数にした（元の図は米国株だけ右軸）。2026年9月は米国株12.9兆元・香港株0.87兆元・A株1.4兆元（本文）。香港株は2025年9月に2024年1月の4.2倍まで上がったあと約半分に、A株は2025年3月の175から110に下がった。ツールチップに時価総額（兆元）</div>
+                <div id="ec-topic-mcap-exch" class="echart-box" style="height:380px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">工業の業種別の利潤（億元）</div>
+                <div class="chart-subtitle" id="topic-mcap-indprofit-sub"></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-mcap-indprofit-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicIndProfit('cum',this)">1-8月の累計</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicIndProfit('mon',this)">8月単月</button>
+                </div>
+                <div id="ec-topic-mcap-indprofit" class="echart-box" style="height:460px"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-mcap-stock">
@@ -8896,9 +9017,56 @@ body.tray-open { padding-bottom: 105px; }
                 <div id="ec-topic-mcap-co" class="echart-box" style="height:880px"></div>
               </div>
               <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">上場メーカー別の時価総額の水準（各年9月、億元）</div>
+                <div class="chart-subtitle">崔東樹 2026年10月（図6）。対数目盛（目盛が1つ右に進むと10倍）。濃い青＝2026年9月。テスラ（9.4兆元）はトヨタ（1.5兆元）の6倍。シャオミは2023年9月の2,834億元→2025年9月1兆2,832億元→2026年9月5,589億元、Lucidは916億元→108億元。奇瑞は2023年9月の値が無い</div>
+                <div id="ec-topic-mcap-lvl" class="echart-box" style="height:900px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">株価のレンジ内の位置（2026年9月、安値＝0%・高値＝100%）</div>
+                <div class="chart-subtitle">崔東樹 2026年10月（図4）。時価総額が過去12か月（または5年）の安値と高値のどこにあるか。赤字の「0%（安値）」は安値にある社。12か月では15社が安値で、ホンダ（95%）・GM（57%）・中国重汽（54%）・Rivian（52%）だけが半分より上。ツールチップに安値・高値（億元）</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-mcap-range-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicMcapRange('y1',this)">12か月</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicMcapRange('y5',this)">5年</button>
+                </div>
+                <div id="ec-topic-mcap-range" class="echart-box" style="height:880px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">PER・PBR・PSR（2025年9月と2026年9月、倍）</div>
+                <div class="chart-subtitle">崔東樹 2026年10月（図6）。PER＝時価総額÷純利益、PBR＝÷純資産、PSR＝÷売上高。テスラのPER 367倍に対し、トヨタ7倍・ホンダ7.5倍・吉利7.5倍・奇瑞7倍と低い。PBRはステランティス0.2倍・ホンダ0.5倍。▶＝軸の上限を超える値（濃い色）</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-mcap-val-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicMcapVal('per',this)">PER（株価収益率）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicMcapVal('pbr',this)">PBR（株価純資産倍率）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicMcapVal('psr',this)">PSR（株価売上高倍率）</button>
+                </div>
+                <div id="ec-topic-mcap-val" class="echart-box" style="height:760px"></div>
+                <div id="topic-mcap-val-note" style="font-size:11.5px;color:#6b7280;margin-top:6px"></div>
+              </div>
+            </div>
+
+            <div class="cds-pane" id="topic-mcap-parts">
+              <div class="chart-card">
                 <div class="chart-title">部品・電池などの上場企業の時価総額　前年同月比（2026年9月、%）</div>
                 <div class="chart-subtitle">図7の時価総額（各年9月）から計算。ラベル＝前年同月比（26年9月の時価総額、億元）。CATLは1兆8,529億元→1兆3,742億元（−26%）。濰柴動力（+80%）・飛龍（+86%）・岱美（+67%）などは上昇</div>
                 <div id="ec-topic-mcap-parts" class="echart-box" style="height:760px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">部品・電池などの時価総額の水準（各年9月、億元）</div>
+                <div class="chart-subtitle">崔東樹 2026年10月（図7）。対数目盛。CATLは1兆3,742億元で、2位の濰柴動力（2,160億元）の6倍以上。2023年9月からの3年で斯菱智駆は6.6倍、飛龍は4.1倍、浙江栄泰は3.7倍に</div>
+                <div id="ec-topic-mcap-parts-lvl" class="echart-box" style="height:780px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">部品・電池などのPER・PBR・PSR（2025年9月と2026年9月、倍）</div>
+                <div class="chart-subtitle">崔東樹 2026年10月（図7）。完成車メーカーより高い社が多く、華懋科技505倍・山子高科436倍・斯菱智駆218倍・飛龍172倍。CATLは30倍→16倍に下がった。▶＝軸の上限を超える値（濃い色）</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-mcap-parts-val-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicPartsVal('per',this)">PER</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicPartsVal('pbr',this)">PBR</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicPartsVal('psr',this)">PSR</button>
+                </div>
+                <div id="ec-topic-mcap-parts-val" class="echart-box" style="height:760px"></div>
+                <div id="topic-mcap-parts-val-note" style="font-size:11.5px;color:#6b7280;margin-top:6px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444;"><b>📖 読みどころ</b><br>・本文は「完成車の株式評価は部品よりはるかに低い。市場が正しいのではなく、A株の特色だ」とする。中国の自動車関連上場企業の時価総額のうち、部品は21.8%・電池は8.3%（2026年9月）。<br>・鉱業（リチウムなど）は値上がり期待で大きく上がり、上流の値上がりが完成車の負担になっている。電池と部品は比較的よく、販売店グループは厳しい（本文）。<br>・CATLの時価総額は1年で−26%（1兆8,529億元→1兆3,742億元）だが、3年前（8,928億元）よりは高い。</div>
               </div>
             </div>
 
@@ -8944,6 +9112,15 @@ body.tray-open { padding-bottom: 105px; }
                 <div class="chart-card">
                   <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・自動車業の売掛金は2026年に急な上昇が続き、9月は<b>3兆元近く</b>と前の3年の同月を大きく上回る。<br>・2026年1-9月の自動車業の利益は<b>23%減</b>、売上高利益率は<b>3.3%</b>（2014年は9%）。川下全体の利益は22%増、コンピューター・通信は104%増と、自動車の不振が目立つ。<br>・崔氏は、価格競争とNEVの研究開発で利益が圧迫された完成車メーカーが、強い立場を使って部品メーカーに資金の負担を移し、在庫を押しつけて支払いサイトを延ばしているとみる。「完成車は出血し、部品メーカーが資金を立て替えている」状態だという。<br>・国の「過当競争の是正」の方針に沿い、販売の安定だけでなく、『中小企業の代金支払い保障条例』を厳しく守らせて支払いサイトを正すべきだと指摘している。</div>
                 </div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">業種別の利益の伸びと売上高利益率（2026年1-9月）</div>
+                <div class="chart-subtitle">国家統計局（崔東樹 2026年11月 図2）。川下（消費財など）の利益は+22%だが、計算機・通信・電子（+104%）を除くと多くの業種がマイナス。自動車製造は−23%で利益率3.3%（2014年9.0%）と川下計（6.7%）の半分。赤＝自動車、黒＝集計・段階</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-ar-down-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicArDown('growth',this)">利益の前年比（%）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicArDown('margin',this)">売上高利益率（%）</button>
+                </div>
+                <div id="ec-topic-ar-down" class="echart-box" style="height:500px"></div>
               </div>
             </div>
 
@@ -9101,6 +9278,11 @@ body.tray-open { padding-bottom: 105px; }
                   <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・崔氏は、乗用車の70%を「地に足がつき、持続できる目標」とみる。前の5か年計画（2021〜25年）の間にNEV比率は5.4%から47.9%に上がり、2026年8月の小売浸透率は65.2%。今後4年で十分届くという。<br>・商用車は別の話。浸透率は2019〜2021年は3%前後で、2024年20%、2025年29%、2026年7月は約44%と目立つが、構造はもろい。<br>・典型は大型バスで、2018年に70%、2022年も76%だったが、その後37%前後まで下がり、2026年7月にようやく56%に戻った。補助で育った市場は補助が減ると後退する、というのが商用車の電動化の教訓。<br>・そのため商用車の目標を40%にしたのは、急がず構造調整の余地を残す慎重で妥当な判断だという。乗用車は量を伸ばし続けること、商用車は後退を防ぐことが課題。</div>
                 </div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">商用車の車種別のNEV浸透率（各年7月、%）— 全11区分</div>
+                <div class="chart-subtitle">崔東樹 2026年9月（図5）。2026年7月は小型バス80%・重トラック48%（2022年4%）が高く、ピックアップ17%・中型トラック22%は低い。中型バスは2022年65%→2024年35%と一度下がった。2026年はEVとPHEVの合計（ツールチップに内訳）</div>
+                <div id="ec-topic-plan-cvall" class="echart-box" style="height:460px"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-plan-global">
@@ -9169,6 +9351,21 @@ body.tray-open { padding-bottom: 105px; }
                   <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・2025年版のグローバル500に中国は<b>122社</b>（台湾を含む）が入り、前年より8社少ない。米国に次ぐ2位で、2021年以来最少。<br>・崔氏は、中国の大企業の一部（国家開発銀行、中国中化、中国航空工業など）は控えめで評価に参加しておらず、<b>名簿は中国企業の本当の実力を表していない</b>とみる。<br>・2021年以降、グローバル500の利益水準ははっきり上がり、売上高利益率は7%以上を保ち、2025年版は7.9%。1人あたり売上は54万ドルから61万ドルに伸びた。<br>・中国のグローバル500企業は冶金・建設・電子機器・航空宇宙・採掘などが中心。米国は医薬・医療保険・卸小売・ソフト・消費財に強い。崔氏は、不動産企業のグローバル500からの退出は自動車市場にとって良いことだとする。</div>
                 </div>
               </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">米国と中国の企業の売上・利益（グローバル500、2006〜2025年版）</div>
+                <div class="chart-subtitle">崔東樹 2026年8月（図3・図4）。中国は台湾を含む。米国企業の売上は15.5兆ドル（2025年版）で増え続け、中国は2022年版の11.7兆ドルをピークに10.4兆ドルへ減った。利益は米国1兆5,849億ドル・中国5,907億ドルで、売上高利益率は米国10.2%・中国5.7%。2020年版の中国の売上は図のラベルが重なり概算</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-g500-uscn-tabs">
+                  <button class="btn btn-sm btn-primary active" onclick="topicG500UsCn('rev',this)">売上（兆ドル）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicG500UsCn('pro',this)">利益（億ドル）</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="topicG500UsCn('margin',this)">売上高利益率（%）</button>
+                </div>
+                <div id="ec-topic-g500-uscn" class="echart-box" style="height:380px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">売上の上位20社の顔ぶれ（2006〜2025年版）</div>
+                <div class="chart-subtitle">崔東樹 2026年8月（図6）。2006年版は石油・自動車・金融が中心で、中国は中国石化（16位）だけ。2014年版以降は国家電網・中国石油・中国石化が上位に入り、2020年版以降はアマゾン・アップル・ユナイテッドヘルスなど米国のIT・ヘルスケアが増えた。2025年版はアマゾンが首位。自動車はVW（13位）・トヨタ（14位）。表は横にスクロールできます</div>
+                <div id="topic-g500-top"></div>
+              </div>
             </div>
 
             <div class="cds-pane" id="topic-g500-ind">
@@ -9184,6 +9381,24 @@ body.tray-open { padding-bottom: 105px; }
               </div>
               <div class="chart-card" style="margin-top:14px">
                 <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・売上が大きいのは<b>卸売・小売（6.6兆ドル）・銀行（5.1兆ドル）・保険・証券（4.2兆ドル）</b>。自動車・部品は3.4兆ドルで4番目。<br>・利益が大きく伸びたのは航空宇宙・防衛（+118%）・電力・公益・サービス（+98%）・電子・電気機器（+49%）・医薬（+41%）・通信（+41%）。<br>・<b>自動車・部品だけが大幅な減益（−60%）</b>：フォード・ステランティス・ホンダ・ルノーなどの赤字が響いた（「グローバル500の自動車企業」のページ）。<br>・崔氏の評価：航空宇宙・防衛、公共インフラ、建設は「優秀」、中国の自動車は「比較的強い」、中国の医薬・消費財は「弱い」。</div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">業種ごとの国別の割合（売上、2025年版、%）</div>
+                <div class="chart-subtitle">崔東樹 2026年8月（図5）。中国は金属78%・建設・不動産77%・公益54%・工業製品39%が高く、米国はソフト・ネット74%・医薬・医療74%・航空宇宙・防衛72%・証券・保険56%が高い。自動車・部品はドイツ26%・日本21%・中国19%・米国14%。その他＝表の8か国以外（表の数値の端数を含む）。※記事の表では「多角化」は米国100%（業種別の表にある中国中信・華潤とは合わない）</div>
+                <div id="ec-topic-g500-heat" class="echart-box" style="height:620px"></div>
+              </div>
+            </div>
+
+            <div class="cds-pane" id="topic-g500-co">
+              <div class="chart-card">
+                <div class="chart-title">業種別の売上上位10社（グローバル500、2025年版、億ドル）</div>
+                <div class="chart-subtitle" id="topic-g500-co-sub"></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="topic-g500-co-tabs">
+                </div>
+                <div id="ec-topic-g500-co" class="echart-box" style="height:420px"></div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444;"><b>📖 読みどころ</b><br>・赤＝中国、青＝米国、黄＝日本・韓国・台湾、紫＝その他。自動車・部品は「グローバル500の自動車企業」に別にある。<br>・電子・電気機器はエヌビディア（+65%）・TSMC（+36%）が大きく伸び、業種の売上は+21%・利益は+49%。<br>・建設・不動産は上位10社のうち8社が中国企業だが、業種の売上は−9%。金属も上位10社のうち8社が中国企業で、利益率は1.6%と低い。</div>
               </div>
             </div>
 
@@ -9214,6 +9429,11 @@ body.tray-open { padding-bottom: 105px; }
               </div>
               <div class="chart-card" style="margin-top:14px">
                 <div style="padding:10px 14px;background:#f8f9fa;border-left:3px solid #5470c6;border-radius:4px;font-size:12.5px;line-height:1.8;color:#444"><b>📖 読みどころ</b><br>・2025年の平均年収は、都市部の私営以外の企業12.9万元、私営企業7.16万元、一定規模以上の企業10.6万元。<br>・地域差は大きく、東部（一定規模以上の企業11.7万元、私営以外15.0万元）が突出し、NEVと高級化の浸透率が高い地域になっている。中部と東北は伸びてはいるが差は縮まらない。<br>・業種では情報・ソフト（一定規模以上の企業24.2万元）、金融、科学研究・技術サービスが平均を大きく上回り、高価格の車の「金鉱」になっている。宿泊・飲食や水利・環境は平均の6割以下で、消費力を高める余地が大きい。<br>・崔氏は、2026年の車市場は「全員参加のお祭り」ではなく、高い技能・管理職・特定の高収益業種が引っ張る「構造的な成長」の市場だとみる。</div>
+              </div>
+              <div class="chart-card" style="margin-top:14px">
+                <div class="chart-title">業種×職種の平均年収（一定規模以上の企業、2025年、万元）</div>
+                <div class="chart-subtitle">崔東樹 2026年5月（図3）。6区分すべて。色が濃いほど高い。情報・ソフトの管理職47.2万元が最高で、水利・環境の生産サービス職4.1万元が最低。製造業は生産サービス職（10.1万元）と事務職（10.3万元）が業種全体（10.1万元）並み。ツールチップに同じ業種の全体との差</div>
+                <div id="ec-topic-wage-matrix" class="echart-box" style="height:640px"></div>
               </div>
             </div>
 
@@ -12925,33 +13145,33 @@ window.discShowPane = discShowPane;
 
 // ---- データ定義 ----
 
-// 画像1: 月次小売推移（万台）
+// 画像1: 月次小売推移（万台）。2026-12 の記事（1-10月）で2021年以降の値が改訂された
 var JH_MONTHLY = {
   months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
   series: [
-    { name:'2021年', data:[4.3,4.6,6,5.6,5.7,7.1,6.7,7,7.8,8,8.1,7.8] },
-    { name:'2022年', data:[7.2,7.4,8.8,7.2,7.6,8.2,7.8,8.7,9.8,9.6,10.7,12.1] },
-    { name:'2023年', data:[10.4,10.7,14.5,12.2,14.4,16,15.3,16.6,18,17.2,18.2,20.1] },
-    { name:'2024年', data:[18.7,19,24,21.6,21.5,23.7,24.3,23.4,24.7,26.1,23,25.5] },
-    { name:'2025年', data:[22.3,21.1,26.6,25.4,27.3,29,29.9,29.1,34.3,35.8,33.7,39.2] },
-    { name:'2026年', data:[35.4,31,42.8,41.2,43.4,50.6,47.2,44.2,null,null,null,null] }
+    { name:'2021年', data:[4.4, 4.7, 6.1, 5.6, 5.8, 7.2, 6.8, 7.1, 7.8, 8.0, 8.1, 7.8] },
+    { name:'2022年', data:[7.2, 7.4, 8.8, 7.2, 7.7, 8.2, 7.8, 8.7, 9.8, 9.6, 10.7, 12.1] },
+    { name:'2023年', data:[10.6, 10.7, 14.6, 12.2, 14.6, 16.1, 15.4, 16.7, 18.2, 17.4, 18.4, 20.3] },
+    { name:'2024年', data:[18.7, 19.0, 24.0, 21.6, 21.5, 23.7, 24.3, 23.4, 24.7, 26.1, 23.0, 25.5] },
+    { name:'2025年', data:[22.3, 21.1, 26.6, 25.4, 27.3, 29.0, 29.9, 29.1, 34.3, 35.8, 33.7, 39.2] },
+    { name:'2026年', data:[37.7, 34.1, 46.6, 44.6, 48.0, 55.1, 52.8, 50.0, 58.9, 53.1, null, null] }
   ]
 };
 
-// 図2: 地域別販売（万台）。25年1-8月は前年同期
+// 図2: 地域別販売（万台）。25年1-10月は記事の26年1-10月の値と前年比から計算した値
 var JH_REGION = {
-  regions: ['欧州連合','中南米','旧ソ連圏','東南アジア','中東','オセアニア','アフリカ','南アジア','日韓'],
-  years: ['2020年','2021年','2022年','2023年','2024年','2025年','25年1-8月','26年1-8月'],
+  regions: ["欧州連合", "中南米", "旧ソ連圏", "東南アジア", "中東", "オセアニア", "アフリカ", "南アジア", "日韓"],
+  years: ['2020年','2021年','2022年','2023年','2024年','2025年','25年1-10月','26年1-10月'],
   data: {
-    '欧州連合':       [3,6.9,16.2,32.9,38.3,75.8,42,86.8],
-    '中南米':        [9.2,20.9,28.4,30.4,43.3,61.3,36.4,69.9],
-    '旧ソ連圏':       [6.3,12.8,14,53.8,115.3,94.7,55.7,57.4],
-    '東南アジア':      [4.5,7.8,10.4,15.4,22.2,39.2,23.1,38.5],
-    '中東':         [6,9.7,12.6,24.3,29.2,36.7,24.7,31.8],
-    'オセアニア':      [3.4,8.3,10.6,14.9,15.1,22.6,14.3,25.5],
-    'アフリカ':       [5.2,8.3,7.9,6.8,8.7,15.2,9.1,16.3],
-    '南アジア':       [2.9,4.1,5,5.1,3.4,7.2,4.8,7.4],
-    '日韓':         [0,0,0,0.2,0.2,1,0.4,2.1]
+    '欧州連合': [3.0, 6.9, 16.2, 32.9, 38.3, 75.9, 57.8, 120.2],
+    '中南米': [9.2, 20.9, 28.4, 30.4, 43.3, 61.3, 48.1, 118.3],
+    '旧ソ連圏': [6.3, 12.8, 14.0, 53.8, 115.2, 94.6, 76.2, 75.4],
+    '東南アジア': [4.5, 7.8, 10.4, 15.4, 22.2, 39.2, 30.2, 51.0],
+    '中東': [6.0, 9.7, 12.6, 24.3, 29.2, 36.7, 30.9, 49.5],
+    'オセアニア': [3.4, 8.3, 10.6, 14.9, 15.1, 22.6, 18.5, 33.3],
+    'アフリカ': [5.2, 8.3, 7.9, 6.8, 8.7, 15.2, 12.1, 21.1],
+    '南アジア': [2.9, 4.1, 5.0, 5.1, 3.4, 7.2, 6.0, 9.4],
+    '日韓': [0.0, 0.0, 0.0, 0.2, 0.2, 1.0, 0.7, 2.7]
   }
 };
 
@@ -13022,129 +13242,106 @@ var JH_MAKER_NEV = {
   }
 };
 
-// 図5: 地域別ブランド系シェア（2026年1-8月、%）
+// 図5: 地域別ブランド系シェア（2026年1-10月、%）
 var JH_BRAND_SHARE = {
   regions: ['海外計','米国・カナダ','欧州連合','南アジア','日韓','中南米','中東','東南アジア','旧ソ連圏','オセアニア','アフリカ'],
   brands: ['中国系','日系','独系','米系','欧系','韓系','アジア系','その他・不明','ロシア系'],
   colors: ['#ee4444','#4488ee','#f5a623','#22bb55','#9b59b6','#1abc9c','#e67e22','#95a5a6','#34495e'],
   data: [
     // 中国系, 日, 独, 米, 欧, 韓, 亜, 他, 露
-    [7.8,32.7,13.8,15,14.4,10.5,4.6,0.5,0.6],   // 海外計
-    [0,37.5,8.8,36.9,5.1,11.7,0,0,0],   // 米加
-    [8.3,11.5,33.9,7.3,32.1,6.5,0,0.4,0],   // 欧州連合
-    [1.7,42.4,1.7,0.1,3.2,14.7,36.2,0,0],   // 南アジア
-    [0.5,70.6,5.1,2.5,2.5,18.9,0,0,0],   // 日韓
-    [17.1,22.8,14.7,16.2,19.4,9.4,0,0.4,0],   // 中南米
-    [13.6,22.8,8.5,5.9,29.1,10.9,8,1.1,0],   // 中東
-    [14.6,51.9,1.3,2.8,13.8,3.4,7,5.1,0],   // 東南アジア
-    [52.9,6.6,4.5,2.4,1.5,6.2,0,0.4,25.4],   // 旧ソ連圏
-    [27,38.5,7.8,11.1,3.3,12.3,0,0,0],   // オセアニア
-    [22.2,29.9,12,6.7,17.5,9.1,2.5,0,0]   // アフリカ
+    [8.7,32.3,13.6,14.8,14.2,10.4,4.8,0.6,0.7],   // 海外計
+    [0,37.3,8.8,37,5,11.8,0,0,0],   // 米加
+    [9.1,11.5,33.5,7.6,31.5,6.4,0,0.4,0],   // 欧州連合
+    [1.6,41.6,1.7,0.1,3.1,14.7,37.2,0,0],   // 南アジア
+    [0.5,70.6,5.1,2.6,2.4,18.7,0,0,0],   // 日韓
+    [21.5,21.4,13.7,15.3,18.3,8.8,0,1.2,0],   // 中南米
+    [16.3,22.8,8.2,5.6,27.8,10.5,7.7,1.1,0],   // 中東
+    [15.4,50.9,1.3,2.8,13.9,3.4,7.2,5.2,0],   // 東南アジア
+    [51.7,7.3,5.2,2.4,3.5,4.9,0,0.6,24.4],   // 旧ソ連圏
+    [27.9,38.2,7.6,11.2,3.2,11.8,0,0,0],   // オセアニア
+    [22.5,30.2,11.8,6.7,17.2,9.1,2.5,0,0]   // アフリカ
   ]
 };
 
-// 画像10: 国別×メーカー別（全体）
-// 列順: BYD, Chery, SAIC, GWM, Geely, Changan, JAC, GAC, BAIC, Leapmotor, Dongfeng, Haima, Xpeng, FAW
+// 図7: 国別×メーカー別（全体、2026年1-10月、台）。空欄は0
 var JH_COUNTRY_MAKER = {
-  countries: ['ロシア','ブラジル','オーストラリア','イギリス','タイ','イタリア','メキシコ','インドネシア','スペイン','イスラエル','ドイツ','チリ','ペルー','カザフスタン','サウジアラビア','フランス','インド','ポーランド','エジプト','マレーシア','UAE','フィリピン','エクアドル','トルコ','アルゼンチン','コロンビア','ウルグアイ','クウェート','イラク','イラン','モロッコ','ニュージーランド','ベルギー','シンガポール','オーストリア','韓国','ポルトガル','オランダ','パキスタン','ノルウェー','デンマーク','ルーマニア','ギリシャ','スイス'],
-  makers: ['BYD','Chery 奇瑞','Geely 吉利','SAIC 上汽','Changan 長安','GWM 長城','BAIC 北汽','Leapmotor','Dongfeng 東風','GAC 広汽','FAW 一汽','CNHTC 中国重汽','JAC 江淮'],
-  colors: ['#f5a623','#e53935','#8e24aa','#1e88e5','#00acc1','#43a047','#7e57c2','#26c6da','#8d6e63','#66bb6a','#5c6bc0','#455a64','#ff7043'],
+  countries: ["ロシア", "ブラジル", "イギリス", "メキシコ", "オーストラリア", "タイ", "イタリア", "サウジアラビア", "インドネシア", "スペイン", "イスラエル", "ドイツ", "チリ", "ペルー", "フランス", "カザフスタン", "ポーランド", "インド", "フィリピン", "エジプト", "UAE", "マレーシア", "エクアドル", "アルゼンチン", "トルコ", "コロンビア", "ウルグアイ", "ニュージーランド", "モロッコ", "イラク"],
+  makers: ["Chery 奇瑞", "BYD", "SAIC 上汽", "GWM 長城", "Geely 吉利", "Changan 長安", "Leapmotor", "JAC 江淮", "BAIC 北汽", "GAC 広汽", "Dongfeng 東風", "XPeng", "FAW 一汽", "JMC 江鈴", "Seres"],
+  colors: ["#e53935", "#f5a623", "#1e88e5", "#43a047", "#8e24aa", "#00acc1", "#26c6da", "#ff7043", "#7e57c2", "#66bb6a", "#8d6e63", "#29b6f6", "#5c6bc0", "#9e9d24", "#c2185b"],
   data: [
-    [853,165017,97047,109,36806,127048,4501,2,22826,12886,12245,3472,12464],   // ロシア
-    [144893,77229,31515,658,3875,50193,1004,4791,0,3926,0,2,146],   // ブラジル
-    [71377,46963,29488,40744,861,39747,1117,1022,2,2074,0,0,571],   // オーストラリア
-    [48270,91542,9574,65698,2091,278,0,9340,0,246,0,0,0],   // イギリス
-    [32757,29207,17498,24730,15211,13784,824,340,90,15751,18,12,43],   // タイ
-    [36551,38922,4581,37898,425,243,889,26237,2078,20,11,0,0],   // イタリア
-    [0,4116,34183,36019,14525,8830,1913,1116,0,0,0,0,15371],   // メキシコ
-    [40697,34399,12623,14611,412,1670,545,0,0,5034,991,0,0],   // インドネシア
-    [30004,27052,4933,32301,2805,160,476,4431,187,56,244,0,24],   // スペイン
-    [15687,53787,9585,10661,2848,1082,520,1271,861,1224,537,0,83],   // イスラエル
-    [36811,478,2463,24386,127,214,0,13392,38,0,0,0,0],   // ドイツ
-    [1825,17074,4509,11899,9038,10212,5393,334,2187,913,108,331,4844],   // チリ
-    [640,18356,7780,595,11766,4219,5275,0,1726,15,743,2525,7686],   // ペルー
-    [3203,21104,7302,1028,14201,9992,84,0,130,549,232,693,7438],   // カザフスタン
-    [6225,16609,2865,10606,12542,15418,0,0,0,0,0,0,0],   // サウジアラビア
-    [18699,7421,786,22733,0,0,0,4707,0,10,2,0,0],   // フランス
-    [4633,0,0,52876,0,0,0,0,0,0,0,0,0],   // インド
-    [8056,24154,1167,12828,108,17,4069,1576,889,355,1808,0,1404],   // ポーランド
-    [0,13380,1504,12992,7178,3345,4747,0,0,0,0,0,0],   // エジプト
-    [8271,28579,0,1696,70,4608,1159,0,317,0,0,325,552],   // マレーシア
-    [8517,19253,4628,7722,1265,4035,0,0,0,0,0,0,0],   // UAE
-    [17297,8087,4422,6366,698,398,1436,0,0,1662,35,0,0],   // フィリピン
-    [3632,8587,1142,1125,2764,4459,1224,6,3116,801,25,708,2945],   // エクアドル
-    [6878,24942,0,1987,0,0,0,0,0,0,17,0,0],   // トルコ
-    [9821,4036,181,2090,1268,3014,7756,135,251,229,0,0,586],   // アルゼンチン
-    [8158,3204,0,0,2549,949,5302,0,3179,0,747,0,2478],   // コロンビア
-    [6060,4415,3324,659,810,573,853,194,2728,1670,164,122,1011],   // ウルグアイ
-    [0,5832,3752,2984,4552,4264,0,0,0,0,0,0,0],   // クウェート
-    [1406,9224,594,6010,1550,2500,0,0,0,0,0,0,0],   // イラク
-    [0,13,0,311,0,628,5324,0,0,0,0,0,7689],   // イラン
-    [2838,4964,2224,1841,2272,1529,367,415,3101,0,0,0,479],   // モロッコ
-    [4949,3479,1351,4088,0,3474,635,412,1043,372,3,22,131],   // ニュージーランド
-    [5836,2726,967,6532,0,0,73,2373,117,0,6,0,0],   // ベルギー
-    [9421,1653,1329,2113,627,60,276,254,545,1352,38,312,61],   // シンガポール
-    [7994,3136,4,4708,0,0,19,2009,28,3,0,0,0],   // オーストリア
-    [17523,0,0,0,0,0,0,0,0,0,0,0,0],   // 韓国
-    [5498,2489,217,5245,556,0,190,1134,157,255,0,0,0],   // ポルトガル
-    [5072,3051,3052,2182,57,0,0,2589,149,0,2,0,0],   // オランダ
-    [0,970,0,0,0,12574,58,0,0,0,0,0,2960],   // パキスタン
-    [3904,21,1493,2907,1157,0,0,3,666,0,47,0,253],   // ノルウェー
-    [2194,516,1992,3042,215,0,0,795,2,0,30,0,11],   // デンマーク
-    [3536,3314,1029,2453,0,0,31,129,7,0,0,0,3],   // ルーマニア
-    [2088,3388,527,3509,185,0,71,213,23,244,0,0,0],   // ギリシャ
-    [3862,4,941,3572,0,0,103,1276,68,12,0,0,249]   // スイス
+    [220413, 1464, 204, 162177, 125574, 51928, 19, 15997, 6020, 16831, 30661, 21, 14715, 429, 379],   // ロシア
+    [101702, 188101, 681, 65572, 38531, 4868, 6840, 167, 1369, 6057, 0, 0, 0, 0, 0],   // ブラジル
+    [136565, 74673, 92853, 334, 17125, 3472, 15056, 0, 0, 1309, 0, 1765, 0, 0, 0],   // イギリス
+    [5398, 0, 44292, 11145, 43536, 17859, 1699, 19307, 2411, 6314, 0, 0, 0, 151, 65],   // メキシコ
+    [60125, 90367, 52512, 49376, 42334, 975, 1379, 663, 1446, 4308, 57, 1803, 0, 0, 0],   // オーストラリア
+    [38526, 38857, 31593, 16895, 22576, 18971, 370, 46, 1378, 18575, 103, 5444, 171, 16, 17],   // タイ
+    [52239, 47387, 48288, 534, 6450, 1205, 30036, 0, 1135, 20, 2717, 617, 42, 0, 55],   // イタリア
+    [21105, 9147, 12980, 19576, 3945, 15720, 0, 0, 0, 0, 0, 0, 0, 0, 0],   // サウジアラビア
+    [44146, 53613, 20342, 1959, 16561, 856, 0, 0, 691, 5878, 0, 3152, 1366, 0, 1139],   // インドネシア
+    [34441, 39766, 38709, 493, 8892, 4546, 7834, 29, 554, 111, 286, 2150, 291, 1, 354],   // スペイン
+    [62698, 19443, 13550, 1713, 12029, 3645, 1526, 83, 810, 1866, 1272, 6014, 678, 0, 0],   // イスラエル
+    [817, 48108, 33048, 386, 4878, 184, 19705, 0, 0, 0, 65, 8367, 0, 0, 0],   // ドイツ
+    [21591, 2622, 15640, 12504, 5613, 11242, 411, 6138, 7205, 1258, 2765, 0, 155, 2500, 1768],   // チリ
+    [24006, 991, 1125, 5497, 9954, 15012, 0, 9565, 7122, 33, 2283, 0, 1009, 3359, 4181],   // ペルー
+    [14636, 28098, 30810, 0, 1996, 0, 7292, 0, 61, 12, 0, 6254, 2, 0, 698],   // フランス
+    [26142, 4345, 1528, 12878, 9562, 17165, 0, 8606, 84, 789, 172, 0, 294, 0, 0],   // カザフスタン
+    [30421, 10781, 17166, 65, 1778, 195, 2066, 1882, 4717, 615, 1113, 510, 2286, 0, 61],   // ポーランド
+    [0, 6219, 67197, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],   // インド
+    [11407, 38607, 8212, 1285, 6348, 967, 0, 0, 1699, 2390, 0, 0, 47, 966, 0],   // フィリピン
+    [17668, 0, 18447, 4211, 2136, 9360, 0, 0, 5803, 0, 0, 0, 0, 1035, 0],   // エジプト
+    [25705, 11431, 9692, 5205, 5804, 1603, 0, 0, 0, 0, 0, 0, 0, 0, 0],   // UAE
+    [36367, 9359, 1998, 5684, 1712, 73, 0, 711, 1523, 0, 436, 0, 0, 17, 15],   // マレーシア
+    [11273, 5033, 1465, 5910, 1700, 3642, 8, 3853, 1503, 1075, 3995, 0, 25, 107, 2697],   // エクアドル
+    [5577, 12616, 2622, 3847, 370, 1584, 456, 767, 10070, 316, 405, 0, 0, 428, 858],   // アルゼンチン
+    [28816, 6901, 2669, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0],   // トルコ
+    [4772, 10454, 0, 1367, 0, 3315, 0, 2734, 6480, 0, 3859, 0, 829, 2252, 16],   // コロンビア
+    [5794, 7914, 869, 1030, 4487, 1054, 240, 1202, 1123, 2350, 3510, 62, 223, 1762, 291],   // ウルグアイ
+    [4543, 6876, 5457, 4689, 2038, 0, 593, 223, 879, 506, 1178, 236, 4, 5, 8],   // ニュージーランド
+    [6617, 3726, 2496, 2081, 2804, 2892, 565, 631, 645, 123, 3922, 58, 0, 0, 713],   // モロッコ
+    [11737, 1416, 7198, 3255, 1085, 2361, 0, 0, 0, 0, 0, 0, 0, 0, 0]   // イラク
   ]
 };
 
-// 画像11: 国別×メーカー別（NEV）
+// 図8: 国別×メーカー別（NEV、2026年1-10月、台）。空欄は0
 var JH_COUNTRY_MAKER_NEV = {
-  countries: ['ブラジル','イギリス','タイ','オーストラリア','インドネシア','イタリア','ドイツ','スペイン','インド','フランス','イスラエル','ポーランド','フィリピン','ロシア','メキシコ','シンガポール','韓国','ベルギー','UAE','オーストリア','オランダ','ノルウェー','ポルトガル','マレーシア','ニュージーランド','デンマーク','コロンビア','アルゼンチン','サウジアラビア','スイス','モロッコ','アイルランド','スウェーデン','トルコ','ルーマニア','カザフスタン','ギリシャ','イラク','チェコ','日本','エジプト','スロベニア'],
-  makers: ['BYD','Geely 吉利','SAIC 上汽','Chery 奇瑞','Leapmotor','Changan 長安','GAC 広汽','XPeng','Li Auto','NIO','Dongfeng 東風','Xiaomi','Seres','BAIC 北汽','FAW 一汽','JAC 江淮'],
-  colors: ['#f5a623','#8e24aa','#1e88e5','#e53935','#26c6da','#00acc1','#66bb6a','#29b6f6','#ec407a','#3949ab','#8d6e63','#ff9800','#c2185b','#7e57c2','#5c6bc0','#ff7043'],
+  countries: ["ブラジル", "イギリス", "タイ", "オーストラリア", "インドネシア", "イタリア", "ドイツ", "スペイン", "インド", "フランス", "イスラエル", "フィリピン", "ポーランド", "ロシア", "メキシコ", "シンガポール", "韓国", "オランダ", "ベルギー", "UAE", "ノルウェー", "オーストリア", "ニュージーランド", "ポルトガル", "デンマーク", "マレーシア", "コロンビア", "アルゼンチン", "エクアドル", "サウジアラビア", "モロッコ", "スウェーデン", "ルーマニア", "ウルグアイ"],
+  makers: ["BYD", "Chery 奇瑞", "SAIC 上汽", "Geely 吉利", "Leapmotor", "XPeng", "Changan 長安", "GAC 広汽", "GWM 長城", "Dongfeng 東風", "Li Auto", "Seres", "BAIC 北汽"],
+  colors: ["#f5a623", "#e53935", "#1e88e5", "#8e24aa", "#26c6da", "#29b6f6", "#00acc1", "#66bb6a", "#43a047", "#8d6e63", "#ec407a", "#c2185b", "#7e57c2"],
   data: [
-    [144590,31515,649,26852,4791,0,2316,0,0,0,0,0,0,0,0,0],   // ブラジル
-    [48270,9568,24152,57276,9340,2091,246,1104,0,0,0,0,0,0,0,0],   // イギリス
-    [32754,17486,22545,29207,340,15211,15751,4402,0,19,7,0,15,47,0,29],   // タイ
-    [71377,29298,8485,1304,1022,279,1316,568,0,0,2,0,0,1,0,0],   // オーストラリア
-    [40697,12623,12749,29772,0,412,5034,2291,0,0,0,0,413,44,0,0],   // インドネシア
-    [36551,4581,2189,11415,26237,425,20,410,0,0,546,0,55,0,2,0],   // イタリア
-    [36727,2463,10327,399,13392,127,0,5768,0,19,38,0,0,0,0,0],   // ドイツ
-    [29957,3684,3916,9605,4431,2803,56,1578,0,0,186,0,85,0,53,0],   // スペイン
-    [4633,0,41512,0,0,0,0,0,0,0,0,0,0,0,0,0],   // インド
-    [18699,786,6160,1536,4707,0,10,4797,0,0,0,0,647,0,2,0],   // フランス
-    [11227,3799,3062,3668,1271,1968,1040,4010,0,6,688,0,0,144,411,51],   // イスラエル
-    [8055,110,11326,4217,1576,17,253,379,0,0,66,0,27,0,0,3],   // ポーランド
-    [16137,3409,309,2133,0,256,843,0,0,0,0,0,0,0,6,0],   // フィリピン
-    [395,3805,23,72,2,2035,148,15,3461,9,11877,304,3,7,4,258],   // ロシア
-    [0,14225,1036,2101,1116,453,0,0,0,0,0,0,38,73,0,537],   // メキシコ
-    [9421,1329,2113,1653,254,627,1352,1064,0,40,424,0,13,211,38,61],   // シンガポール
-    [17523,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],   // 韓国
-    [5836,935,4800,718,2373,0,0,1488,0,43,53,0,18,0,4,0],   // ベルギー
-    [8517,567,299,4828,0,1173,0,0,0,0,0,0,0,0,0,0],   // UAE
-    [7994,4,2021,2157,2009,0,3,742,0,12,28,0,5,0,0,0],   // オーストリア
-    [5072,3052,1204,1961,2589,57,0,804,0,51,149,0,13,0,2,0],   // オランダ
-    [3764,1493,2374,21,3,1157,0,4316,0,221,666,0,151,0,47,189],   // ノルウェー
-    [5498,217,2582,1567,1134,556,255,1404,0,99,131,0,35,9,0,0],   // ポルトガル
-    [8271,0,632,3514,0,0,0,0,0,0,0,0,0,0,0,0],   // マレーシア
-    [4949,1351,1300,1876,412,0,228,170,0,0,1043,0,8,23,0,6],   // ニュージーランド
-    [2068,1992,2962,184,795,215,0,3787,0,28,2,0,309,0,30,11],   // デンマーク
-    [7540,0,0,1761,0,1935,0,0,0,0,19,0,14,0,0,0],   // コロンビア
-    [9821,83,4,0,135,26,1,0,0,0,36,3,125,377,0,10],   // アルゼンチン
-    [6225,58,171,2476,0,251,0,0,0,0,0,0,0,0,0,0],   // サウジアラビア
-    [3861,941,1891,0,1276,0,12,312,0,0,44,0,0,0,0,246],   // スイス
-    [2838,1409,7,1095,415,1090,0,46,0,0,16,0,617,0,0,137],   // モロッコ
-    [4194,12,1849,0,452,0,0,529,0,0,0,0,0,0,0,0],   // アイルランド
-    [1862,3119,901,2,295,0,0,787,0,0,0,0,7,0,12,4],   // スウェーデン
-    [6878,0,1,0,0,0,0,0,0,0,0,0,0,0,17,0],   // トルコ
-    [3536,331,539,1828,129,0,0,19,0,0,5,0,35,0,0,3],   // ルーマニア
-    [3203,1492,0,0,0,0,52,0,932,0,0,0,0,0,5,64],   // カザフスタン
-    [2037,486,209,920,213,185,244,93,0,57,23,0,17,0,0,0],   // ギリシャ
-    [1406,0,3,2006,0,338,0,0,0,0,0,0,0,0,0,0],   // イラク
-    [800,65,189,2152,306,0,0,143,0,0,45,0,0,22,0,0],   // チェコ
-    [3162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],   // 日本
-    [0,682,322,1,0,1270,0,0,244,0,0,0,0,309,0,0],   // エジプト
-    [149,382,169,302,973,171,0,91,0,0,384,0,0,0,3,0]   // スロベニア
+    [188101, 38001, 667, 38531, 6840, 0, 0, 4447, 5045, 0, 0, 0, 0],   // ブラジル
+    [74673, 87117, 37398, 17119, 15056, 1765, 3472, 1309, 27, 0, 0, 0, 0],   // イギリス
+    [38857, 38526, 29034, 22564, 370, 5444, 18971, 18575, 8762, 17, 0, 16, 399],   // タイ
+    [90367, 1601, 11581, 42096, 1379, 1803, 975, 2627, 2910, 57, 0, 0, 1],   // オーストラリア
+    [53613, 38984, 17958, 16561, 0, 3152, 856, 5878, 491, 0, 0, 472, 54],   // インドネシア
+    [47387, 15201, 2713, 6450, 30036, 617, 1205, 20, 6, 775, 0, 55, 2],   // イタリア
+    [48108, 681, 15166, 4878, 19705, 8367, 184, 0, 246, 65, 0, 0, 0],   // ドイツ
+    [39766, 12457, 5704, 7423, 7834, 2150, 4544, 111, 46, 285, 0, 99, 0],   // スペイン
+    [6219, 0, 52833, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],   // インド
+    [28098, 4151, 9617, 1996, 7292, 6254, 0, 12, 0, 0, 0, 698, 0],   // フランス
+    [19443, 5512, 6992, 4940, 1526, 6014, 3645, 1368, 1713, 854, 0, 0, 217],   // イスラエル
+    [38607, 3019, 398, 5011, 0, 0, 466, 1548, 43, 0, 0, 0, 0],   // フィリピン
+    [10781, 5521, 15046, 239, 2066, 510, 41, 305, 6, 84, 0, 46, 0],   // ポーランド
+    [1464, 139, 91, 5725, 19, 21, 4348, 249, 39, 15484, 4367, 347, 32],   // ロシア
+    [0, 3114, 1184, 18502, 1699, 0, 881, 2662, 601, 0, 0, 38, 73],   // メキシコ
+    [11791, 2014, 2633, 1665, 333, 1306, 775, 1733, 91, 560, 0, 19, 341],   // シンガポール
+    [21731, 0, 0, 178, 0, 0, 0, 0, 0, 0, 0, 0, 0],   // 韓国
+    [7097, 2616, 1572, 4461, 3841, 1150, 118, 0, 0, 189, 0, 14, 0],   // オランダ
+    [7618, 983, 5487, 1765, 3035, 1932, 0, 0, 0, 65, 0, 21, 0],   // ベルギー
+    [11431, 6886, 425, 745, 0, 0, 1511, 0, 0, 0, 0, 0, 0],   // UAE
+    [5478, 53, 3315, 2250, 114, 5812, 1672, 13, 0, 1020, 0, 224, 0],   // ノルウェー
+    [9878, 2788, 2012, 78, 2772, 1081, 0, 133, 0, 46, 0, 4, 0],   // オーストリア
+    [6876, 2444, 1690, 2038, 593, 236, 0, 326, 1602, 1178, 0, 8, 91],   // ニュージーランド
+    [6331, 1933, 3211, 474, 1804, 1880, 852, 330, 0, 181, 0, 42, 14],   // ポルトガル
+    [2794, 181, 4103, 3242, 1016, 4908, 390, 11, 0, 2, 0, 308, 0],   // デンマーク
+    [9359, 2709, 696, 1712, 0, 0, 0, 0, 1473, 0, 0, 0, 0],   // マレーシア
+    [10454, 2051, 0, 0, 0, 0, 3181, 0, 0, 19, 0, 16, 0],   // コロンビア
+    [12616, 0, 6, 112, 456, 0, 30, 24, 47, 64, 0, 192, 540],   // アルゼンチン
+    [5033, 1461, 80, 1385, 8, 0, 1343, 683, 179, 1014, 0, 862, 9],   // エクアドル
+    [9147, 3232, 171, 72, 0, 0, 297, 0, 0, 0, 0, 0, 0],   // サウジアラビア
+    [3726, 1544, 13, 1870, 565, 58, 1397, 61, 34, 21, 0, 713, 0],   // モロッコ
+    [2505, 28, 1282, 4193, 452, 1171, 0, 0, 0, 0, 0, 10, 0],   // スウェーデン
+    [5041, 2494, 1103, 587, 165, 50, 1, 0, 0, 6, 0, 60, 0],   // ルーマニア
+    [7914, 0, 0, 863, 240, 62, 367, 0, 0, 0, 0, 0, 46]   // ウルグアイ
   ]
 };
 
@@ -13158,106 +13355,102 @@ var JH_RUSSIA = {
   feb26: [15300,11530,10524,2182,1152,2154,1527,440,404,1089]
 };
 
-// 画像2: 年次YoY増速（海外部分市場 中国系乗用車小売）
-// 各年の 1月/2月/1-2月累計/3-12月/全年 の販売量(万台)と前年比(%)
 var JH_YOY = {
   years: ['2021年','2022年','2023年','2024年','2025年','2026年'],
-  categories: ['1-7月','8月','1-8月累計','9-12月','通年'],
-  // 図1の月次から集計（万台）。9-12月・全年は2026年は未確定
+  categories: ['1-9月','10月','1-10月累計','11-12月','通年'],
+  // 図1（2026-12の記事）の月次から集計（万台）。通年は記事の表の年度計。11-12月・通年の2026年は未確定
   volume: {
-    '1-7月':     [40,54.2,93.5,152.8,181.6,291.6],
-    '8月':       [7,8.7,16.6,23.4,29.1,44.2],
-    '1-8月累計':   [47,62.9,110.1,176.2,210.7,335.8],
-    '9-12月':    [31.7,42.2,73.5,99.3,143,null],
-    '通年':       [78.8,105,183.7,275.6,353.6,null]
+    '1-9月': [55.5, 72.8, 129.1, 200.9, 245.0, 427.8],
+    '10月': [8.0, 9.6, 17.4, 26.1, 35.8, 53.1],
+    '1-10月累計': [63.5, 82.4, 146.5, 227.0, 280.8, 480.9],
+    '11-12月': [15.9, 22.8, 38.7, 48.5, 72.9, null],
+    '通年': [79.2, 105.4, 185.2, 275.6, 353.6, null]
   },
   growth: {
-    '1-7月':     [null,36,73,63,19,61],
-    '8月':       [null,24,91,41,24,52],
-    '1-8月累計':   [null,34,75,60,20,59],
-    '9-12月':    [null,33,74,35,44,null],
-    '通年':       [92,33,75,50,28,null]
+    '1-9月': [null, 31, 77, 56, 22, 75],
+    '10月': [null, 20, 81, 50, 37, 48],
+    '1-10月累計': [null, 30, 78, 55, 24, 71],
+    '11-12月': [null, 43, 70, 25, 50, null],
+    '通年': [93, 33, 76, 49, 28, null]
   }
 };
 
-// 画像3・4: 中国系海外シェア（国別・地域別） — 中国系ブランドが各市場に占めるシェア(%)
-// 列: 2021年度, 2022年度, 2023年度, 2024年度, 2025年1Q, 2025年2Q, 2025年3Q, 2025年4Q, 2025年総, 2026年1-2月
+// 図3・図4: 中国系海外シェア（国別・地域別、%）。2026-12の記事（1-10月）の値。26年1Qなどは記事で改訂されている
 var JH_COUNTRY_SHARE = {
-  periods: ['2021年','2022年','2023年','2024年','2025年','26年1Q','26年2Q','26年7-8月','26年1-8月'],
+  periods: ["2021年", "2022年", "2023年", "2024年", "2025年", "26年1Q", "26年2Q", "26年3Q", "26年10月", "26年1-10月"],
   // 図3: 中国系 海外份額（全体）
   total: {
-    'ドイツ':          [0.1,0.8,1.2,1,2.1,2.7,4.2,5.1,3.9],
-    'フランス':         [0.2,0.8,1.7,1.5,2.8,2.5,5.3,6.5,4.5],
-    'ノルウェー':        [2.8,6.4,4.6,7.4,10.1,12,12.8,16.3,13.4],
-    '欧州その他':        [2.2,3.2,9.8,17.3,16.4,15.3,18.1,20.4,17.6],
-    'スウェーデン':       [1.7,3.9,4.1,2.5,2.2,2,3.9,4.6,3.4],
-    'イタリア':         [0.2,0.8,3.5,4,7.3,10.5,13.3,12.4,12],
-    'イギリス':         [1.7,2.9,4,4.4,8.7,12.6,14.7,17.1,14.3],
-    '欧州 合計':        [1.2,2.1,5.2,8.7,9.7,10.3,12.6,14.3,12.1],
-    '北米その他':        [1,3,4.2,4.1,4,5.1,4.7,4.6,4.8],
-    '北米 合計':        [0.1,0.5,0.7,0.7,0.7,0.9,0.8,0.8,0.9],
-    '韓国':           [0,0,0,0,0.4,1,1.8,2.3,1.6],
-    '日本':           [0,0,0,0.1,0.1,0.1,0.1,0.1,0.1],
-    'アジアその他':       [2.2,2.6,4.2,5.2,7.1,8.2,9.1,9.7,8.9],
-    'アジアその他 合計':    [1.4,1.7,2.8,3.5,4.8,5.7,6.4,7.1,6.3],
-    '南半球 合計':       [6.7,7.4,7.4,9.5,13.5,18.9,22.3,23.6,21.5],
-    '総計':           [1.4,2,3.1,4.6,5.7,6.9,8.1,8.7,7.8]
+    'ドイツ': [0.1, 0.8, 1.2, 1.0, 2.1, 2.7, 4.2, 5.3, 5.7, 4.3],
+    'フランス': [0.2, 0.8, 1.7, 1.5, 2.8, 2.5, 5.3, 6.8, 9.0, 5.3],
+    'ノルウェー': [2.8, 6.4, 4.6, 7.4, 10.1, 12.0, 12.8, 15.6, 21.0, 14.3],
+    '欧州その他': [2.2, 3.2, 9.8, 17.3, 16.4, 15.2, 17.9, 20.7, 22.5, 18.4],
+    'スウェーデン': [1.7, 3.9, 4.1, 2.5, 2.2, 2.0, 3.9, 4.3, 5.0, 3.6],
+    'イタリア': [0.2, 0.8, 3.5, 4.0, 7.3, 10.5, 13.3, 12.7, 15.0, 12.4],
+    'イギリス': [1.7, 2.9, 4.0, 4.4, 8.7, 12.6, 14.7, 19.0, 18.4, 15.7],
+    '欧州 合計': [1.2, 2.1, 5.2, 8.7, 9.7, 10.3, 12.6, 14.8, 15.9, 12.9],
+    '北米その他': [1.0, 3.0, 4.2, 4.1, 4.0, 9.4, 11.0, 13.1, 4.9, 10.6],
+    '北米 合計': [0.1, 0.5, 0.7, 0.7, 0.7, 1.8, 2.1, 2.6, 0.9, 2.0],
+    '韓国': [0.0, 0.0, 0.0, 0.0, 0.4, 1.0, 1.8, 2.2, 1.3, 1.6],
+    '日本': [0.0, 0.0, 0.0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.1],
+    'アジアその他': [2.2, 2.6, 4.1, 5.2, 7.1, 9.1, 9.9, 10.1, 9.2, 9.7],
+    'アジアその他 合計': [1.4, 1.7, 2.7, 3.5, 4.8, 6.4, 7.0, 7.4, 6.7, 6.9],
+    '南半球 合計': [6.7, 7.4, 7.4, 9.5, 13.5, 19.5, 23.1, 24.7, 25.3, 22.9],
+    '総計': [1.4, 2.0, 3.1, 4.6, 5.7, 7.4, 8.7, 9.8, 9.5, 8.7]
   },
   // 図4: 中国系 新能源 海外份額
   nev: {
-    'ドイツ':          [0.2,1.9,4.4,3.7,5.8,6.9,10.2,12.1,9.7],
-    'フランス':         [1.7,3.9,7,4.2,6.7,5.1,10.9,11.3,9],
-    'ノルウェー':        [3.4,8,6,9.6,11.8,13.1,14,20,15.2],
-    '欧州その他':        [2.4,4.9,6.8,12.6,15.8,18.2,21,25.6,21.2],
-    'スウェーデン':       [3.7,7.8,7.9,4.6,3.8,3.3,6.4,7.5,5.6],
-    'イタリア':         [1.3,4.6,6.5,7.3,23.1,38.7,43.2,38.5,40.6],
-    'イギリス':         [5.7,5.4,8.3,6.7,15.8,25.2,26,30.8,26.7],
-    '欧州 合計':        [2.2,4.2,6.5,7.7,12.2,16.4,18.8,20.6,18.4],
-    '北米その他':        [1.2,2.1,2.6,4,6.1,17.2,19,19.2,18.5],
-    '北米 合計':        [0.1,0.1,0.2,0.3,0.4,2,2.4,2.7,2.3],
-    '韓国':           [0,0,0,0,2.6,4.3,6.5,8.3,6.2],
-    '日本':           [0,0,1.1,2.4,3.7,3.2,2.5,2.7,2.8],
-    'アジアその他':       [36.2,55.4,52.9,43.6,44,48,44.7,47.6,46.6],
-    'アジアその他 合計':    [3.9,12.5,23.9,26.8,33.4,34.8,32.3,36,34.1],
-    '南半球 合計':       [4.9,10.2,40.1,71.3,76.8,78.3,78.2,80.8,79.1],
-    '総計':           [1.8,3.9,7.1,9.6,15.8,22.2,25,28.2,24.8]
+    'ドイツ': [0.2, 1.9, 4.4, 3.7, 5.8, 6.8, 10.0, 11.8, 11.6, 10.0],
+    'フランス': [1.7, 3.9, 7.0, 4.2, 6.7, 5.1, 10.9, 11.6, 14.6, 10.2],
+    'ノルウェー': [3.4, 8.0, 6.0, 9.6, 11.8, 13.6, 14.0, 17.6, 21.2, 15.9],
+    '欧州その他': [2.4, 4.9, 6.8, 12.6, 15.8, 18.9, 21.5, 24.4, 29.3, 22.6],
+    'スウェーデン': [3.7, 7.8, 7.9, 4.6, 3.8, 3.3, 6.4, 6.8, 7.7, 5.9],
+    'イタリア': [1.3, 4.6, 6.5, 7.3, 23.1, 38.7, 43.2, 38.8, 44.8, 40.9],
+    'イギリス': [5.7, 5.4, 8.3, 6.7, 15.8, 25.2, 26.0, 34.4, 32.5, 29.3],
+    '欧州 合計': [2.2, 4.2, 6.5, 7.7, 12.2, 16.6, 18.9, 21.6, 22.6, 19.6],
+    '北米その他': [1.2, 2.1, 2.6, 4.0, 6.1, 18.5, 21.6, 20.0, 19.2, 20.0],
+    '北米 合計': [0.1, 0.1, 0.2, 0.3, 0.4, 2.2, 2.8, 2.8, 2.9, 2.7],
+    '韓国': [0.0, 0.0, 0.0, 0.0, 2.6, 4.3, 6.5, 8.1, 4.7, 6.2],
+    '日本': [0.0, 0.0, 1.1, 2.4, 3.7, 3.2, 2.5, 3.2, 3.8, 3.1],
+    'アジアその他': [36.2, 55.4, 52.9, 43.6, 44.0, 48.4, 45.8, 47.3, 45.5, 46.9],
+    'アジアその他 合計': [3.9, 12.5, 23.9, 26.8, 33.4, 35.1, 33.2, 36.3, 33.5, 34.8],
+    '南半球 合計': [4.9, 10.2, 40.1, 71.3, 76.8, 78.9, 78.7, 80.6, 81.2, 79.7],
+    '総計': [1.8, 3.9, 7.1, 9.6, 15.8, 22.5, 25.4, 28.1, 27.7, 25.8]
   }
 };
 
-// 画像7: 26年 メーカー×地域 世界シェアマトリクス
-// 行: 地域、列: 主要グローバルメーカー
+// 図6: 26年 メーカー×地域 世界シェアマトリクス（2026年1-10月、%）。空欄は0
 var JH_WORLD_MAKER_REGION = {
-  regions: ['大洋州','東南アジア','アフリカ','米国・カナダ','欧州連合','露国中央アジア','日韓','南アジア','中東','中国','中南米','世界全体'],
-  makers: ['トヨタ Toyota','フォルクスワーゲン VW','現代起亜 Hyundai-Kia','Stellantis','BYD','ルノー日産 Renault-Nissan','ジーリー Geely','GM','フォード Ford','チェリー Chery','SAIC','ホンダ Honda','スズキ Suzuki','BMW','メルセデス Mercedes','チャンアン Changan','テスラ Tesla','長城 GWM','北汽 BAIC','東風 Dongfeng','一汽 FAW'],
-  // 2026年1-8月 シェア (%)
+  regions: ["大洋州", "東南アジア", "露国中央アジア", "アフリカ", "米国・カナダ", "南アジア", "欧州連合", "日韓", "中東", "中国", "中南米", "世界全体"],
+  makers: ["トヨタ Toyota", "フォルクスワーゲン VW", "現代起亜 Hyundai-Kia", "Stellantis", "BYD", "ルノー日産 Renault-Nissan", "ジーリー Geely", "GM", "フォード Ford", "チェリー Chery", "SAIC", "ホンダ Honda", "スズキ Suzuki", "BMW", "メルセデス Mercedes", "チャンアン Changan", "長城 GWM", "北汽 BAIC", "リープモーター Leapmotor"],
+  // 2026年1-10月 シェア (%)
   share: [
-    [17.6,3.7,12.3,0.6,8.1,2.3,4,0.3,6.7,5.3,4.7,1.4,1.3,2.2,2.1,0.1,4.1,4.6,0.2,0.1,0],
-    [28.9,0.2,3.4,0.1,4.1,1,1.5,0,2.3,3.9,2.1,5.8,2.6,0.7,0.8,0.6,0.5,0.8,0.2,0,0],
-    [15.4,9.2,9.1,5.8,1,14.2,0.7,3.1,3.5,8.8,2.6,0.3,6.9,1.9,1.3,1.4,0,3.5,1.4,0.4,0.6],
-    [15.1,4,11.7,7.6,0,5.8,0.8,16.3,12.6,0,0,9.2,0,2.4,2.7,0,2.8,0,0,0,0],
-    [6.5,24.2,6.5,16.1,2.2,11.5,2.7,0,4.7,2.1,2.3,0.5,1.1,6.3,5.9,0.1,1.8,0,0.1,0.1,0],
-    [3.4,2.8,4.9,0.4,0.4,0.8,9.7,2.2,0.1,17.2,0.1,0.5,0.2,1,0.8,4.7,0,12.6,0.4,2.1,1.2],
-    [34.2,1.4,18.8,0.4,0.5,7.3,0.5,0.2,0,0,0,10,11.5,2.1,1.8,0,2.2,0,0,0,0],
-    [6.3,1.6,14.7,0.2,0.1,1.3,0,0,0,0,1.2,1.5,33.9,0.1,0,0,0,0.3,0,0,0],
-    [13.8,5.7,10.9,12.1,1.7,8.1,1.5,1.4,3.7,5.7,1.8,0.7,1.4,1.7,1.6,1.1,0.4,1.3,0.3,0,0],
-    [4.2,5.4,1.3,0.2,13.1,1.2,11.2,1.8,0.9,9.4,9.2,1.1,0,1.6,1.2,5.2,3.2,4,3.5,2.8,2.1],
-    [8.3,13.1,9.4,16.6,4.3,10,2.1,9.8,3.2,3.4,1.3,2.7,1.5,0.6,1.4,1.1,0.4,2,0.7,0.3,0],
-    [10.8,7.9,7.5,5.8,5.3,5.2,4.7,4.5,4.1,4.4,3.7,3.4,3.7,2.4,2.3,1.9,2.1,1.8,1.2,1,0.7]
+    [18.0, 3.6, 11.8, 0.6, 8.2, 2.2, 4.4, 0.3, 6.8, 5.4, 4.9, 1.3, 1.2, 2.2, 2.1, 0.1, 4.5, 0.2, 0.2],
+    [28.5, 0.2, 3.4, 0.1, 4.6, 0.9, 1.6, 0.0, 2.2, 4.0, 2.1, 5.7, 2.6, 0.7, 0.7, 0.7, 0.8, 0.2, 0.0],
+    [3.7, 3.3, 4.9, 0.8, 0.5, 1.0, 9.5, 2.1, 0.2, 16.9, 0.2, 0.5, 0.3, 1.1, 0.9, 4.7, 12.0, 0.4, 0.0],
+    [15.6, 9.1, 9.1, 5.7, 1.0, 13.8, 0.7, 3.1, 3.5, 8.8, 2.8, 0.3, 6.9, 1.8, 1.3, 1.5, 3.5, 1.4, 0.1],
+    [15.2, 4.0, 11.8, 7.6, 0, 5.7, 0.7, 16.2, 12.6, 0, 0, 9.1, 0, 2.4, 2.8, 0, 0, 0, 0],
+    [5.9, 1.6, 14.7, 0.2, 0.1, 1.3, 0.0, 0.0, 0, 0.0, 1.2, 1.4, 33.5, 0.1, 0.0, 0, 0.3, 0.0, 0],
+    [6.5, 23.8, 6.4, 15.7, 2.4, 11.4, 2.8, 0.0, 4.7, 2.3, 2.4, 0.5, 1.1, 6.2, 5.9, 0.1, 0.0, 0.1, 0.8],
+    [34.1, 1.4, 18.6, 0.4, 0.5, 7.3, 0.5, 0.2, 0.0, 0, 0.0, 10.0, 11.6, 2.1, 1.9, 0, 0, 0, 0],
+    [14.3, 5.5, 10.5, 11.0, 1.6, 7.7, 1.5, 1.3, 3.5, 5.3, 1.7, 0.7, 1.3, 1.6, 1.6, 1.0, 1.2, 0.2, 0.1],
+    [4.1, 5.2, 1.3, 0.1, 13.8, 1.1, 11.2, 1.7, 0.8, 9.5, 9.3, 1.0, 0, 1.5, 1.2, 5.3, 4.0, 3.5, 2.9],
+    [7.9, 12.1, 8.8, 15.4, 4.1, 9.5, 2.0, 9.3, 3.0, 3.3, 1.2, 2.5, 1.4, 0.6, 1.4, 1.1, 1.9, 0.7, 0.2],
+    [10.6, 7.8, 7.4, 5.6, 5.5, 5.0, 4.7, 4.4, 4.0, 4.5, 3.8, 3.3, 3.6, 2.3, 2.2, 2.0, 1.8, 1.2, 1.1]
   ],
   // 26年 − 25年 変化幅 (pt)
   delta: [
-    [-0.6,-1,0.1,-1.7,2,-1.4,1.2,-0.1,-0.1,1.2,0.1,0,0,-0.1,-0.3,0.3,0.4,0.7,0.2,0.1,0],
-    [-0.4,-2.2,0,0,-0.3,-0.6,0.8,0,-0.1,1.3,1.2,-0.9,0,-0.2,-0.3,-1.2,0.7,0.1,0.4,0.1,-0.7],
-    [0.7,-0.1,-1.4,-0.1,0.3,0,0,-0.1,-0.1,0,0,0.1,-0.2,-0.2,-0.6,0,1.1,0,0,0,0],
-    [-0.3,-1,-0.4,0.3,0.9,-0.9,0,0,-0.8,1.2,0.1,0,0,-0.1,-0.2,0.1,0.3,0,0,0,0],
-    [0.3,-0.1,0.6,0.2,0,0.2,0,-0.6,-0.7,0,0,0.8,0,-0.1,0,0,-0.5,0,0,0,0],
-    [-3.9,-1.8,-1,-0.2,-0.2,-2.1,-0.3,0.2,-1.6,1.9,-0.2,-0.4,-0.6,-0.4,-0.6,-0.1,-1.1,0.5,0.2,-0.1,0],
-    [-5.1,0.3,-0.8,3.1,0.7,5.9,0.3,-1,-1,0.3,0.1,-0.1,-2.8,-0.1,-0.2,0.8,0,-0.3,-0.1,0.4,-0.1],
-    [-0.6,-0.3,-0.5,0,0,0.3,0,0,0,0,0.1,0,0.5,0,0,0,0,0.3,0,0,0],
-    [-0.1,0,-0.7,-0.5,-0.1,0.1,-0.8,0,-0.1,1.6,0,0.2,0,-0.2,0,0.4,0,1,-0.2,1,0],
-    [-1.7,-0.1,-0.7,-0.1,0.1,-0.3,1,0,-0.6,1.9,0.3,-1.5,-0.1,-0.2,-0.6,0.3,0.3,0.2,0,0,0],
-    [-3.8,-1.1,-0.4,-0.2,4,-0.8,2.7,0,-1.3,2.3,0.3,0,-0.2,-0.3,-0.4,0.1,1.9,0.5,0.2,0.1,0],
-    [-0.2,-0.9,0.2,0.3,-0.1,-0.2,0.1,-0.1,-0.3,0.7,0.2,-0.2,0.4,-0.1,-0.2,-0.6,0.2,0,0,0,-0.3]
+    [-3.4, -1.2, -1.0, -0.2, 4.3, -1.0, 3.2, 0.0, -1.1, 2.6, 0.3, 0.0, -0.3, -0.4, -0.5, 0.1, 0.5, 0.2, 0.1],
+    [-2.8, -0.1, -0.8, -0.1, 0.7, -0.5, 1.1, 0.0, -0.7, 2.3, 0.3, -1.8, -0.1, -0.2, -0.7, 0.3, 0.2, 0.1, 0.0],
+    [0.5, 0.8, -0.7, 0.0, 0.1, 0.5, -1.0, 0.2, 0.0, 0.7, 0.0, 0.3, 0.1, 0.0, 0.1, 0.1, 0.4, -0.3, 0.0],
+    [-4.8, 0.1, -1.0, 3.1, 0.7, 5.6, 0.3, -0.8, -1.0, 0.6, 0.4, -0.1, -2.9, -0.2, -0.3, 0.9, -0.2, -0.2, 0.1],
+    [0.4, -0.2, 0.6, 0.3, 0.0, 0.1, -0.1, -0.7, -0.7, 0.0, 0.0, 0.5, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [-0.9, -0.4, -0.9, 0.0, 0.0, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.0, 0.0, 0.3, 0.0, 0.0],
+    [-0.3, -1.3, -0.5, -0.5, 1.3, -1.0, 0.2, 0.0, -0.9, 1.5, 0.3, 0.0, -0.1, -0.1, -0.1, 0.1, 0.0, 0.0, 0.6],
+    [0.4, -0.1, -1.3, -0.1, 0.4, -0.2, 0.0, -0.1, -0.1, 0.0, 0.0, -0.1, -0.3, -0.1, -0.5, 0.0, 0.0, 0.0, 0.0],
+    [-3.8, -1.7, -1.9, -0.7, -0.2, -2.0, -0.3, 0.1, -1.6, 1.4, -0.3, -0.4, -0.7, -0.5, -0.6, -0.1, 0.5, 0.2, 0.0],
+    [-0.5, -2.4, -0.1, 0.0, 0.4, -0.7, 0.7, -0.1, -0.1, 1.3, 1.3, -0.8, 0.0, -0.3, -0.4, -1.3, 0.1, 0.5, 1.2],
+    [-1.6, -1.9, -0.3, -3.0, 2.0, -1.9, 1.2, -0.5, -0.4, 1.1, 0.1, -0.2, -0.1, -0.2, -0.4, 0.3, 0.6, 0.1, 0.2],
+    [-0.5, -1.2, -0.1, 0.0, 0.3, -0.4, 0.2, -0.3, -0.5, 0.8, 0.3, -0.3, 0.4, -0.2, -0.2, -0.5, 0.1, 0.1, 0.5]
   ]
 };
 
@@ -19651,6 +19844,9 @@ window.addEventListener('resize', __rafThrottle(function(){
              + '12か月の安値〜高値：' + num(x[7]) + '〜' + num(x[8]) + '（位置 ' + x[5] + '%）<br>'
              + '5年の安値〜高値：' + num(x[9]) + '〜' + num(x[10]) + '（位置 ' + x[6] + '%）<br>'
              + 'PER ' + perTxt(x[11]) + '・PBR ' + pbrTxt(x[12]); }, -150, 50);
+  }
+  function renderMcapPartsOnly(){
+    var ecp = document.getElementById('ec-topic-mcap-parts'), narrow = ecp && ecp.clientWidth < 560;
     var P = TP.mcapParts.map(function(r){ return [r[0], Math.round((r[3] / r[2] - 1) * 100), r]; }).sort(function(a, b){ return b[1] - a[1]; });
     mcapCoChart('ec-topic-mcap-parts', P,
       function(r){ return sg1(r[1]) + '%' + (narrow ? '' : '（' + num(r[2][3]) + '）'); },
@@ -19697,6 +19893,880 @@ window.addEventListener('resize', __rafThrottle(function(){
     'topic-scrap-pop': renderScrapPop,
     'topic-mcap-stock': renderMcapStock
   };
+  // ===== 時価総額 追加データ（崔東樹 2026-10-04「汽车整车上市公司市值变化分析-9月」図1・図2・図6・図7） =====
+  // 図2：取引所別の完成車企業の時価総額（億元）— 折れ線グラフから読み取った概算値（9月の値は本文の12.9万億・0.87万億・1.4万億と一致）
+  TP.mcapExch = {
+    labels:['24年1月','24年2月','24年3月','24年4月','24年5月','24年6月','24年7月','24年8月','24年9月','24年10月','24年11月','24年12月',
+            '25年1月','25年2月','25年3月','25年4月','25年5月','25年6月','25年7月','25年8月','25年9月','25年10月','25年11月','25年12月',
+            '26年1月','26年2月','26年3月','26年4月','26年5月','26年6月','26年7月','26年8月','26年9月'],
+    us:[88200,98500,93300,89600,88000,90700,96000,93300,100500,99400,120300,135200,133900,110500,100000,107400,122100,113800,112100,123000,148100,151700,145700,162200,156600,149900,137200,138100,151500,147500,123000,136600,129900],
+    hk:[4100,4500,5000,5600,5700,5400,5300,5800,6900,8000,8400,10200,11100,14400,14300,14600,14800,16500,15300,15600,17400,14900,14000,13600,12200,11900,11500,11000,10100,8400,10200,9700,8800],
+    a:[12700,14800,15300,15900,15800,16200,16300,15700,18700,18600,18600,19500,19000,21000,22200,21300,21600,20800,20700,22000,21800,20700,19700,19600,18800,18700,19300,18800,16800,14000,16000,14700,14000]
+  };
+  // 図1：工業の業種別利潤（億元）。cum＝1-8月累計 [業種, 2025年1-8月, 2026年1-8月]、mon＝8月単月 [業種, 25年8月, 26年8月, 26年7月, 前年比%（記事の値）]
+  TP.indProfit = {
+    cum:[['計算機・通信・電子機器',4150,8475],['電力・熱供給',5181,4463],['非鉄金属の精錬・圧延',2199,3959],['電気機械・器材',3937,3672],
+         ['化学原料・化学製品',2461,3532],['石炭採掘・洗炭',1937,2944],['石油・天然ガス採掘',2365,2766],['自動車製造業',3035,2534],
+         ['汎用設備',2211,2248],['医薬品',2130,2120],['酒・飲料・精製茶',2266,1431]],
+    mon:[['計算機・通信・電子機器',603,1418,1280,135],['電気機械・器材',535,575,498,8],['電力・熱供給',887,463,647,-48],['非鉄金属の精錬・圧延',339,438,412,29],
+         ['石炭採掘・洗炭',271,435,401,61],['化学原料・化学製品',327,373,279,14],['自動車製造業',298,371,209,25],['石油・天然ガス採掘',278,358,291,29],
+         ['汎用設備',306,314,309,3],['専用設備',234,215,null,-8],['酒・飲料・精製茶',611,119,199,null]]
+  };
+  // 図6：完成車メーカー [社名, 区分, 時価総額 23年9月, 25年9月, 26年9月(億元), PER 23,25,26, PBR 23,25,26, PSR 23,25,26]（負のPER・PBR＝赤字・債務超過）
+  TP.mcapVal = [
+    ['テスラ','テスラ',57022,105037,93858,63,208,367,16,18,16.0,8,16,13.8],
+    ['トヨタ','外資系',17485,17697,14892,10,8,7.0,1,1,1.0,1,1,0.7],['フェラーリ','外資系',3847,6134,4760,54,55,37.7,18,19,16.9,8,10,8.2],
+    ['GM','外資系',3257,4042,4756,5,8,22.2,1,1,1.1,0,0,0.4],['フォード','外資系',3569,3572,3303,-25,9,-6.0,1,1,1.4,0,0,0.3],
+    ['ホンダ','外資系',4020,2840,2805,10,5,7.5,1,0,0.5,0,0,0.3],['Rivian','外資系',1653,1279,1460,-3,-4,-5.9,2,4,4.2,6,3,3.6],
+    ['ステランティス','外資系',4280,1917,866,3,5,-0.5,1,0,0.2,0,0,0.1],['VinFast','外資系',2093,535,498,-14,-2,-1.9,-5,-1,-1.0,35,3,2.0],
+    ['Lucid','外資系',916,548,108,-10,-3,-0.4,2,4,-1.5,21,7,1.2],['ポールスター','外資系',404,143,74,-12,-1,-0.5,-12,0,-0.2,2,1,0.4],
+    ['ロータス','外資系',22,99,38,28,-1,-1.2,-15,-1,-0.4,0,3,1.0],
+    ['上汽集団','国有',1729,1968,1251,12,16,12.1,1,1,0.4,0,0,0.2],['奇瑞汽車','国有',null,1679,1184,null,9,7.0,null,4,2.2,null,1,0.4],
+    ['長安汽車','国有',1167,1077,634,9,26,43.1,2,2,0.9,1,1,0.4],['江淮汽車','国有',286,1177,619,92,-76,-41,2,11,5.0,1,3,1.3],
+    ['広汽集団','国有',845,650,488,18,-15,-6.7,1,1,0.6,1,1,0.6],['北汽藍谷','国有',293,450,323,-7,-10,-8.3,3,14,6.5,3,3,1.2],
+    ['華晨中国','国有',179,190,79,2,6,5.1,0,1,0.4,18,17,5.9],['北京汽車','国有',174,155,50,3,228,-1.6,0,0,0.1,0,0,0.0],
+    ['BYD','民営',6659,9640,6917,31,32,30.8,6,5,3.2,2,1,0.9],['吉利汽車','民営',853,1806,1355,29,10,7.5,1,2,1.4,1,1,0.4],
+    ['長城汽車','民営',1782,1890,1003,80,17,23.9,4,3,1.4,2,1,0.5],
+    ['Li Auto','新興メーカー',2712,1927,780,-129,25,72,6,3,1.2,3,2,0.8],['XPeng','新興メーカー',1142,1583,610,-12,-28,-56,4,5,2.3,6,2,0.9],
+    ['NIO','新興メーカー',1095,1334,574,-7,-6,-4,8,36,4.0,3,2,0.5],['Leapmotor','新興メーカー',365,861,418,-8,1302,101,6,7,2.9,3,2,0.6],
+    ['ファラデー・フューチャー','新興メーカー',2,15,1,-0.1,-1,-0.1,0,-3,-0.3,0,386,3.0],
+    ['シャオミ','スマホ系',2834,12832,5589,18,28,20,2,5,2.1,1,3,1.4],['セレス','スマホ系',840,2802,799,-31,48,-24,8,10,2.2,2,2,0.5],
+    ['宇通バス','商用車',293,602,592,31,16,15.8,2,5,4.6,1,2,1.4],['一汽解放','商用車',403,345,289,50,878,47.2,2,1,1.1,1,1,0.5],
+    ['中国重汽','商用車',194,202,236,20,15,12.2,1,1,1.4,1,0,0.4],['福田汽車','商用車',277,217,222,23,14,12.2,2,1,1.4,1,0,0.4],
+    ['東風汽車（A株）','商用車',111,161,115,66,83,46.1,1,2,1.4,1,1,1.3],['江鈴汽車','商用車',109,144,114,10,12,9.6,2,2,1.2,0,0,0.4],
+    ['金龍汽車','商用車',51,81,81,54,35,14.6,2,3,2.2,0,0,0.3],['中通バス','商用車',57,65,58,55,17,10.3,2,2,1.7,1,1,0.8],
+    ['安凱バス','商用車',48,51,39,-36,140,1036,5,6,4.9,3,2,1.1]];
+  // 図7：部品・電池など [社名, PER 23,25,26, PBR 23,25,26, PSR 23,25,26]（時価総額は TP.mcapParts）
+  TP.mcapPartsVal = {
+    'CATL':[22,30,16,5.2,6.2,3.6,2.7,5.1,3.2],'濰柴動力':[11,9,14,1.1,1.2,2.2,0.4,0.5,0.9],'福耀ガラス':[15,20,16,3.0,5.3,3.2,2.9,4.2,2.8],
+    'EVE':[21,58,16,2.8,4.8,2.2,2.5,3.8,1.8],'贛鋒リチウム':[8,-118,11,1.9,3.1,1.9,2.2,6.6,3.9],'拓普集団':[37,54,40,6.5,6.2,3.3,5.1,5.3,2.7],
+    '天斉リチウム':[7,462,8,1.8,1.9,1.4,2.2,6.0,6.7],'Gotion':[99,115,19,1.7,3.2,1.8,1.8,2.4,1.2],'華域汽車':[10,11,9,1.1,1.0,0.7,0.4,0.4,0.3],
+    '賽輪タイヤ':[19,13,10,3.1,2.3,1.9,1.8,1.5,1.2],'Sunwoda':[36,36,34,1.4,2.6,1.7,0.6,1.1,0.6],'中策ゴム':[null,10,8,null,1.9,1.5,null,1.1,0.9],
+    '万向銭潮':[20,39,33,2.1,4.6,4.4,1.3,3.3,2.7],'均勝電子':[26,34,25,1.9,3.5,2.2,0.5,0.9,0.6],'斯菱智駆':[39,108,218,8.8,11.9,18.3,6.8,27.6,42.6],
+    '双環伝動':[33,37,28,3.3,4.6,3.1,3.6,4.8,3.6],'新泉':[32,48,36,5.6,7.0,3.9,3.5,3.1,1.9],'銀輪':[27,39,32,3.1,5.3,3.9,1.8,2.7,1.8],
+    '山子高科':[-8,-39,436,3.7,20.1,9.3,3.9,8.5,8.2],'CALB':[111,63,14,0.9,1.6,0.7,1.3,1.5,0.5],'飛龍':[22,33,172,2.7,4.1,7.8,1.9,3.0,5.7],
+    '伯特利':[43,31,20,7.0,4.7,3.1,5.5,3.3,2.1],'浙江栄泰':[49,166,83,11.3,21.8,11.9,10.2,36.1,18.1],'鵬輝能源':[33,-116,15,4.0,4.1,3.9,1.8,2.6,2.1],
+    '中鼎':[15,20,18,1.4,2.4,1.6,1.1,1.7,1.2],'敏実集団':[12,14,8,1.2,1.7,1.0,1.1,1.5,0.9],'華懋科技':[67,68,505,3.1,6.1,6.6,6.3,8.3,9.4],
+    '盛新リチウム':[17,-10,11,1.6,1.6,2.0,1.7,3.8,4.5],'岱美':[33,26,25,5.4,2.9,4.5,4.3,2.0,3.3],'華達科技':[22,50,-125,2.2,5.5,6.1,1.4,3.9,4.2],
+    '星宇':[47,27,15,5.1,3.6,1.8,5.3,2.9,1.3]};
+  // ===== 2026年上半期 業績（崔東樹 2026-09-04）追加データ：図2・4・6・7・8・10・11・12 =====
+  // 図7：完成車の純利益率（上半期, %）[社名, 21,22,23,24,25,26]（null＝表で####）と純利益 [23,24,25,26]（億元）
+  TP.h1Nm = {
+    years:['21年','22年','23年','24年','25年','26年'],
+    rows:[['宇通バス',[1,-1,4,10,12,11],[5,17,20,19]],['中通バス',[-11,1,3,4,5,7],[1,1,2,3]],['奇瑞汽車',[null,null,null,7,7,6],[0,79,99,90]],
+      ['吉利汽車',[5,2,2,10,6,5],[13,104,95,92]],['中国重汽',[4,3,3,3,4,4],[7,8,9,15]],['金龍汽車',[-4,-4,1,1,2,3],[1,1,2,3]],
+      ['上汽集団',[5,3,3,3,3,3],[102,74,83,80]],['福田汽車',[2,1,2,2,2,3],[6,4,7,9]],['長城汽車',[6,9,2,8,7,2],[14,71,63,25]],
+      ['東風汽車（A株）',[6,2,2,1,2,2],[1,1,1,1]],['一汽解放',[4,1,1,1,0,1],[4,5,0,3]],['Leapmotor',[null,-48,-39,-25,0,1],[-23,-22,0,2]],
+      ['長安汽車',[3,10,11,3,2,0],[70,22,18,2]],['北京汽車',[10,9,9,7,5,-1],[86,69,38,-3]],['NIO',[-7,-24,-66,-43,-45,-2],[-108,-102,-117,-9]],
+      ['江淮汽車',[2,-4,1,1,-4,-3],[1,2,-9,-7]],['セレス',[-10,-19,-19,2,5,-4],[-21,14,31,-22]],['Li Auto',[-7,-4,7,3,3,-8],[32,17,17,-40]],
+      ['XPeng',[-30,-30,-57,-18,-3,-10],[-51,-27,-11,-31]],['広汽集団',[13,12,4,3,-8,-13],[26,12,-35,-59]],['北汽藍谷',[-74,-63,-34,-68,-35,-23],[-20,-25,-33,-27]],
+      ['中国21社 合計',[4,2,2,3,2,1],[144,325,281,145]],
+      ['トヨタ',[6,10,7,12,8,7],[599,1293,914,888]],['GM',[9,6,6,6,5,4],[352,424,340,275]],['ホンダ',[null,6,5,7,5,3],[181,319,258,168]],
+      ['テスラ',[7,16,11,6,4,3],[374,192,115,110]],['フォード',[6,-3,4,3,0,1],[267,230,32,83]],['国際5社 合計',[7,7,6,8,5,5],[1773,2457,1659,1524]]]
+  };
+  // 図11：売掛金（受取手形・売掛金）[社名, 金額24,25,26(億元), 回収日数24,25,26, 買掛金の支払日数24]
+  TP.h1Ar = [['金龍汽車',45,43,41,167,150,132,473],['Leapmotor',5,29,87,22,43,82,383],['一汽解放',118,84,92,120,108,88,445],
+    ['NIO',19,13,12,29,19,8,368],['北汽藍谷',68,66,80,650,249,247,797],['中通バス',27,32,18,354,290,159,465],['奇瑞汽車',0,352,408,null,90,103,null],
+    ['セレス',22,21,13,12,12,8,329],['江淮汽車',43,41,35,72,77,56,314],['福田汽車',78,92,91,117,109,98,367],['上汽集団',797,800,808,104,98,99,336],
+    ['東風汽車（A株）',48,36,35,298,256,225,413],['長安汽車',370,322,335,174,159,184,352],['広汽集団',52,39,63,41,34,49,184],
+    ['中国重汽',92,126,224,135,173,210,286],['Li Auto',2,1,2,1,1,2,294],['長城汽車',90,99,106,35,39,37,254],['吉利汽車',260,508,503,87,122,104,202],
+    ['北京汽車',193,174,155,74,76,96,144],['XPeng',21,18,11,52,19,13,402],['宇通バス',33,38,31,72,84,67,171],
+    ['中国21社 合計',2383,2934,3149,77,86,88,264],
+    ['GM',4083,4384,4182,222,242,242,114],['テスラ',272,275,277,29,33,29,100],['フォード',4668,4821,1213,255,267,70,101],
+    ['トヨタ',1825,1778,1829,61,56,56,86],['ホンダ',528,477,479,40,32,34,54],['国際5社 合計',11376,11735,7981,128,129,88,92]];
+  // 図2・4・6・8・10・12：電池（上流）と販売・サービス（下流）
+  // g [26H1 売上高の前年比%（記事の値）]、rev [21..26H1 売上高, 億元]、gm [25,26 粗利率%]、np [23,24,25,26 純利益, 億元]、nm [21..26 純利益率%]、
+  // inv [21..26 在庫, 億元]、invd [21..26 在庫日数]、ar [24,25,26 売掛金]、ap [24,25,26 買掛金]、ard/apd [24,25,26 日数]、
+  // exp [26年 販売,管理,研究開発,財務 %]、expT [24,25,26 費用率合計 %]
+  TP.h1Up = {
+    bat:[
+      {n:'BYD',g:-7,rev:[909,1506,2601,3011,3713,3448],gm:[18.0,18.8],np:[114,141,160,123],nm:[2,3,4,5,4,4],inv:[397,572,869,1128,1408,1900],invd:[157,137,120,135,137,198],ar:[718,434,501],ap:[2098,2367,2298],ard:[86,42,52],apd:[251,229,240],exp:[3.6,3.0,6.8,1.5],expT:[13.8,13.2,14.9]},
+      {n:'CATL',g:55,rev:[441,1130,1892,1668,1789,2769],gm:[25.0,23.9],np:[215,249,324,470],nm:[12,9,11,15,18,17],inv:[242,755,489,481,723,1308],invd:[197,241,93,104,145,170],ar:[583,641,892],ap:[1830,2104,3555],ard:[126,129,116],apd:[395,423,462],exp:[0.8,2.2,4.1,-0.2],expT:[11.3,6.2,6.8]},
+      {n:'EVE',g:62,rev:[66,149,230,217,282,457],gm:[17.3,14.3],np:[25,21,17,33],nm:[25,8,11,10,6,7],inv:[27,68,78,64,60,154],invd:[149,164,121,106,77,122],ar:[154,183,238],ap:[288,313,472],ard:[256,233,188],apd:[478,400,372],exp:[0.9,2.9,3.7,1.3],expT:[11.2,12.3,8.8]},
+      {n:'Sunwoda',g:41,rev:[157,217,222,239,270,382],gm:[15.8,15.3],np:[2,4,2,5],nm:[4,1,1,2,1,1],inv:[66,88,84,74,86,163],invd:[151,146,136,111,114,154],ar:[136,164,239],ap:[209,255,394],ard:[204,219,226],apd:[314,340,372],exp:[0.9,5.2,6.2,2.3],expT:[13.3,15.1,14.6]},
+      {n:'Gotion',g:43,rev:[36,86,152,168,194,278],gm:[16.4,15.6],np:[2,3,3,14],nm:[2,1,2,2,2,5],inv:[40,65,65,54,98,148],invd:[401,270,154,115,181,192],ar:[175,184,231],ap:[220,263,362],ard:[376,341,299],apd:[471,489,469],exp:[1.1,3.4,4.1,5.2],expT:[14.4,14.2,13.8]},
+      {n:'CALB',g:65,rev:[0,92,123,125,164,271],gm:[17.5,16.7],np:[3,4,8,15],nm:[null,2,2,3,5,6],inv:[0,0,100,46,69,128],invd:[null,null,293,132,151,171],ar:[84,94,157],ap:[178,208,302],ard:[243,205,209],apd:[514,455,402],exp:[1.7,6.3,0.0,1.9],expT:[12.5,12.9,9.9]},
+      {n:'Desay SV',g:2,rev:[41,64,87,117,146,149],gm:[20.3,19.1],np:[6,8,12,12],nm:[9,8,7,7,8,8],inv:[14,26,35,36,40,70],invd:[121,148,145,110,98,169],ar:[68,88,91],ap:[57,79,94],ard:[208,216,219],apd:[176,195,227],exp:[0.8,2.0,7.9,-0.1],expT:[12.7,12.2,10.7]},
+      {n:'当升科技',g:136,rev:[30,91,84,35,44,105],gm:[13.3,13.3],np:[9,3,3,6],nm:[15,10,11,7,7,6],inv:[9,24,15,9,15,49],invd:[110,94,63,94,122,168],ar:[26,27,51],ap:[22,34,89],ard:[264,221,175],apd:[220,277,305],exp:[0.2,1.4,4.2,1.3],expT:[6.9,6.7,7.1]},
+      {n:'正力新能',g:71,rev:[null,0,0,18,32,54],gm:[17.9,12.5],np:[0,-1,2,4],nm:[null,null,null,-7,7,7],inv:[null,0,0,0,9,24],invd:[null,null,null,null,104,159],ar:[0,20,28],ap:[0,35,75],ard:[null,226,186],apd:[null,402,499],exp:[0.4,8.0,0.0,1.4],expT:[25.8,16.1,9.8]}],
+    batT:{n:'電池9社 合計',g:19,rev:[1678,3335,5392,5598,6634,7913],gm:[19.7,19.9],np:[376,433,532,683],nm:[6,5,7,8,8,9],inv:[794,1598,1735,1890,2508,3945],invd:[170,173,116,122,136,179],ar:[1945,1834,2428],ap:[4901,5659,7641],ard:[125,100,110],apd:[315,307,348],exp:[2.1,2.9,5.2,1.0],expT:[12.9,11.3,11.3]},
+    svc:[
+      {n:'中升控股',g:-18,rev:[874,860,819,824,773,630],gm:[5.4,8.0],np:[30,15,9,1],nm:[4,4,4,2,1,0],inv:[87,144,154,184,170,146],invd:[36,60,68,80,79,83],ar:[40,47,26],ap:[132,163,132],ard:[17,22,15],apd:[58,76,75],exp:[5.5,1.7,0.0,1.0],expT:[6.5,6.7,8.2]},
+      {n:'永達汽車',g:-23,rev:[406,314,349,310,271,208],gm:[8.8,9.5],np:[4,1,-35,0],nm:[3,2,1,0,-13,0],inv:[46,35,41,40,30,29],invd:[41,40,42,46,40,49],ar:[10,8,6],ap:[72,73,61],ard:[12,10,11],apd:[84,96,105],exp:[6.1,3.2,0.0,0.5],expT:[8.3,8.8,9.8]},
+      {n:'国機汽車',g:-9,rev:[231,170,216,190,168,154],gm:[7.4,10.3],np:[2,3,2,3],nm:[1,1,1,1,1,2],inv:[42,59,74,61,53,48],invd:[65,124,123,115,113,113],ar:[64,60,63],ap:[91,117,151],ard:[122,128,149],apd:[171,251,354],exp:[1.4,2.7,1.9,1.1],expT:[6.0,5.2,7.1]},
+      {n:'和諧汽車',g:26,rev:[94,79,81,75,96,121],gm:[5.8,8.5],np:[2,-1,0,0],nm:[4,-11,3,-1,0,0],inv:[11,13,14,17,20,28],invd:[43,59,62,80,74,82],ar:[2,5,4],ap:[8,7,7],ard:[9,18,12],apd:[39,27,21],exp:[6.6,1.9,0.0,1.0],expT:[9.0,8.4,9.5]},
+      {n:'正通汽車',g:8,rev:[98,111,123,99,89,96],gm:[3.3,2.1],np:[-4,-6,-9,-10],nm:[-16,0,-3,-6,-10,-11],inv:[21,30,36,38,36,33],invd:[77,97,105,140,146,125],ar:[9,10,8],ap:[31,33,34],ard:[33,40,31],apd:[113,133,126],exp:[6.1,4.8,0.0,3.7],expT:[14.9,15.9,14.6]},
+      {n:'途虎',g:11,rev:[55,55,65,71,79,88],gm:[25.2,23.3],np:[1,3,3,2],nm:[-57,-17,1,4,4,2],inv:[0,15,14,16,21,25],invd:[null,100,78,83,94,104],ar:[2,2,3],ap:[38,43,49],ard:[10,9,14],apd:[193,195,201],exp:[13.3,6.2,0.0,-0.8],expT:[18.4,18.8,18.6]},
+      {n:'美東汽車',g:-27,rev:[118,127,141,107,101,74],gm:[4.7,5.3],np:[0,0,-8,-3],nm:[5,3,0,0,-8,-4],inv:[6,14,9,14,8,12],invd:[19,39,24,47,30,59],ar:[2,3,1],ap:[26,16,17],ard:[8,9,6],apd:[89,57,82],exp:[3.3,3.1,0.0,0.7],expT:[7.0,6.7,7.2]},
+      {n:'易鑫集団',g:13,rev:[14,25,28,45,55,62],gm:[52.9,64.6],np:[3,4,5,7],nm:[-10,5,9,9,10,11],inv:[0,0,0,0,0,0],invd:[null,null,null,null,null,null],ar:[39,128,138],ap:[9,8,6],ard:[311,844,802],apd:[72,52,35],exp:[12.9,9.7,0.0,0.7],expT:[22.3,20.4,23.2]},
+      {n:'喜相逢',g:-1,rev:[0,5,6,7,8,8],gm:[30.0,29.2],np:[1,0,0,0],nm:[null,8,10,3,3,2],inv:[0,0,1,1,2,2],invd:[null,null,76,73,72,73],ar:[0,0,8],ap:[1,0,0],ard:[6,7,378],apd:[30,13,9],exp:[7.9,7.6,0.0,10.6],expT:[28.4,26.7,26.1]},
+      {n:'広匯宝信',g:-100,rev:[199,147,160,130,0,0],gm:[null,null],np:[3,-1,0,0],nm:[2,4,2,0,null,null],inv:null,invd:null,ar:null,ap:null,ard:null,apd:null,exp:null,expT:null}],
+    svcT:{n:'販売・サービス 合計',g:-12,rev:[2089,1892,1988,1857,1640,1441],gm:[8.7,11.5],np:[42,18,-32,-1],nm:[1,2,2,1,-2,0],inv:[248,347,378,394,339,323],invd:[43,66,68,76,74,81],ar:[177,262,258],ap:[436,460,456],ard:[34,57,65],apd:[85,101,114],exp:[6.0,3.0,0.2,1.0],expT:[8.3,8.6,10.2]}
+  };
+  // ===== 公安部 登録データ（崔東樹 2026-07-15）追加：図1（二輪車・機動車全体）、図2（2002年からの長期系列） =====
+  // 図1：[期間, 機動車保有(億台), 二輪車など保有(億台), 自動車保有(億台), 機動車の新規登録(万台), 自動車, 二輪車]
+  TP.regMoto = [['2017年',3.10,0.93,2.17,3352,2813,484],['2018年',3.27,0.87,2.40,3172,2673,453],['2019年',3.48,0.88,2.60,3214,2578,577],
+    ['2020年',3.72,0.91,2.81,3328,2424,826],['2021年',3.95,0.93,3.02,3674,2622,1005],['2022年',4.17,0.98,3.19,3478,2323,1130],
+    ['2023年',4.35,0.99,3.36,3480,2456,1000],['2024年',4.53,1.00,3.53,3583,2690,870],['2025年',4.69,1.03,3.66,3535,2619,895],
+    ['24年上半期',4.40,0.95,3.45,1680,1242,415],['25年上半期',4.60,1.01,3.59,1688,1250,416],['26年上半期',4.76,1.05,3.71,1581,1051,511]];
+  // 図2：[年, 自動車保有(万台), 新規登録(万台), 廃車・転出(推計, 万台), NEV保有, NEV新規登録, NEV廃車・転出]
+  TP.regLong = [['2002',2053,229,null,null,null,null],['2003',2383,434,null,null,null,null],['2004',2694,451,null,null,null,null],
+    ['2005',3160,529,null,null,null,null],['2006',3697,573,null,null,null,null],['2007',4358,606,null,null,null,null],
+    ['2008',5100,741,null,null,null,null],['2009',6281,1246,null,null,null,null],['2010',7802,1529,null,null,null,null],
+    ['2011',9356,1624,null,null,null,null],['2012',10933,1773,196,null,null,null],['2013',12670,2031,294,null,null,null],
+    ['2014',14598,2205,277,22,null,null],['2015',16284,2332,645,42,20,null],['2016',18575,2712,439,91,49,null],
+    ['2017',20907,2800,468,153,62,null],['2018',23231,2652,328,261,107,0],['2019',25376,2545,399,381,120,0],
+    ['2020',27209,2383,431,492,111,0],['2021',29419,2618,534,784,295,3],['2022',31184,2319,553,1310,535,9],
+    ['2023',32912,2453,726,2041,743,12],['2024',35300,2690,990,3140,1125,26],['2025',36600,2619,1319,4397,1293,36],
+    ['26年上半期',37100,1051,551,4897,519.5,19.5]];
+  // ===== 保有・登録・廃車（崔東樹 2026-11）追加：図7 省別の乗用車新規登録と「保険÷登録」の乖離 =====
+  // [省, 新規登録 2017,2019,2021,2023,2024,2025(万台), 保険と登録の乖離 2017,2019,2021,2023,2024,2025(%)]
+  TP.scrapReg = [['北京',56,45,46,47,49,50,5,27,26,37,32,27],['上海',48,43,59,59,46,48,46,55,24,26,33,27],
+    ['広東',236,223,224,232,244,233,4,11,7,3,4,10],['天津',25,21,35,33,40,34,1,17,7,21,4,9],['福建',66,60,54,55,60,58,-2,1,1,3,-1,6],
+    ['新疆',32,33,36,41,44,41,-1,-2,-5,-2,-5,4],['吉林',39,28,30,34,35,33,-2,1,-1,5,-1,2],['海南',17,12,20,18,18,18,-5,-10,-4,-3,3,1],
+    ['河南',172,149,143,136,148,146,-4,-5,-4,-1,-6,0],['湖北',94,85,80,82,85,84,-7,-9,-8,-4,-5,0],['山東',185,163,169,160,198,186,-3,-3,-5,0,-6,-1],
+    ['四川',124,113,108,110,119,118,-3,-1,-2,0,-2,-1],['重慶',49,51,48,45,47,48,1,-11,-6,-3,-6,-1],['浙江',153,148,166,172,198,188,7,5,-2,-1,-7,-1],
+    ['陝西',65,65,63,66,68,67,1,-1,-6,0,0,-2],['安徽',104,92,84,85,98,91,-15,-17,-16,-8,-8,-2],['江西',67,62,58,54,60,56,-9,-14,-16,-9,-7,-3],
+    ['遼寧',65,50,54,55,68,67,-2,0,-4,1,-6,-3],['黒竜江',43,32,31,31,39,42,-3,-3,-8,-1,-9,-4],['湖南',98,90,84,72,80,78,-10,-11,-11,-4,-6,-4],
+    ['青海',10,8,7,8,9,8,-8,-9,-9,-12,-8,-5],['山西',62,51,47,48,58,62,-3,-2,-5,-2,-7,-5],['甘粛',30,24,26,27,29,28,-5,-2,-5,-5,-7,-5],
+    ['内モンゴル',47,32,33,35,44,44,-12,-6,-8,-6,-9,-5],['雲南',70,61,58,52,58,56,-6,-1,-5,-4,-4,-6],['広西',63,63,57,47,53,53,-7,-14,-12,-1,-3,-6],
+    ['寧夏',12,9,9,11,13,15,-6,-6,-12,-7,-8,-6],['河北',158,124,114,113,143,131,1,-2,-8,-6,-11,-7],['チベット',3,0,4,5,5,4,-1,null,-10,-13,-10,-9],
+    ['貴州',65,57,51,46,49,54,-7,-11,-12,-6,-2,-9],['江蘇',202,176,183,193,217,198,-8,-8,-8,-7,-11,-11]];
+  // 図2の千人当たり（商用車・汽車全体）は TP.scrapPop の pvFleet・cvFleet・pop から計算（2016年以降は記事の表と一致）
+  // ===== 売掛金（崔東樹 2026-11）追加：図2 業種別の利益の伸びと売上高利益率（2026年1-9月累計） =====
+  // [業種, 利益の前年比 2025年(%), 2026年1-9月(%), 売上高利益率 2025年(%), 2026年1-9月(%), 区分]（区分：agg＝集計・段階、down＝川下の業種）
+  TP.arDown = [['計算機・通信・電子機器',20,104,4.3,6.6,'down'],['医薬品',3,4,14.0,14.6,'down'],['たばこ製品',4,2,11.9,13.4,'down'],
+    ['食品',-5,0,7.7,7.4,'down'],['皮革・毛皮・履物',-18,-13,5.0,4.5,'down'],['酒・飲料・精製茶',-9,-14,19.1,20.0,'down'],
+    ['衣料品・服飾',-27,-16,4.1,3.0,'down'],['文具・スポーツ・娯楽用品',-20,-21,3.8,2.9,'down'],['自動車製造',1,-23,4.1,3.3,'auto'],
+    ['家具',-12,-51,5.4,2.3,'down'],
+    ['川上 計',22,59,2.8,3.8,'agg'],['採鉱業 計',-26,38,15.9,21.2,'agg'],['川下 計',3,22,5.9,6.7,'agg'],['工業 全体',1,15,5.3,5.7,'agg'],
+    ['川中 計',2,-4,5.0,4.3,'agg'],['電力・熱・ガス・水 計',9,-14,6.8,6.0,'agg']];
+  // ===== 対EU輸出（崔東樹 2026-11）追加：図3 乗用車の対EU輸出：税関統計と業界集計（メーカー別の仕向け地集計）の比較（万台） =====
+  TP.euCmp = {
+    years:['2024','2025','2026'],
+    customs:[[8.1,7.2,7.3,8.6,7.3,4.8,7.6,8.5,10.7,9.1,6.5,8.4],[10.4,7.3,7.5,9.8,11.5,10.5,11.9,13.6,11.4,11.7,9.7,16.1],[15.5,14.8,15.7,18.6,17.9,23.8,23.8,21.0,27.4]],
+    industry:[[2.0,1.7,2.8,2.0,2.5,3.5,2.4,2.6,4.3,5.1,4.2,7.3],[6.5,4.8,7.6,6.6,8.2,8.2,8.2,6.6,9.6,7.2,8.6,11.6],[11.3,12.2,19.8,17.1,17.8,22.3,23.1,19.8,29.1]],
+    total:{ customs:[94.0,131.5,178.5], industry:[40.5,93.7,172.5], ratio:[43,71,97] }
+  };
+  // ===== 2027年見通し（崔東樹 2026-10）追加：図1 乗用車の国内小売（乗用車協会・狭義、月別、万台） =====
+  // 25年・26年は図の数値ラベル。22〜24年は折れ線からの読み取り値（概算、±1万台程度）
+  TP.outlookMon = {
+    months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+    data:{ '2022':[209,126,157,105,136,195,182,187,193,185,166,218], '2023':[129,139,159,163,174,190,177,192,202,204,208,236],
+           '2024':[204,110,170,154,170,177,172,191,211,226,243,264], '2025':[179,139,194,176,194,209,184,201,224,225,223,226],
+           '2026':[154,103,164,138,151,160,146,154,162,null,null,null] }
+  };
+  // ===== 中古車（崔東樹 2026-10）追加：図1 中古車の取引台数（月別、万台） =====
+  // 26年は図の数値ラベル（1-8月計1,279万台と一致）。23〜25年は折れ線からの読み取り値（概算、年計は1,841・1,961・2,011万台とほぼ一致）
+  TP.usedMon = {
+    months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+    data:{ '2023':[125,146,157,147,150,154,158,156,159,161,165,166], '2024':[168,121,170,168,158,152,161,157,166,171,179,190],
+           '2025':[146,140,175,170,161,166,166,171,179,176,175,187], '2026':[173,130,179,167,160,162,156,152,null,null,null,null] }
+  };
+  // ===== 給与（崔東樹 2026-05）追加：図3 業種×職種の平均年収（一定規模以上の企業、2025年、万元）6列すべて =====
+  // [業種, 全体, 管理職（中高層）, 専門技術職, 生産職, 生産サービス職, 事務職]
+  TP.wageMatrix = {
+    cols:['全体','管理職','専門技術職','生産職','生産サービス職','事務職'],
+    rows:[['情報・ソフト',24.2,47.2,27.6,11.1,16.7,15.9],['科学研究・技術サービス',17.4,32.4,17.3,11.0,11.5,12.3],
+      ['電気・ガス・水道',16.4,26.7,19.1,14.9,11.8,13.7],['採鉱',13.4,24.7,17.3,12.0,8.9,14.0],['交通運輸・倉庫・郵便',12.8,24.1,18.7,10.0,11.7,10.4],
+      ['文化・スポーツ・娯楽',12.8,23.2,18.6,6.6,7.3,9.7],['教育',11.4,20.3,12.0,7.1,9.5,9.6],['商業・貿易',11.2,20.6,14.1,7.3,8.5,9.7],
+      ['医療・衛生',10.8,19.5,11.1,7.5,6.8,8.5],['全業種 合計',10.6,21.0,15.5,8.1,8.0,9.5],['製造業',10.1,20.4,15.2,7.9,10.1,10.3],
+      ['リース・ビジネスサービス',9.3,26.9,15.0,7.4,6.7,8.8],['不動産',8.4,18.9,11.5,6.2,5.5,8.0],['建設',7.9,13.3,9.5,6.9,6.2,6.6],
+      ['宿泊・飲食',6.0,10.9,7.1,5.2,5.2,5.7],['生活関連サービス',5.9,12.6,9.5,5.7,4.8,6.9],['水利・環境',5.7,18.1,11.8,5.8,4.1,7.1]]
+  };
+  // ===== 第15次5か年計画（崔東樹 2026-09）追加：図5 各年7月の商用車のNEV浸透率（全車種、%） =====
+  // 2026年はEV＋PHEVの合計（PHEVはピックアップ6%・トラック計1%など）
+  TP.planCvAll = {
+    years:['2022年7月','2023年7月','2024年7月','2025年7月','2026年7月'],
+    rows:[['小型トラック',[4,10,19,27,32]],['重トラック',[4,6,15,27,48]],['微型トラック',[4,7,6,5,26]],['ピックアップ',[1,3,4,10,17]],
+          ['中型トラック',[2,2,5,7,22]],['トラック 計',[3,7,14,21,34]],['小型バス',[29,43,58,63,80]],['中型バス',[65,53,35,47,60]],
+          ['大型バス',[76,37,38,46,56]],['バス 計',[36,44,55,61,78]],['商用車 全体',[8,13,21,29,44]]],
+    // 2026年7月の内訳 [EV, PHEV]（%）
+    mix26:{'小型トラック':[31,1],'重トラック':[47,0],'微型トラック':[26,0],'ピックアップ':[10,6],'中型トラック':[20,1],'トラック 計':[33,1],
+           '小型バス':[79,1],'中型バス':[60,0],'大型バス':[54,2],'バス 計':[77,1],'商用車 全体':[43,1]}
+  };
+  // ===== フォーチュン・グローバル500（崔東樹 2026-08）追加：図3・図4・図5・図6・図7〜図22（図16の自動車は既存） =====
+  // 図3・図4：米国と中国（台湾を含む）の企業の売上・利益（億ドル、版の年）。2020年の中国の売上は図のラベルが重なり下から2桁目が読めないため概算
+  TP.g500UsCn = {
+    years:['2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+    usRev:[77389,77001,75184,69987,76852,84069,85977,85589,86920,84671,84768,88816,96009,100606,96501,112173,130360,137640,145991,155036],
+    cnRev:[13158,14807,18559,21719,31753,42459,52437,61030,65154,61967,63165,71624,82006,85361,93669,115447,117431,109936,106610,104468],
+    usPro:[null,4422,2097,2687,4807,5540,5675,7987,6623,6816,6420,6564,7383,8579,6244,12463,10883,12236,13374,15849],
+    cnPro:[null,1031,970,1301,1823,2283,2656,3110,3474,3460,3333,3687,4248,4471,5060,5987,5619,5337,5632,5907]
+  };
+  // 図5：業種ごとの売上に占める国別の割合（2025年版、%）。列＝米国,中国,日本,ドイツ,フランス,英国,韓国,スイス,カナダ,インド,ロシア,スペイン,オランダ,サウジ,ブラジル,イタリア,シンガポール,豪州
+  TP.g500Heat = {
+    countries:['米国','中国','日本','ドイツ','フランス','英国','韓国','スイス','カナダ','インド','ロシア','スペイン','オランダ','サウジ','ブラジル','イタリア','シンガポール','豪州'],
+    rows:[['採鉱・石油',[18,24,2,3,4,9,2,4,1,6,5,1,0,7,3,2,0,1]],['銀行',[23,20,4,3,8,7,1,2,7,3,5,5,2,0,5,2,0,3]],
+      ['証券・保険',[56,12,9,5,3,2,1,3,3,2,0,1,0,0,0,2,0,0]],['卸売・小売',[43,14,14,4,2,3,0,2,3,2,2,2,3,0,0,0,5,1]],
+      ['自動車・部品',[14,19,21,26,7,0,8,0,1,1,0,0,0,0,0,0,0,0]],['電子・電気機器',[40,36,9,0,2,0,13,0,0,0,0,0,1,0,0,0,0,0]],
+      ['ソフト・ネット',[74,21,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],['医薬・医療',[74,2,0,3,3,6,0,8,0,0,0,0,0,0,0,0,0,0]],
+      ['消費財',[34,16,0,0,9,6,0,12,0,0,0,0,9,0,0,0,8,0]],['建設・不動産',[7,77,2,0,10,0,0,0,0,0,0,4,0,0,0,0,0,0]],
+      ['運輸（海陸空）',[44,20,0,12,8,3,0,0,3,0,3,0,0,0,0,0,0,0]],['公益（電力など）',[0,54,3,3,13,0,5,0,0,0,0,4,0,0,0,7,0,0]],
+      ['通信',[36,23,15,11,4,4,0,0,0,0,0,3,0,0,0,0,0,0]],['金属',[0,78,6,7,0,0,4,0,0,0,0,0,0,0,0,0,0,0]],
+      ['工業製品',[21,39,7,15,5,3,3,3,0,0,0,0,0,0,0,0,0,0]],['航空宇宙・防衛',[72,0,0,0,7,7,0,0,0,0,0,0,15,0,0,0,0,0]],
+      ['多角化',[100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],['全業種',[36,24,7,5,5,4,2,2,2,2,2,1,1,1,1,1,1,1]]]
+  };
+  // 図6：売上の上位20社（各版）。地域 u＝米国、c＝中国、e＝欧州、a＝日本・韓国、m＝中東
+  TP.g500Top = {
+    years:['2006','2008','2010','2014','2016','2018','2020','2022','2024','2025'],
+    rows:[
+      ['ウォルマート|u','シェル|e','ウォルマート|u','ウォルマート|u','ウォルマート|u','ウォルマート|u','ウォルマート|u','ウォルマート|u','ウォルマート|u','アマゾン|u'],
+      ['エクソンモービル|u','エクソンモービル|u','シェル|e','中国石化|c','国家電網|c','中国石化|c','国家電網|c','サウジアラムコ|m','アマゾン|u','ウォルマート|u'],
+      ['シェル|e','ウォルマート|u','エクソンモービル|u','シェル|e','中国石化|c','シェル|e','アマゾン|u','国家電網|c','国家電網|c','国家電網|c'],
+      ['BP|e','BP|e','BP|e','中国石油|c','中国石油|c','中国石油|c','中国石油|c','アマゾン|u','サウジアラムコ|m','ユナイテッドヘルス|u'],
+      ['トヨタ|a','シェブロン|u','中国石化|c','エクソンモービル|u','トヨタ|a','国家電網|c','中国石化|c','中国石油|c','中国石油|c','サウジアラムコ|m'],
+      ['シェブロン|u','トタル|e','中国石油|c','BP|e','VW|e','サウジアラムコ|m','アップル|u','中国石化|c','中国石化|c','アップル|u'],
+      ['ING|e','コノコフィリップス|u','国家電網|c','国家電網|c','シェル|e','BP|e','CVSヘルス|u','エクソンモービル|u','ユナイテッドヘルス|u','マッケソン|u'],
+      ['トタル|e','ING|e','トヨタ|a','VW|e','バークシャー|u','エクソンモービル|u','ユナイテッドヘルス|u','アップル|u','アップル|u','アルファベット|u'],
+      ['GM|u','中国石化|c','日本郵政|a','トヨタ|a','アップル|u','VW|e','トヨタ|a','シェル|e','CVSヘルス|u','CVSヘルス|u'],
+      ['コノコフィリップス|u','トヨタ|a','シェブロン|u','グレンコア|e','エクソンモービル|u','トヨタ|a','VW|e','ユナイテッドヘルス|u','バークシャー|u','中国石油|c'],
+      ['ダイムラー|e','日本郵政|a','トタル|e','トタル|e','マッケソン|u','アップル|u','バークシャー|u','CVSヘルス|u','マッケソン|u','バークシャー|u'],
+      ['GE|u','GE|u','コノコフィリップス|u','シェブロン|u','BP|e','バークシャー|u','マッケソン|u','トラフィグラ|e','VW|e','中国石化|c'],
+      ['フォード|u','中国石油|c','VW|e','サムスン電子|a','ユナイテッドヘルス|u','アマゾン|u','中国建築|c','中国建築|c','アルファベット|u','VW|e'],
+      ['フォルティス|e','VW|e','アクサ|e','バークシャー|u','CVSヘルス|u','ユナイテッドヘルス|u','サウジアラムコ|m','バークシャー|u','エクソンモービル|u','トヨタ|a'],
+      ['アクサ|e','国家電網|c','ファニーメイ|u','アップル|u','サムスン電子|a','サムスン電子|a','サムスン電子|a','VW|e','トヨタ|a','エクソンモービル|u'],
+      ['中国石化|c','デクシア|e','GE|u','マッケソン|u','グレンコア|e','グレンコア|e','中国平安保険|c','ユニパー|e','中国建築|c','センコラ|u'],
+      ['シティグループ|u','ENI|e','ING|e','ダイムラー|e','ダイムラー|e','マッケソン|u','アメリソースバーゲン|u','アルファベット|u','センコラ|u','中国建築|c'],
+      ['VW|e','GM|u','グレンコア|e','中国工商銀行|c','GM|u','ダイムラー|e','BP|e','マッケソン|u','シェル|e','マイクロソフト|u'],
+      ['デクシア|e','フォード|u','バークシャー|u','EXOR|e','AT&T|u','CVSヘルス|u','シェル|e','トヨタ|a','JPモルガン|u','JPモルガン|u'],
+      ['HSBC|e','アリアンツ|e','GM|u','アクサ|e','EXOR|e','トタル|e','中国工商銀行|c','トタル|e','コストコ|u','コストコ|u']]
+  };
+  // 図7〜図22（図16の自動車を除く15業種）：業種の合計 [売上2025, 前年比%, 利益2025]（億ドル）と売上上位10社 [社名, 国, 売上2025, 前年比%, 利益2025]
+  TP.g500Co = [
+    { ind:'公益（電力など）', fig:8, tot:[15924,7,804], co:[['国家電網','中国',5554,1,111],['フランス電力','フランス',1278,0,94],['中国南方電網','中国',1188,0,33],['ウォルト・ディズニー','米国',944,3,124],['エネル','イタリア',906,6,48],['EPグループ','チェコ',754,null,26],['韓国電力','韓国',679,0,60],['イベルドローラ','スペイン',514,6,71],['ヴェオリア','フランス',501,4,14],['コンパス・グループ','英国',461,10,19]] },
+    { ind:'銀行', fig:11, tot:[51497,1,7564], co:[['JPモルガン','米国',2803,1,570],['中国工商銀行','中国',2106,-5,513],['バンク・オブ・アメリカ','米国',1916,0,305],['中国農業銀行','中国',1907,-3,405],['中国建設銀行','中国',1887,-4,472],['中国銀行','中国',1716,-3,338],['シティグループ','米国',1683,-1,143],['サンタンデール','スペイン',1451,-1,159],['BNPパリバ','フランス',1416,-3,138],['HSBC','英国',1356,-7,223]] },
+    { ind:'証券・保険', fig:10, tot:[42243,10,2891], co:[['ユナイテッドヘルス','米国',4476,12,121],['バークシャー・ハサウェイ','米国',3714,0,670],['エレバンス・ヘルス','米国',1991,12,57],['センティーン','米国',1948,19,-67],['中国人寿保険','中国',1782,11,35],['中国平安保険','中国',1586,0,188],['アリアンツ','ドイツ',1340,9,122],['ステート・ファーム','米国',1323,8,129],['ヒューマナ','米国',1297,10,12],['インド生命保険','インド',1103,5,65]] },
+    { ind:'卸売・小売・ネット', fig:12, tot:[65858,4,4479], co:[['アマゾン','米国',7169,12,777],['マッケソン','米国',4034,12,48],['アルファベット','米国',4028,15,1322],['センコラ','米国',3213,9,16],['トラフィグラ','シンガポール',2403,-1,27],['カーディナル・ヘルス','米国',2226,-2,16],['メタ','米国',2010,22,605],['京東（JD）','中国',1821,13,27],['ホーム・デポ','米国',1647,3,142],['クローガー','米国',1476,0,10]] },
+    { ind:'採鉱・石油', fig:13, tot:null, co:[['サウジアラムコ','サウジ',4455,-7,928],['中国石油（CNPC）','中国',4019,-3,212],['中国石化','中国',3640,-11,51],['エクソンモービル','米国',3322,-5,288],['シェル','英国',2737,-5,178],['グレンコア','スイス',2475,7,4],['BP','英国',1925,-1,1],['シェブロン','米国',1890,-7,123],['トタルエナジーズ','フランス',1823,-7,131],['フィリップス66','米国',1366,-6,44]] },
+    { ind:'電子・電気機器', fig:14, tot:[28378,21,4696], co:[['アップル','米国',4162,6,1120],['鴻海精密','台湾',2601,22,61],['サムスン電子','韓国',2347,6,311],['エヌビディア','米国',2159,65,1201],['ファーウェイ','中国',1226,2,93],['TSMC','台湾',1223,36,545],['デル','米国',1135,19,59],['ソニー','日本',873,3,-22],['レノボ','中国',831,20,19],['日立','日本',702,9,53]] },
+    { ind:'多角化（ウォルマートなど）', fig:22, tot:[23845,11,1101], co:[['ウォルマート','米国',7132,5,219],['コストコ','米国',2752,8,81],['ファニーメイ','米国',1592,4,144],['中国中信（CITIC）','中国',1393,0,42],['華潤','中国',1333,3,36],['StoneX','米国',1324,33,3],['フレディマック','米国',1317,8,107],['ターゲット','米国',1048,-2,37],['アメリカン・エキスプレス','米国',805,8,108],['ブルックフィールド','カナダ',751,-13,13]] },
+    { ind:'医薬・医療', fig:19, tot:[17310,8,1927], co:[['CVSヘルス','米国',4021,8,18],['シグナ','米国',2749,11,60],['ジョンソン・エンド・ジョンソン','米国',942,6,268],['ロシュ','スイス',763,8,155],['HCAヘルスケア','米国',756,7,68],['イーライリリー','米国',652,45,205],['メルク','米国',650,1,183],['ファイザー','米国',626,-2,78],['アッヴィ','米国',612,9,42],['アストラゼネカ','英国',587,9,102]] },
+    { ind:'消費財', fig:20, tot:[15463,1,1161], co:[['恒力集団','中国',1251,3,4],['ネスレ','スイス',1077,4,109],['ペプシコ','米国',939,2,82],['クリスチャン・ディオール','フランス',911,0,51],['JBS','オランダ',862,12,20],['P&G','米国',843,0,160],['山東魏橋創業','中国',823,6,24],['ADM','米国',803,-6,11],['ウィルマー','シンガポール',704,5,14],['ブンゲ','スイス',703,32,8]] },
+    { ind:'建設・不動産', fig:9, tot:[15051,-9,294], co:[['中国建築','中国',2899,-5,31],['中国中鉄','中国',1522,-6,12],['中国鉄建','中国',1435,-3,12],['中国交通建設','中国',1341,-4,3],['中国電力建設','中国',1019,2,4],['ヴァンシ','フランス',854,9,55],['太平洋建設','中国',793,5,52],['中国保利','中国',681,1,5],['ブイグ','フランス',642,5,13],['中国能源建設','中国',634,4,3]] },
+    { ind:'運輸（海陸空）', fig:17, tot:[14976,9,690], co:[['中国郵政','中国',942,-3,29],['ドイツポスト（DHL）','ドイツ',935,3,39],['UPS','米国',887,-3,56],['フェデックス','米国',879,0,41],['エナジー・トランスファー','米国',855,3,44],['米国郵政公社','米国',806,1,-90],['デルタ航空','米国',634,3,50],['中国遠洋海運（COSCO）','中国',632,-3,54],['ユナイテッド航空','米国',591,4,34],['アメリカン航空','米国',546,1,1]] },
+    { ind:'通信', fig:15, tot:[12382,3,1381], co:[['中国移動','中国',1466,1,148],['ベライゾン','米国',1382,3,172],['ドイツテレコム','ドイツ',1343,7,108],['AT&T','米国',1256,3,220],['コムキャスト','米国',1237,0,200],['NTT','日本',956,6,69],['中国電信','中国',886,1,27],['チャーター','米国',548,-1,50],['中国聯通','中国',546,1,13],['ソフトバンク','日本',517,9,332]] },
+    { ind:'金属', fig:18, tot:[11938,4,196], co:[['中国五鉱','中国',1041,-10,3],['中国宝武鋼鉄','中国',1030,-18,23],['江西銅業','中国',805,4,5],['中国アルミ','中国',689,3,13],['金川集団','中国',681,16,10],['日本製鉄','日本',668,17,1],['アルセロール・ミタル','ルクセンブルク',614,-2,32],['青山控股','中国',601,6,9],['河鋼集団','中国',573,3,2],['敬業集団','中国',514,0,5]] },
+    { ind:'工業製品', fig:21, tot:[10599,5,540], co:[['浙江栄盛','中国',948,4,0],['シーメンス','ドイツ',871,2,106],['盛虹','中国',818,4,5],['BASF','ドイツ',715,1,18],['浙江恒逸','中国',698,11,1],['キャタピラー','米国',676,4,89],['サンゴバン','フランス',524,4,33],['ディア','米国',457,-12,50],['中国機械工業','中国',424,-2,2],['広州工業投資','中国',412,7,1]] },
+    { ind:'航空宇宙・防衛', fig:7, tot:[5493,7,478], co:[['ボーイング','米国',895,34,22],['RTX（レイセオン）','米国',886,10,67],['エアバス','オランダ',828,11,59],['ロッキード・マーチン','米国',750,6,50],['ジェネラル・ダイナミクス','米国',526,10,42],['GEエアロスペース','米国',459,18,87],['ノースロップ・グラマン','米国',420,2,42],['BAEシステムズ','英国',373,11,27],['サフラン','フランス',357,null,81]] }
+  ];
+
+  // ===================================================================
+  // 追加グラフ（2026-12-06）：記事にあってグラフが無かった図表（その2）
+  //   時価総額（取引所別・業種別の利潤・企業別の水準・レンジ・PER/PBR/PSR・部品）、企業業績（電池・販売店、純利益率、売掛金）、
+  //   登録（二輪車・長期系列）、廃車（省別の登録・千人当たり）、売掛金（川下の業種）、対EU（税関との比較）、
+  //   小売・中古車の月別、給与（業種×職種）、商用車の車種別NEV浸透率、グローバル500（米中・国別・上位20社・業種別の上位10社）
+  // ===================================================================
+  function chainRender(id, fn){ var f = RENDER[id]; RENDER[id] = f ? function(){ f(); fn(); } : fn; }
+  var SEQ_BLUE = ['#eff6ff','#bfdbfe','#60a5fa','#2563eb','#1e3a8a'];
+  var SEQ_GREEN = ['#f0fdf4','#bbf7d0','#4ade80','#16a34a','#14532d'];
+  var DIV_RB = ['#b91c1c','#f87171','#f1f5f9','#60a5fa','#1d4ed8'];
+  function tipDot(col){ return '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:' + col + '"></span>'; }
+  function tipBox(col){ return '<span style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:' + col + '"></span>'; }
+  function boldName(v){ return (isTotal(v) || /^全業種|全体$|総計| 計$/.test(v)) ? '{b|' + v + '}' : v; }
+  var RICH_B = { b:{ fontFamily:FONT, fontSize:11, fontWeight:'bold', color:'#0f172a' }, a:{ fontFamily:FONT, fontSize:11, fontWeight:'bold', color:'#dc2626' } };
+
+  // ヒートマップ（cells=[[列, 行, 値]...]）。色は visualMap（連続）で付け、濃いセルは白文字
+  function topicHeat(ecId, xLabels, yLabels, cells, opts){
+    var ec = initEc(ecId); if (!ec) return null;
+    var lo = opts.min, hi = opts.max;
+    var dark = opts.dark || function(v){ return (v - lo) / (hi - lo) > 0.62; };
+    var narrow = ec.getWidth() < 560 && opts.xNarrow;
+    ec.setOption({
+      tooltip: { trigger:'item', confine:true, backgroundColor:'rgba(255,255,255,0.97)', borderColor:'#ddd', borderWidth:1,
+                 textStyle:{fontFamily:FONT,fontSize:12,color:'#333'}, formatter:function(p){ var v = p.data.value; return opts.tip(v[0], v[1], v[2]); } },
+      grid: { left:10, right:10, top: narrow ? opts.xNarrow.top : (opts.top || 10), bottom:10, containLabel:true },
+      xAxis: { type:'category', data: narrow ? opts.xNarrow.labels : xLabels, position:'top', splitArea:{show:false}, axisTick:{show:false}, axisLine:{show:false},
+               axisLabel:{ interval:0, fontFamily:FONT, fontSize: opts.xFont || 10.5, color:'#374151', lineHeight:13, rotate: narrow ? 45 : (opts.rotate || 0) } },
+      yAxis: { type:'category', data:yLabels, inverse:true, axisTick:{show:false}, axisLine:{show:false},
+               axisLabel:{ interval:0, fontFamily:FONT, fontSize:11, color:'#374151', formatter:boldName, rich:RICH_B } },
+      visualMap: { show:false, min:lo, max:hi, dimension:2, inRange:{ color:opts.colors } },
+      series: [{ type:'heatmap', itemStyle:{ borderColor:'#fff', borderWidth:2, borderRadius:3 },
+        data: cells.map(function(c){ return { value:c, label:{ color: dark(c[2]) ? '#fff' : '#1f2937' } }; }),
+        label:{ show:true, fontFamily:FONT, fontSize: opts.font || 10.5, formatter:function(p){ return opts.fmt(p.data.value[2]); } },
+        emphasis:{ itemStyle:{ borderColor:'#111827', borderWidth:1 } } }]
+    });
+    return ec;
+  }
+
+  // 3時点のドットプロット（対数目盛）rows=[名前, 値1, 値2, 値3, 元データ]
+  function lvlDots(ecId, rows, names, tipFn, opts){
+    var ec = initEc(ecId); if (!ec) return null;
+    opts = opts || {};
+    var S = [[names[0], 1, '#b6c2d2', 8], [names[1], 2, '#64748b', 8], [names[2], 3, P8[0], 10]];
+    var fmtAx = function(v){ return v >= 10000 ? (v / 10000) + '万' : num(v); };
+    var byName = {}; rows.forEach(function(r){ byName[r[0]] = r; });
+    ec.setOption({
+      tooltip: tt({ axisPointer:{ type:'shadow' }, formatter:function(p){ var r = byName[p[0].axisValue]; return r ? tipFn(r) : ''; } }),
+      legend: leg({ data:S.map(function(s){ return s[0]; }) }),
+      grid: { left:10, right:22, top:36, bottom:30, containLabel:true },
+      xAxis: { type:'log', logBase:10, min: opts.min || 10, max: opts.max || 200000, name:'億元（対数目盛）', nameLocation:'middle', nameGap:24,
+               nameTextStyle:{fontFamily:FONT,fontSize:11,color:AX}, axisLabel:{ fontFamily:FONT, fontSize:11, color:AX, formatter:fmtAx, showMaxLabel:false },
+               splitLine:{ lineStyle:{ color:'#f1f5f9' } } },
+      yAxis: catAxis(rows.map(function(r){ return r[0]; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:10.5, color:'#374151' },
+               splitLine:{ show:true, lineStyle:{ color:'#f8fafc' } } }),
+      series: S.map(function(s){
+        return { name:s[0], type:'scatter', symbolSize:s[3], z: s[1] === 3 ? 5 : 3,
+          itemStyle:{ color:s[2], borderColor:'#fff', borderWidth:1, opacity:1 },
+          data: rows.map(function(r, i){ var v = r[s[1]]; return (v == null || v <= 0) ? null : [v, i]; }).filter(function(d){ return d; }) };
+      })
+    });
+    return ec;
+  }
+
+  // PER・PBR・PSR の2期比較（値が負＝赤字・債務超過の社は除いて注記に回す。軸の上限を超える値は軸の端で止めて実際の値を表示）
+  function valBars(ecId, rows, metric, cap, noteId){
+    // rows: [名前, 前(25年9月), 今(26年9月), 23年9月]
+    var unit = '倍', ok = [], ng = [];
+    rows.forEach(function(r){ if (r[2] == null) return; if (metric !== 'psr' && r[2] <= 0) ng.push(r[0]); else ok.push(r); });
+    ok.sort(function(a, b){ return b[2] - a[2]; });
+    var note = document.getElementById(noteId);
+    if (note) note.textContent = ng.length ? ((metric === 'per' ? '赤字でPERがマイナスの社（グラフから除外）：' : '純資産がマイナスの社（グラフから除外）：') + ng.join('・')) : '';
+    var clip = function(v){ return v == null ? null : Math.min(Math.max(v, 0), cap); };
+    var f = function(v){ return v == null ? '−' : (Math.abs(v) >= 100 ? num(Math.round(v)) : (Math.round(v * 10) / 10)) + unit; };
+    var ec = initEc(ecId); if (!ec) return null;
+    ec.setOption({
+      tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){
+        var r = ok[p[0].dataIndex];
+        return '<b>' + r[0] + '</b><br>2023年9月：' + (r[3] == null ? '−' : (r[3] < 0 && metric !== 'psr' ? '赤字・マイナス（' + r[3] + '）' : f(r[3]))) + '<br>'
+             + '2025年9月：' + (r[1] == null ? '−' : (r[1] < 0 && metric !== 'psr' ? 'マイナス（' + r[1] + '）' : f(r[1]))) + '<br>'
+             + '2026年9月：<b>' + f(r[2]) + '</b>'; } }),
+      legend: leg({ data:['2025年9月','2026年9月'] }),
+      grid: { left:10, right:64, top:36, bottom:12, containLabel:true },
+      xAxis: valAxis('倍', { min:0, max:cap }),
+      yAxis: catAxis(ok.map(function(r){ return r[0]; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:10.5, color:'#374151' } }),
+      series: [
+        { name:'2025年9月', type:'bar', barGap:'15%', barMaxWidth:8, itemStyle:{ color:C.prev },
+          data: ok.map(function(r){ return { value:clip(r[1]), itemStyle:{ color: r[1] > cap ? '#94a3b8' : C.prev } }; }) },
+        { name:'2026年9月', type:'bar', barMaxWidth:8, itemStyle:{ color:C.blue, borderRadius:[0,3,3,0] },
+          data: ok.map(function(r){ return { value:clip(r[2]), itemStyle:{ color: r[2] > cap ? C.navy : C.blue } }; }),
+          label:{ show:true, position:'right', fontFamily:FONT, fontSize:10, color:'#374151',
+                  formatter:function(p){ var v = ok[p.dataIndex][2]; return f(v) + (v > cap ? ' ▶' : ''); } } }
+      ]
+    });
+    return ec;
+  }
+
+  // ── 時価総額：取引所別（図2、概算）と業種別の利潤（図1）──
+  function renderMcapExch(){
+    var E = TP.mcapExch, ec = initEc('ec-topic-mcap-exch'); if (!ec) return;
+    var S = [['米国株', E.us, P8[0]], ['香港株', E.hk, P8[1]], ['A株', E.a, P8[2]]];
+    var narrow = ec.getWidth() < 560;
+    var ix = function(a){ return a.map(function(v){ return Math.round(v / a[0] * 100); }); };
+    ec.setOption({
+      tooltip: tt({ formatter:function(p){
+        var i = p[0].dataIndex, s = '<b>' + E.labels[i] + '</b>（グラフからの読み取り値）<br>';
+        S.forEach(function(x){ var v = x[1][i];
+          s += tipDot(x[2]) + x[0] + '：<b>' + (v / 10000).toFixed(2) + '兆元</b>（指数 ' + Math.round(v / x[1][0] * 100) + '）<br>'; });
+        return s; } }),
+      legend: leg({ data:S.map(function(x){ return x[0]; }) }),
+      grid: { left:10, right:40, top:40, bottom:12, containLabel:true },
+      xAxis: catAxis(E.labels, { boundaryGap:false, axisLabel:{ fontFamily:FONT, fontSize:10.5, color:'#374151', interval: narrow ? 5 : 2 } }),
+      yAxis: valAxis('', { min:0, max:450, interval:100 }),
+      series: S.map(function(x, k){
+        return { name:x[0], type:'line', symbol:'circle', symbolSize:4, showSymbol:false, data:ix(x[1]),
+          lineStyle:{ color:x[2], width:2 }, itemStyle:{ color:x[2] },
+          endLabel:{ show:true, fontFamily:FONT, fontSize:10.5, color:'#374151', formatter:function(p){ return p.value; } },
+          labelLayout:{ moveOverlap:'shiftY' },
+          markLine: k === 0 ? { silent:true, symbol:'none', lineStyle:{ color:'#94a3b8', type:'dashed' }, label:{ show:false }, data:[{ yAxis:100 }] } : undefined };
+      })
+    });
+  }
+
+  var IND_PROFIT_VIEW = 'cum';
+  window.topicIndProfit = function(v, btn){ IND_PROFIT_VIEW = v; setTab('topic-mcap-indprofit-tabs', btn); renderIndProfit(); };
+  function renderIndProfit(){
+    var P = TP.indProfit, cum = IND_PROFIT_VIEW === 'cum', AUTO = '自動車製造業';
+    var rows = (cum ? P.cum : P.mon).slice().sort(function(a, b){ return b[2] - a[2]; });
+    var n0 = cum ? '2025年1-8月' : '2025年8月', n1 = cum ? '2026年1-8月' : '2026年8月';
+    var yoy = function(r){ return (!cum && r[4] != null) ? r[4] : pc(r[2], r[1]); };
+    hbar2('ec-topic-mcap-indprofit', rows, n0, n1, '億元',
+      function(r){ return num(r[2]) + '（' + sg1(yoy(r)) + '%）'; },
+      function(r){
+        var s = '<b>' + r[0] + '</b>（利潤、億元）<br>' + n0 + '：' + num(r[1]) + '<br>' + n1 + '：<b>' + num(r[2]) + '</b>（前年比 ' + sg1(yoy(r)) + '%）';
+        if (!cum) s += '<br>2026年7月：' + (r[3] == null ? '−（上位10業種に入らず）' : num(r[3]) + '（8月は前月比 ' + sg1(pc(r[2], r[3])) + '%）');
+        return s; },
+      { right:96, barMax:10, colorFn:function(r){ return r[0] === AUTO ? '#dc2626' : C.blue; }, xAxis:{ min:0 } });
+    var ec = TP_EC['ec-topic-mcap-indprofit'];
+    if (ec) ec.setOption({ yAxis:{ axisLabel:{ formatter:function(v){ return v === AUTO ? '{a|' + v + '}' : v; }, rich:RICH_B } } });
+    var sub = document.getElementById('topic-mcap-indprofit-sub');
+    if (sub) sub.textContent = cum
+      ? '国家統計局（崔東樹 2026年10月 図1）。上位10業種と、増減の大きかった酒・飲料。自動車製造業は2,534億元（前年比−17%、−501億元）で、増減額は全業種で5番目に大きい減少。計算機・通信・電子（+104%）・非鉄金属（+80%）が伸びた'
+      : '8月単月。自動車製造業は371億元（前年比+25%）で、7月の209億元から前月比+78%と大きく戻した（本文：値下げ販売の一服によるもので、回復とはいえない）。ツールチップに7月の値';
+  }
+
+  // ── 企業別：時価総額の水準（23・25・26年9月）、レンジ内の位置、PER・PBR・PSR ──
+  var GRP_COL = { 'テスラ':'#111827', '外資系':P8[0], '民営':P8[1], 'スマホ系':P8[4], '国有':P8[7], '新興メーカー':P8[6], '商用車':P8[5] };
+  function renderMcapLvl(){
+    var rows = TP.mcapVal.map(function(r){ return [r[0], r[2], r[3], r[4], r]; }).sort(function(a, b){ return b[3] - a[3]; });
+    lvlDots('ec-topic-mcap-lvl', rows, ['2023年9月','2025年9月','2026年9月'], function(r){
+      var x = r[4];
+      return '<b>' + x[0] + '</b>（' + x[1] + '）　時価総額（億元）<br>2023年9月：' + num(x[2]) + '<br>2025年9月：' + num(x[3]) + '<br>2026年9月：<b>' + num(x[4]) + '</b><br>'
+           + '前年同月比 ' + sg1(pc(x[4], x[3])) + '%' + (x[2] ? '・3年前比 ' + sg1(pc(x[4], x[2])) + '%' : '');
+    }, { min:1, max:200000 });
+  }
+  var MCAP_RANGE = 'y1';
+  window.topicMcapRange = function(v, btn){ MCAP_RANGE = v; setTab('topic-mcap-range-tabs', btn); renderMcapRange(); };
+  function renderMcapRange(){
+    var k = MCAP_RANGE === 'y1' ? 5 : 6;
+    var rows = TP.mcapCo.slice().sort(function(a, b){ return (b[k] - a[k]) || (b[2] - a[2]); });
+    var ec = initEc('ec-topic-mcap-range'); if (!ec) return;
+    ec.setOption({
+      tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){
+        var x = rows[p[0].dataIndex];
+        return '<b>' + x[0] + '</b>' + (x[1] ? '（' + x[1] + '）' : '') + '<br>時価総額（26年9月）：<b>' + num(x[2]) + '億元</b><br>'
+             + '12か月：安値 ' + num(x[7]) + '〜高値 ' + num(x[8]) + '（位置 <b>' + x[5] + '%</b>）<br>'
+             + '5年：安値 ' + num(x[9]) + '〜高値 ' + num(x[10]) + '（位置 <b>' + x[6] + '%</b>）'; } }),
+      grid: { left:10, right:58, top:12, bottom:12, containLabel:true },
+      xAxis: valAxis('', { min:0, max:100, interval:25, axisLabel:{ formatter:'{value}%', fontFamily:FONT, fontSize:11, color:AX } }),
+      yAxis: catAxis(rows.map(function(r){ return r[0]; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:10.5, color:'#374151' } }),
+      series: [{ name:'レンジ内の位置', type:'bar', barMaxWidth:11,
+        data: rows.map(function(r){ var v = r[k]; return { value:v, itemStyle:{ color:C.blue, borderRadius:[0,3,3,0] },
+          label: v === 0 ? { color:'#dc2626', fontWeight:'bold' } : {} }; }),
+        label:{ show:true, position:'right', fontFamily:FONT, fontSize:10, color:'#374151',
+                formatter:function(p){ return p.value === 0 ? '0%（安値）' : p.value + '%'; } },
+        markLine:{ silent:true, symbol:'none', lineStyle:{ color:'#94a3b8', type:'dashed' }, label:{ show:false }, data:[{ xAxis:50 }] } }]
+    });
+  }
+  var MCAP_VAL = 'per';
+  var VAL_CAP = { per:100, pbr:20, psr:15 };
+  window.topicMcapVal = function(v, btn){ MCAP_VAL = v; setTab('topic-mcap-val-tabs', btn); renderMcapVal(); };
+  function renderMcapVal(){
+    var o = { per:5, pbr:8, psr:11 }[MCAP_VAL];
+    var rows = TP.mcapVal.map(function(r){ return [r[0], r[o + 1], r[o + 2], r[o]]; });
+    valBars('ec-topic-mcap-val', rows, MCAP_VAL, VAL_CAP[MCAP_VAL], 'topic-mcap-val-note');
+  }
+
+  // ── 部品・電池など（図7）──
+  function partsRows(){ return TP.mcapParts.map(function(r){ return [r[0], r[1], r[2], r[3], r]; }).sort(function(a, b){ return b[3] - a[3]; }); }
+  function renderMcapPartsLvl(){
+    lvlDots('ec-topic-mcap-parts-lvl', partsRows(), ['2023年9月','2025年9月','2026年9月'], function(r){
+      var x = r[4];
+      return '<b>' + x[0] + '</b>　時価総額（億元）<br>2023年9月：' + num(x[1]) + '<br>2025年9月：' + num(x[2]) + '<br>2026年9月：<b>' + num(x[3]) + '</b><br>'
+           + '前年同月比 ' + sg1(pc(x[3], x[2])) + '%' + (x[1] ? '・3年前比 ' + sg1(pc(x[3], x[1])) + '%' : '');
+    }, { min:10, max:30000 });
+  }
+  var PARTS_VAL = 'per';
+  window.topicPartsVal = function(v, btn){ PARTS_VAL = v; setTab('topic-mcap-parts-val-tabs', btn); renderMcapPartsVal(); };
+  function renderMcapPartsVal(){
+    var o = { per:0, pbr:3, psr:6 }[PARTS_VAL];
+    var rows = TP.mcapParts.map(function(r){ var v = TP.mcapPartsVal[r[0]] || []; return [r[0], v[o + 1], v[o + 2], v[o]]; });
+    valBars('ec-topic-mcap-parts-val', rows, PARTS_VAL, { per:100, pbr:20, psr:20 }[PARTS_VAL], 'topic-mcap-parts-val-note');
+  }
+  chainRender('topic-mcap', function(){ renderMcapExch(); renderIndProfit(); });
+  chainRender('topic-mcap-stock', function(){ renderMcapLvl(); renderMcapRange(); renderMcapVal(); });
+  RENDER['topic-mcap-parts'] = function(){ renderMcapPartsOnly(); renderMcapPartsLvl(); renderMcapPartsVal(); };
+
+  // ── 企業業績：純利益率の推移（図7）、売掛金の回収日数（図11）──
+  function renderH1Nm(){
+    var N = TP.h1Nm, cells = [];
+    N.rows.forEach(function(r, y){ r[1].forEach(function(v, x){ if (v != null) cells.push([x, y, v]); }); });
+    topicHeat('ec-topic-h1-nm', N.years, N.rows.map(function(r){ return r[0]; }), cells, {
+      min:-20, max:20, colors:DIV_RB, font:10.5,
+      dark:function(v){ return Math.abs(v) >= 13; },
+      fmt:function(v){ return v; },
+      tip:function(x, y, v){
+        var r = N.rows[y], s = '<b>' + r[0] + '</b>　' + N.years[x] + '上半期<br>純利益率：<b>' + v + '%</b>';
+        if (x >= 2) s += '<br>純利益：' + num(r[2][x - 2]) + '億元';
+        return s + '<br><span style="color:#6b7280">純利益（億元）23年 ' + r[2].map(function(v){ return num(v); }).join(' → ') + '（26年）</span>'; }
+    });
+  }
+  var H1_APD_INTL = { 'GM':113, 'テスラ':109, 'フォード':106, 'トヨタ':84, 'ホンダ':51, '国際5社 合計':91 };
+  function renderH1Ar(){
+    var A = TP.h1Ar, pd = {};
+    TP.payDays.forEach(function(r){ pd[r[0]] = r[2]; });
+    var by = function(a, b){ return b[6] - a[6]; };
+    var cn = A.filter(function(r){ return r[0] !== '中国21社 合計' && ['GM','テスラ','フォード','トヨタ','ホンダ','国際5社 合計'].indexOf(r[0]) < 0; });
+    var intl = A.filter(function(r){ return ['GM','テスラ','フォード','トヨタ','ホンダ'].indexOf(r[0]) >= 0; });
+    var tot = function(n){ return A.filter(function(r){ return r[0] === n; })[0]; };
+    var R = cn.sort(by).concat([tot('中国21社 合計')]).concat(intl.sort(by)).concat([tot('国際5社 合計')]);
+    hbar2('ec-topic-h1-ar', R.map(function(r){ return [r[0], r[5], r[6], r]; }), '2025年上半期', '2026年上半期', '日',
+      function(r){ var d = r[2] - r[1]; return r[2] + '日' + (r[1] == null ? '' : '（' + sg1(d) + '）'); },
+      function(r){
+        var x = r[3], ap = pd[x[0]] != null ? pd[x[0]] : H1_APD_INTL[x[0]];
+        return '<b>' + x[0] + '</b>　売掛金（受取手形・売掛金）<br>残高：24年 ' + num(x[1]) + ' → 25年 ' + num(x[2]) + ' → 26年 <b>' + num(x[3]) + '億元</b><br>'
+             + '回収日数：24年 ' + (x[4] == null ? '−' : x[4] + '日') + ' → 25年 ' + x[5] + '日 → 26年 <b>' + x[6] + '日</b>'
+             + (ap != null ? '<br>参考：買掛金の支払日数（26年）<b>' + ap + '日</b>（回収より ' + (ap - x[6]) + '日長い）' : ''); },
+      { right:72, barMax:8, xAxis:{ min:0 } });
+  }
+  chainRender('topic-h1-profit', renderH1Nm);
+  chainRender('topic-h1-stock', renderH1Ar);
+
+  // ── 電池・販売店（上流・下流）の企業別（図2・図4・図6・図8・図10・図12）──
+  var H1UP = 'bat';
+  window.topicH1Up = function(v, btn){ H1UP = v; setTab('topic-h1-battery-tabs', btn); renderH1Up(); };
+  function renderH1Up(){
+    var U = TP.h1Up, list = U[H1UP].filter(function(o){ return o.rev[5] > 0; }), T = H1UP === 'bat' ? U.batT : U.svcT;
+    var H = ['21年','22年','23年','24年','25年','26年'];
+    var desc = function(f){ return function(a, b){ return f(b) - f(a); }; };
+    var lab = document.getElementById('topic-h1-battery-label');
+    if (lab) lab.textContent = H1UP === 'bat' ? '電池9社（CATL・BYDなど。BYDは電池に分類）' : '販売店・サービス9社（中升・永達など。広匯宝信は上場廃止で除外）';
+    // ① 売上高
+    var r1 = list.slice().sort(desc(function(o){ return o.rev[5]; })).map(function(o){ return [o.n, o.rev[4], o.rev[5], o]; });  // 合計は副題に
+    hbar2('ec-topic-h1up-rev', r1, '2025年上半期', '2026年上半期', '億元',
+      function(r){ var g = r[3].g != null ? r[3].g : pc(r[2], r[1]); return num(r[2]) + '（' + sg1(g) + '%）'; },
+      function(r){ var o = r[3]; return '<b>' + o.n + '</b>　売上高（億元）' + (o.g != null ? '　26年上半期の前年比 ' + sg1(o.g) + '%' : '') + '<br>' + H.map(function(h, k){ return h + '上半期：' + (o.rev[k] == null ? '−' : (k === 5 ? '<b>' + num(o.rev[k]) + '</b>' : num(o.rev[k]))); }).join('<br>'); },
+      { right:92, barMax:9, xAxis:{ min:0 } });
+    // ② 純利益と純利益率
+    var r2 = list.slice().sort(desc(function(o){ return o.np[3]; })).concat([T]).map(function(o){ return [o.n, o.np[2], o.np[3], o]; });
+    hbar2('ec-topic-h1up-np', r2, '2025年上半期', '2026年上半期', '億元',
+      function(r){ var nm = r[3].nm[5]; return num(r[2]) + (nm == null ? '' : '（' + nm + '%）'); },
+      function(r){ var o = r[3];
+        return '<b>' + o.n + '</b><br>純利益（億元）：23年 ' + num(o.np[0]) + ' → 24年 ' + num(o.np[1]) + ' → 25年 ' + num(o.np[2]) + ' → 26年 <b>' + num(o.np[3]) + '</b><br>'
+             + '純利益率（%）：' + o.nm.map(function(v){ return v == null ? '−' : v; }).join(' → ') + '（21〜26年）<br>'
+             + '粗利率：25年 ' + (o.gm[0] == null ? '−' : o.gm[0] + '%') + ' → 26年 <b>' + (o.gm[1] == null ? '−' : o.gm[1] + '%') + '</b>'; },
+      { right:84, barMax:9, negRight:false });
+    // ③ 在庫日数
+    var r3 = list.filter(function(o){ return o.invd && o.invd[5] != null; }).sort(desc(function(o){ return o.invd[5]; })).concat([T])
+                 .map(function(o){ return [o.n, o.invd[4], o.invd[5], o]; });
+    hbar2('ec-topic-h1up-inv', r3, '2025年上半期末', '2026年上半期末', '日',
+      function(r){ return r[2] + '日' + (r[1] == null ? '' : '（' + sg1(r[2] - r[1]) + '）'); },
+      function(r){ var o = r[3];
+        return '<b>' + o.n + '</b><br>在庫：' + H.map(function(h, k){ return o.inv[k] == null ? '−' : num(o.inv[k]); }).join(' → ') + '億元（21〜26年）<br>'
+             + '在庫日数：' + o.invd.map(function(v){ return v == null ? '−' : v; }).join(' → ') + '日'; },
+      { right:76, barMax:9, xAxis:{ min:0 } });
+    // ④ 売掛金の回収日数と買掛金の支払日数（2026年上半期）
+    var r4 = list.filter(function(o){ return o.ard && o.ard[2] != null; }).sort(desc(function(o){ return o.apd[2]; })).concat([T]);
+    var ec4 = initEc('ec-topic-h1up-arap');
+    if (ec4) {
+      var S4 = [['売掛金の回収日数', 'ard', P8[2]], ['買掛金の支払日数', 'apd', P8[0]]];
+      ec4.setOption({
+        tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){ var o = r4[p[0].dataIndex];
+          return '<b>' + o.n + '</b>（上半期末）<br>' + tipBox(P8[2]) + '売掛金：' + o.ar.map(num).join(' → ') + '億元、回収日数 ' + o.ard.map(function(v){ return v == null ? '−' : v; }).join(' → ') + '日<br>'
+               + tipBox(P8[0]) + '買掛金：' + o.ap.map(num).join(' → ') + '億元、支払日数 ' + o.apd.map(function(v){ return v == null ? '−' : v; }).join(' → ') + '日<br>'
+               + '<span style="color:#6b7280">（24年 → 25年 → 26年）</span>'; } }),
+        legend: leg({ data:S4.map(function(s){ return s[0]; }) }),
+        grid: { left:10, right:44, top:36, bottom:12, containLabel:true },
+        xAxis: valAxis('日', { min:0 }),
+        yAxis: catAxis(r4.map(function(o){ return o.n; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:11, color:'#374151', formatter:boldName, rich:RICH_B } }),
+        series: S4.map(function(s){
+          return { name:s[0], type:'bar', barGap:'15%', barMaxWidth:9, itemStyle:{ color:s[2], borderRadius:[0,3,3,0] },
+            data: r4.map(function(o){ return o[s[1]][2]; }),
+            label:{ show:true, position:'right', fontFamily:FONT, fontSize:9.5, color:'#374151' } };
+        })
+      });
+    }
+    // ⑤ 費用率の内訳（2026年上半期）
+    var r5 = list.filter(function(o){ return o.exp; }).sort(desc(function(o){ return o.expT[2]; })).concat([T]);
+    var comp = ['販売費','管理費','研究開発費','財務費'];
+    var ec5 = initEc('ec-topic-h1up-exp');
+    if (ec5) {
+      var posSum = r5.map(function(o){ return o.exp.reduce(function(a, v){ return a + Math.max(v, 0); }, 0); });
+      ec5.setOption({
+        tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){ var o = r5[p[0].dataIndex], s = '<b>' + o.n + '</b>　費用率（26年上半期、売上高に対する%）<br>';
+          comp.forEach(function(c, k){ s += tipBox(P8[k]) + c + '：<b>' + o.exp[k] + '%</b><br>'; });
+          return s + '合計：<b>' + o.expT[2] + '%</b>（25年上半期 ' + o.expT[1] + '%・24年上半期 ' + o.expT[0] + '%）'; } }),
+        legend: leg({ data:comp }),
+        grid: { left:10, right:52, top:36, bottom:12, containLabel:true },
+        xAxis: valAxis('', { min:-1, axisLabel:{ formatter:'{value}%', fontFamily:FONT, fontSize:11, color:AX } }),
+        yAxis: catAxis(r5.map(function(o){ return o.n; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:11, color:'#374151', formatter:boldName, rich:RICH_B } }),
+        series: comp.map(function(c, k){
+          return { name:c, type:'bar', stack:'e', barMaxWidth:14, itemStyle:{ color:P8[k], borderColor:'#fff', borderWidth:1 }, data: r5.map(function(o){ return o.exp[k]; }) };
+        }).concat([{ name:'合計', type:'scatter', symbolSize:1, silent:true, tooltip:{show:false}, itemStyle:{ color:'transparent' },
+          data: r5.map(function(o, i){ return [posSum[i], i]; }),
+          label:{ show:true, position:'right', distance:4, fontFamily:FONT, fontSize:10, color:'#111827', formatter:function(p){ return r5[p.dataIndex].expT[2] + '%'; } } }])
+      });
+    }
+  }
+  RENDER['topic-h1-battery'] = renderH1Up;
+
+  // ── 登録：二輪車を含む機動車（図1）と2002年からの長期系列（図2）──
+  var REG_MOTO = 'year';
+  window.topicRegMoto = function(v, btn){ REG_MOTO = v; setTab('topic-reg-moto-tabs', btn); renderRegMoto(); };
+  function renderRegMoto(){
+    var rows = TP.regMoto.filter(function(r){ return REG_MOTO === 'year' ? r[0].indexOf('上半期') < 0 : r[0].indexOf('上半期') >= 0; });
+    var ec = initEc('ec-topic-reg-moto'); if (!ec) return;
+    var S = [['自動車', 5, P8[0]], ['二輪車', 6, P8[1]], ['その他（トラクターなど）', -1, '#94a3b8']];
+    var val = function(r, k){ return k < 0 ? Math.max(r[4] - r[5] - r[6], 0) : r[k]; };
+    ec.setOption({
+      tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){
+        var i = p[0].dataIndex, r = rows[i], pr = i > 0 ? rows[i - 1] : null;
+        var s = '<b>' + r[0] + '</b>　機動車の新規登録 <b>' + num(r[4]) + '万台</b><br>';
+        S.forEach(function(x){ var v = val(r, x[1]);
+          s += tipBox(x[2]) + x[0] + '：<b>' + num(v) + '万台</b>' + (pr && x[1] > 0 ? '（' + sg1(pc(v, val(pr, x[1]))) + '%）' : '') + '<br>'; });
+        return s + '保有：機動車 ' + r[1].toFixed(2) + '億台（うち自動車 ' + r[3].toFixed(2) + '億台・二輪車など ' + r[2].toFixed(2) + '億台）'; } }),
+      legend: leg({ data:S.map(function(x){ return x[0]; }) }),
+      grid: { left:10, right:16, top:40, bottom:12, containLabel:true },
+      xAxis: catAxis(rows.map(function(r){ return r[0]; }), { axisLabel:{ interval:0, fontFamily:FONT, fontSize:10.5, color:'#374151' } }),
+      yAxis: valAxis('万台', { min:0 }),
+      series: S.map(function(x, k){
+        return { name:x[0], type:'bar', stack:'m', barMaxWidth:40, itemStyle:{ color:x[2], borderColor:'#fff', borderWidth:1 },
+          data: rows.map(function(r){ return val(r, x[1]); }),
+          label:{ show: k < 2, position:'inside', fontFamily:FONT, fontSize:10, color: k === 0 ? '#fff' : '#1f2937', formatter:function(p){ return num(p.value); } } };
+      }).concat([{ name:'計', type:'scatter', symbolSize:1, silent:true, tooltip:{show:false}, itemStyle:{ color:'transparent' },
+        data: rows.map(function(r, i){ return [i, r[4]]; }),
+        label:{ show:true, position:'top', fontFamily:FONT, fontSize:10.5, color:'#111827', formatter:function(p){ return num(rows[p.dataIndex][4]); } } }])
+    });
+  }
+  var REG_LONG = 'all';
+  window.topicRegLong = function(v, btn){ REG_LONG = v; setTab('topic-reg-long-tabs', btn); renderRegLong(); };
+  function renderRegLong(){
+    var nev = REG_LONG === 'nev';
+    var rows = TP.regLong.filter(function(r){ return r[0].indexOf('上半期') < 0 && (!nev || r[4] != null); });
+    var ki = nev ? [5, 6, 4] : [2, 3, 1];
+    var ec = initEc('ec-topic-reg-long'); if (!ec) return;
+    ec.setOption({
+      tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){
+        var r = rows[p[0].dataIndex];
+        return '<b>' + r[0] + '年</b>' + (nev ? '（NEV）' : '（自動車）') + '<br>' + tipBox(P8[0]) + '新規登録：<b>' + num(r[ki[0]]) + '万台</b><br>'
+             + tipDot(P8[1]) + '廃車・転出（推計）：<b>' + (r[ki[1]] == null ? '−' : num(r[ki[1]]) + '万台') + '</b><br>'
+             + '保有：' + num(r[ki[2]]) + '万台'; } }),
+      legend: leg({ data:['新規登録','廃車・転出（推計）'] }),
+      grid: { left:10, right:16, top:40, bottom:12, containLabel:true },
+      xAxis: catAxis(rows.map(function(r){ return r[0]; }), { axisLabel:{ fontFamily:FONT, fontSize:10.5, color:'#374151' } }),
+      yAxis: valAxis('万台', { min:0 }),
+      series: [
+        { name:'新規登録', type:'bar', barMaxWidth:22, itemStyle:{ color:P8[0], borderRadius:[3,3,0,0] }, data: rows.map(function(r){ return r[ki[0]]; }) },
+        { name:'廃車・転出（推計）', type:'line', symbol:'circle', symbolSize:6, connectNulls:false, lineStyle:{ color:P8[1], width:2.5 }, itemStyle:{ color:P8[1] },
+          data: rows.map(function(r){ return r[ki[1]]; }),
+          endLabel:{ show:true, fontFamily:FONT, fontSize:10.5, color:'#b45309', formatter:function(p){ return num(p.value); } } }
+      ]
+    });
+  }
+  chainRender('topic-registration', function(){ renderRegMoto(); renderRegLong(); });
+
+  // ── 廃車：省別の乗用車の新規登録と「保険÷登録」の差（図7）、千人当たりの保有（図2）──
+  var SCRAP_REG = 'reg';
+  window.topicScrapReg = function(v, btn){ SCRAP_REG = v; setTab('topic-scrap-reg-tabs', btn); renderScrapReg(); };
+  function renderScrapReg(){
+    var Y = ['2017','2019','2021','2023','2024','2025'];
+    var tip = function(r){
+      return '<b>' + r[0] + '</b><br>乗用車の新規登録（万台）：' + Y.map(function(y, k){ return y + '年 ' + num(r[1 + k]); }).join('・') + '<br>'
+           + '保険と登録の差（%）：' + Y.map(function(y, k){ var v = r[7 + k]; return y + '年 ' + (v == null ? '−' : sg1(v)); }).join('・'); };
+    var sub = document.getElementById('topic-scrap-reg-sub');
+    if (SCRAP_REG === 'reg') {
+      if (sub) sub.textContent = '崔東樹 2026年11月（図7）。ラベル＝2025年（前年比）。広東233万台・江蘇198万台・浙江188万台・山東186万台が多い。2025年は江蘇（−9%）・河北（−8%）・浙江（−5%）などが減り、北京（+2%）・山西（+7%）・寧夏（+15%）は増えた';
+      var rows = TP.scrapReg.map(function(r){ return [r[0], r[5], r[6], r]; }).sort(function(a, b){ return b[2] - a[2]; });
+      hbar2('ec-topic-scrap-reg', rows, '2024年', '2025年', '万台',
+        function(r){ return num(r[2]) + '（' + sg1(pc(r[2], r[1])) + '%）'; }, function(r){ return tip(r[3]); }, { right:84, barMax:8, xAxis:{ min:0 } });
+    } else {
+      if (sub) sub.textContent = '保険と登録の差＝保険（交強険）の加入台数が新規登録をどれだけ上回るか（%）。プラスは他の省で登録した車がその地域で走っていることを示す。北京・上海（各+27%）はナンバー規制のため他省で登録する車が多い。江蘇（−11%）・河北・貴州はマイナス。2019年のチベット（+910%）は表の異常値のため除いた';
+      var r2 = TP.scrapReg.slice().sort(function(a, b){ return b[12] - a[12]; });
+      var ec = initEc('ec-topic-scrap-reg'); if (!ec) return;
+      ec.setOption({
+        tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){ return tip(r2[p[0].dataIndex]); } }),
+        grid: { left:10, right:52, top:12, bottom:12, containLabel:true },
+        xAxis: valAxis('%', { min:-15, max:30, interval:15, axisLabel:{ formatter:'{value}%', fontFamily:FONT, fontSize:11, color:AX } }),
+        yAxis: catAxis(r2.map(function(r){ return r[0]; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:11, color:'#374151' } }),
+        series: [{ name:'2025年の差', type:'bar', barMaxWidth:11,
+          data: r2.map(function(r){ var v = r[12]; return { value:v, itemStyle:{ color: v > 0 ? P8[0] : (v < 0 ? P8[1] : '#94a3b8'), borderRadius: v < 0 ? [3,0,0,3] : [0,3,3,0] },
+                                                         label:{ position: v < 0 ? 'left' : 'right' } }; }),
+          label:{ show:true, fontFamily:FONT, fontSize:10, color:'#374151', formatter:function(p){ return sg1(p.value) + '%'; } },
+          markLine:{ silent:true, symbol:'none', lineStyle:{ color:'#9ca3af' }, label:{ show:false }, data:[{ xAxis:0 }] } }]
+      });
+    }
+  }
+  chainRender('topic-scrap', renderScrapReg);
+  function renderScrapPer1000(){
+    var S = TP.scrapPop, X = S.years.map(function(y){ return y + '年'; });
+    var pv = S.pvFleet.map(function(v, i){ return Math.round(v / S.pop[i] * 10000) / 10; });
+    var cv = S.cvFleet.map(function(v, i){ return Math.round(v / S.pop[i] * 10000) / 10; });
+    var ec = initEc('ec-topic-scrap-per1000'); if (!ec) return;
+    var last = X.length - 1;
+    ec.setOption({
+      tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){ var i = p[0].dataIndex;
+        return '<b>' + X[i] + '</b>　千人当たりの保有台数<br>' + tipBox(P8[0]) + '乗用車：<b>' + pv[i].toFixed(1) + '台</b>（保有 ' + num(S.pvFleet[i]) + '万台）<br>'
+             + tipBox(P8[1]) + '商用車：<b>' + cv[i].toFixed(1) + '台</b>（保有 ' + num(S.cvFleet[i]) + '万台）<br>合計：<b>' + (pv[i] + cv[i]).toFixed(1) + '台</b>（人口 ' + num(S.pop[i]) + '万人）'; } }),
+      legend: leg({ data:['乗用車','商用車'] }),
+      grid: { left:10, right:16, top:40, bottom:12, containLabel:true },
+      xAxis: catAxis(X, { axisLabel:{ interval:0, fontFamily:FONT, fontSize:10, color:'#374151', rotate:45 } }),
+      yAxis: valAxis('台／千人', { min:0, max:300, interval:50 }),
+      series: [
+        { name:'乗用車', type:'bar', stack:'k', barMaxWidth:26, itemStyle:{ color:P8[0] }, data:pv },
+        { name:'商用車', type:'bar', stack:'k', barMaxWidth:26, itemStyle:{ color:P8[1], borderRadius:[3,3,0,0] }, data:cv,
+          label:{ show:true, position:'top', fontFamily:FONT, fontSize:9.5, color:'#111827',
+                  formatter:function(p){ var i = p.dataIndex; return (i === 0 || i === last || i === 6) ? Math.round(pv[i] + cv[i]) : ''; } } }
+      ]
+    });
+  }
+  chainRender('topic-scrap-pop', renderScrapPer1000);
+
+  // ── 売掛金：川下の業種の利益の伸びと売上高利益率（図2、2026年1-9月）──
+  var AR_DOWN = 'growth';
+  window.topicArDown = function(v, btn){ AR_DOWN = v; setTab('topic-ar-down-tabs', btn); renderArDown(); };
+  function renderArDown(){
+    var D = TP.arDown, AUTO = '自動車製造';
+    var tip = function(r){ return '<b>' + r[0] + '</b><br>利益の前年比：2025年 ' + sg1(r[1]) + '% → 2026年1-9月 <b>' + sg1(r[2]) + '%</b><br>売上高利益率：2025年 ' + r[3].toFixed(1) + '% → 2026年1-9月 <b>' + r[4].toFixed(1) + '%</b>'; };
+    var col = function(r){ return r[0] === AUTO ? '#dc2626' : (r[5] === 'agg' ? C.total : C.blue); };
+    var fmtY = function(v){ return v === AUTO ? '{a|' + v + '}' : (/計$|全体$/.test(v) ? '{b|' + v + '}' : v); };
+    if (AR_DOWN === 'growth') {
+      var rows = D.slice().sort(function(a, b){ return b[2] - a[2]; });
+      var ec = initEc('ec-topic-ar-down'); if (!ec) return;
+      ec.setOption({
+        tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){ return tip(rows[p[0].dataIndex]); } }),
+        grid: { left:10, right:52, top:12, bottom:12, containLabel:true },
+        xAxis: valAxis('', { min:-60, max:120, interval:30, axisLabel:{ formatter:'{value}%', fontFamily:FONT, fontSize:11, color:AX } }),
+        yAxis: catAxis(rows.map(function(r){ return r[0]; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:11, color:'#374151', formatter:fmtY, rich:RICH_B } }),
+        series: [{ name:'利益の前年比（2026年1-9月）', type:'bar', barMaxWidth:11,
+          data: rows.map(function(r){ var v = r[2]; return { value:v, itemStyle:{ color: col(r), borderRadius: v < 0 ? [3,0,0,3] : [0,3,3,0] },
+                                                          label:{ position: v < 0 ? 'left' : 'right' } }; }),
+          label:{ show:true, fontFamily:FONT, fontSize:10, color:'#374151', formatter:function(p){ return sg1(p.value) + '%'; } },
+          markLine:{ silent:true, symbol:'none', lineStyle:{ color:'#9ca3af' }, label:{ show:false }, data:[{ xAxis:0 }] } }]
+      });
+    } else {
+      var r2 = D.slice().sort(function(a, b){ return b[4] - a[4]; }).map(function(r){ return [r[0], r[3], r[4], r]; });
+      hbar2('ec-topic-ar-down', r2, '2025年', '2026年1-9月', '%',
+        function(r){ return r[2].toFixed(1) + '%（' + sgPt(pt(r[2], r[1])) + '）'; }, function(r){ return tip(r[3]); },
+        { right:96, barMax:8, colorFn:function(r){ return col(r[3]); }, xAxis:{ min:0, axisLabel:{ formatter:'{value}%', fontFamily:FONT, fontSize:11, color:AX } } });
+      var ec2 = TP_EC['ec-topic-ar-down'];
+      if (ec2) ec2.setOption({ yAxis:{ axisLabel:{ formatter:fmtY, rich:RICH_B } } });
+    }
+  }
+  chainRender('topic-ar-auto', renderArDown);
+
+  // ── 対EU：税関統計と業界集計の比較（図3）──
+  function renderEuCmp(){
+    var E = TP.euCmp, X = [], cu = [], ind = [];
+    E.years.forEach(function(y, k){ E.customs[k].forEach(function(v, m){ X.push(y.slice(2) + '年' + (m + 1) + '月'); cu.push(v); ind.push(E.industry[k][m]); }); });
+    var ec = initEc('ec-topic-eu-cmp'); if (!ec) return;
+    var narrow = ec.getWidth() < 560;
+    ec.setOption({
+      tooltip: tt({ formatter:function(p){ var i = p[0].dataIndex;
+        return '<b>' + X[i] + '</b>（乗用車の対EU輸出、万台）<br>' + tipDot(P8[0]) + '税関統計：<b>' + cu[i].toFixed(1) + '</b><br>'
+             + tipDot(P8[1]) + '業界集計（各社の仕向け地）：<b>' + ind[i].toFixed(1) + '</b><br>カバー率：<b>' + Math.round(ind[i] / cu[i] * 100) + '%</b>'; } }),
+      legend: leg({ data:['税関統計','業界集計（各社の仕向け地）'] }),
+      grid: { left:10, right:40, top:40, bottom:12, containLabel:true },
+      xAxis: catAxis(X, { boundaryGap:false, axisLabel:{ fontFamily:FONT, fontSize:10.5, color:'#374151', interval: narrow ? 5 : 2 } }),
+      yAxis: valAxis('万台', { min:0, max:30, interval:5 }),
+      series: [['税関統計', cu, P8[0]], ['業界集計（各社の仕向け地）', ind, P8[1]]].map(function(s){
+        return { name:s[0], type:'line', symbol:'circle', symbolSize:5, data:s[1], lineStyle:{ color:s[2], width:2 }, itemStyle:{ color:s[2] },
+          endLabel:{ show:true, fontFamily:FONT, fontSize:10.5, color:'#374151', formatter:function(p){ return p.value.toFixed(1); } }, labelLayout:{ moveOverlap:'shiftY' } };
+      })
+    });
+  }
+  chainRender('topic-eu', renderEuCmp);
+
+  // ── 月別の小売（2027年見通しの図1）・中古車の取引（図1）──
+  chainRender('topic-outlook', function(){
+    yearLines('ec-topic-outlook-mon', TP.outlookMon.months, TP.outlookMon.data, '万台', { yAxis:{ min:80, max:280, interval:40 } });
+  });
+  chainRender('topic-used', function(){
+    yearLines('ec-topic-used-mon', TP.usedMon.months, TP.usedMon.data, '万台', { yAxis:{ min:100, max:200, interval:20 } });
+  });
+
+  // ── 給与：業種×職種（図3）──
+  function renderWageMatrix(){
+    var W = TP.wageMatrix, cells = [];
+    W.rows.forEach(function(r, y){ for (var x = 0; x < W.cols.length; x++) cells.push([x, y, r[x + 1]]); });
+    topicHeat('ec-topic-wage-matrix', W.cols.map(function(c){ return c.replace('サービス職', '\nサービス職').replace('技術職', '\n技術職'); }),
+      W.rows.map(function(r){ return r[0]; }), cells, {
+        min:4, max:30, colors:SEQ_BLUE, top:28, xNarrow:{ labels:W.cols, top:76 },
+        dark:function(v){ return v >= 19; },
+        fmt:function(v){ return v.toFixed(1); },
+        tip:function(x, y, v){ var r = W.rows[y], t = r[1];
+          return '<b>' + r[0] + '</b>　' + W.cols[x] + '<br>平均年収：<b>' + v.toFixed(1) + '万元</b>'
+               + (x > 0 ? '<br>同じ業種の全体（' + t.toFixed(1) + '万元）との差：' + sg1(Math.round((v / t - 1) * 100)) + '%' : '')
+               + '<br>全業種の同じ職種：' + W.rows.filter(function(q){ return q[0] === '全業種 合計'; })[0][x + 1].toFixed(1) + '万元'; }
+      });
+  }
+  chainRender('topic-wage', renderWageMatrix);
+
+  // ── 第15次5か年計画：商用車の車種別NEV浸透率（各年7月、図5）──
+  function renderPlanCvAll(){
+    var P = TP.planCvAll, cells = [];
+    P.rows.forEach(function(r, y){ r[1].forEach(function(v, x){ cells.push([x, y, v]); }); });
+    topicHeat('ec-topic-plan-cvall', P.years.map(function(y){ return y.replace('年', '年\n'); }), P.rows.map(function(r){ return r[0]; }), cells, {
+      min:0, max:80, colors:SEQ_GREEN, top:30,
+      dark:function(v){ return v >= 56; },
+      fmt:function(v){ return v + '%'; },
+      tip:function(x, y, v){ var r = P.rows[y], s = '<b>' + r[0] + '</b>　' + P.years[x] + '<br>NEV浸透率：<b>' + v + '%</b>';
+        if (x === P.years.length - 1 && P.mix26[r[0]]) s += '<br>うちEV ' + P.mix26[r[0]][0] + '%・PHEV ' + P.mix26[r[0]][1] + '%';
+        if (x > 0) s += '<br>前年7月から ' + sg1(v - r[1][x - 1]) + 'pt';
+        return s; }
+    });
+  }
+  chainRender('topic-plan-nev', renderPlanCvAll);
+
+  // ── グローバル500：米国と中国（図3・図4）、上位20社（図6）、国別の業種構成（図5）、業種別の上位10社（図7〜図22）──
+  var G500_UC = 'rev';
+  window.topicG500UsCn = function(v, btn){ G500_UC = v; setTab('topic-g500-uscn-tabs', btn); renderG500UsCn(); };
+  function renderG500UsCn(){
+    var G = TP.g500UsCn, X = G.years.map(function(y){ return y + '年'; });
+    var D, unit, fmt, yax;
+    if (G500_UC === 'rev') { D = { '米国':G.usRev.map(function(v){ return v / 10000; }), '中国':G.cnRev.map(function(v){ return v / 10000; }) }; unit = '兆ドル'; fmt = function(v){ return v.toFixed(1); }; yax = { min:0, max:16, interval:4 }; }
+    else if (G500_UC === 'pro') { D = { '米国':G.usPro, '中国':G.cnPro }; unit = '億ドル'; fmt = function(v){ return num(v); }; yax = { min:0, max:16000, interval:4000 }; }
+    else { D = { '米国':G.usPro.map(function(v, i){ return v == null ? null : Math.round(v / G.usRev[i] * 1000) / 10; }),
+                 '中国':G.cnPro.map(function(v, i){ return v == null ? null : Math.round(v / G.cnRev[i] * 1000) / 10; }) };
+           unit = '%'; fmt = function(v){ return v.toFixed(1); }; yax = { min:0, max:12, interval:3 }; }
+    var ec = endLines('ec-topic-g500-uscn', X, D, unit, [P8[0], '#dc2626'], { fmt:fmt, yAxis:yax, right:48, rotate:45 });
+    if (ec) ec.setOption({ xAxis:{ axisLabel:{ interval:1 } } });
+  }
+  var G500_REG = { u:['米国','#dbeafe','#1e40af'], c:['中国','#fee2e2','#b91c1c'], e:['欧州','#ede9fe','#5b21b6'], a:['日本・韓国','#fef3c7','#92400e'], m:['中東','#dcfce7','#166534'] };
+  function renderG500Top(){
+    var T = TP.g500Top, box = document.getElementById('topic-g500-top'); if (!box) return;
+    var h = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:11.5px;color:#374151">';
+    Object.keys(G500_REG).forEach(function(k){ var g = G500_REG[k];
+      h += '<span><span style="display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:' + g[1] + ';border:1px solid ' + g[2] + '"></span>' + g[0] + '</span>'; });
+    var ord = T.years.map(function(y, i){ return i; }).reverse();  // 新しい版を左に
+    h += '</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="border-collapse:separate;border-spacing:2px;font-size:10.5px;width:100%">';
+    h += '<thead><tr><th style="position:sticky;left:0;background:#fff;padding:3px 4px;color:#6b7280;font-weight:600">順位</th>';
+    ord.forEach(function(k){ h += '<th style="padding:3px 4px;color:#374151;font-weight:600;text-align:center;white-space:nowrap">' + T.years[k] + '年版</th>'; });
+    h += '</tr></thead><tbody>';
+    T.rows.forEach(function(r, i){
+      h += '<tr><td style="position:sticky;left:0;background:#fff;text-align:center;color:#6b7280;padding:2px 4px">' + (i + 1) + '</td>';
+      ord.forEach(function(k){ var p = r[k].split('|'), g = G500_REG[p[1]];
+        h += '<td style="background:' + g[1] + ';color:' + g[2] + ';padding:3px 4px;border-radius:3px;white-space:nowrap;text-align:center">' + escHtml(p[0]) + '</td>'; });
+      h += '</tr>';
+    });
+    box.innerHTML = h + '</tbody></table></div>';
+  }
+  chainRender('topic-g500-all', function(){ renderG500UsCn(); renderG500Top(); });
+
+  function renderG500Heat(){
+    var H = TP.g500Heat, MAIN = 8, cols = H.countries.slice(0, MAIN).concat(['その他']), cells = [];
+    H.rows.forEach(function(r, y){
+      var main = r[1].slice(0, MAIN), other = Math.max(0, 100 - main.reduce(function(a, v){ return a + v; }, 0));
+      main.concat([other]).forEach(function(v, x){ cells.push([x, y, v]); });
+    });
+    topicHeat('ec-topic-g500-heat', cols, H.rows.map(function(r){ return r[0]; }), cells, {
+      min:0, max:80, colors:SEQ_BLUE, top:24, xFont:10,
+      dark:function(v){ return v >= 46; },
+      fmt:function(v){ return v ? Math.round(v) : ''; },
+      tip:function(x, y, v){ var r = H.rows[y], s = '<b>' + r[0] + '</b>　売上に占める割合（2025年版）<br>';
+        var parts = r[1].map(function(v, k){ return [H.countries[k], v]; }).filter(function(q){ return q[1] > 0; }).sort(function(a, b){ return b[1] - a[1]; });
+        s += parts.map(function(q){ return q[0] + ' ' + q[1] + '%'; }).join('・');
+        if (x === cols.length - 1) s += '<br>その他（表の国以外・表の端数）：' + Math.round(v) + '%';
+        return s; }
+    });
+  }
+  chainRender('topic-g500-ind', renderG500Heat);
+
+  var G500_CO = 0;
+  var G500_CO_ORDER = ['卸売・小売・ネット','銀行','証券・保険','採鉱・石油','電子・電気機器','多角化（ウォルマートなど）','医薬・医療','公益（電力など）','消費財','建設・不動産','運輸（海陸空）','通信','金属','工業製品','航空宇宙・防衛'];
+  TP.g500Co.sort(function(a, b){ return G500_CO_ORDER.indexOf(a.ind) - G500_CO_ORDER.indexOf(b.ind); });
+  var CO_COL = { '中国':'#dc2626', '米国':P8[0], '日本':P8[3], '韓国':P8[3], '台湾':P8[3] };
+  window.topicG500Co = function(i, btn){ G500_CO = i; setTab('topic-g500-co-tabs', btn); renderG500Co(); };
+  function renderG500Co(){
+    var tabs = document.getElementById('topic-g500-co-tabs');
+    if (tabs && !tabs.childElementCount) {
+      tabs.innerHTML = TP.g500Co.map(function(g, i){
+        return '<button class="btn btn-sm ' + (i === G500_CO ? 'btn-primary active' : 'btn-outline-secondary') + '" onclick="topicG500Co(' + i + ',this)">' + escHtml(g.ind) + '</button>'; }).join('');
+    }
+    var G = TP.g500Co[G500_CO], rows = G.co.slice();
+    var sub = document.getElementById('topic-g500-co-sub');
+    if (sub) sub.textContent = '記事の図' + G.fig + '。' + (G.tot ? '業種の合計（グローバル500の企業）は売上' + num(G.tot[0]) + '億ドル（前年版比' + sg1(G.tot[1]) + '%）・利益' + num(G.tot[2]) + '億ドル。' : '記事の表の合計行が欠けているため業種の合計は不明。')
+      + 'ラベル＝売上（前年版比）。ツールチップに利益と売上高利益率';
+    var ec = initEc('ec-topic-g500-co'); if (!ec) return;
+    var colOf = function(c){ return CO_COL[c] || P8[6]; };
+    var narrow = ec.getWidth() < 560;
+    ec.setOption({
+      tooltip: tt({ axisPointer:{type:'shadow'}, formatter:function(p){ var r = rows[p[0].dataIndex];
+        return '<b>' + r[0] + '</b>（' + r[1] + '）<br>売上：<b>' + num(r[2]) + '億ドル</b>（前年版比 ' + (r[3] == null ? '新規' : sg1(r[3]) + '%') + '）<br>'
+             + '利益：<b>' + num(r[4]) + '億ドル</b>（売上高利益率 ' + (Math.round(r[4] / r[2] * 1000) / 10).toFixed(1) + '%）'; } }),
+      legend: { show:false },
+      grid: { left:10, right:96, top:10, bottom:12, containLabel:true },
+      xAxis: valAxis('億ドル', { min:0 }),
+      yAxis: catAxis(rows.map(function(r){ return r[0]; }), { inverse:true, axisLabel:{ interval:0, fontFamily:FONT, fontSize:11, color:'#374151',
+        formatter:function(v){ var r = rows.filter(function(q){ return q[0] === v; })[0]; return narrow ? v : v + '{c|（' + r[1] + '）}'; },
+        rich:{ c:{ fontFamily:FONT, fontSize:10, color:'#6b7280' } } } }),
+      series: [{ name:'売上（2025年版）', type:'bar', barMaxWidth:14,
+        data: rows.map(function(r){ return { value:r[2], itemStyle:{ color:colOf(r[1]), borderRadius:[0,3,3,0] } }; }),
+        label:{ show:true, position:'right', fontFamily:FONT, fontSize:10.5, color:'#374151',
+                formatter:function(p){ var r = rows[p.dataIndex]; return num(r[2]) + '（' + (r[3] == null ? '新規' : sg1(r[3]) + '%') + '）'; } } }]
+    });
+  }
+  RENDER['topic-g500-co'] = renderG500Co;
+
   window.topicRender = function(id){ var fn = RENDER[id]; if (fn) fn(); };
 })();
 </script>
@@ -19765,7 +20835,23 @@ window.addEventListener('resize', __rafThrottle(function(){
     city: [['重慶',5159,-21],['深圳',4527,20],['成都',4331,-10],['ウルムチ',4188,-20],['北京',3010,-2],
            ['ハルビン',2528,16],['鄭州',2510,4],['昆明',2427,-2],['普洱',2318,-10],['南寧',2228,4]],
     cityOct: [['重慶',450,-10],['北京',310,64],['深圳',302,3],['成都',260,-45],['ウルムチ',250,-11],
-              ['海口',249,-7],['保定',204,113],['昆明',202,-8],['鄭州',194,2],['普洱',186,-33]]
+              ['海口',249,-7],['保定',204,113],['昆明',202,-8],['鄭州',194,2],['普洱',186,-33]],
+    // 図9・図10：主要メーカーの月別の国内販売・輸出（台）。数値ラベルの無い折れ線から読み取った概算（±200台程度）。
+    // 国内の26年1-10月の合計は図12（保険登録）の各社合計とほぼ一致（長城83,300≒83,407、江鈴35,500≒35,284、鄭州日産26,100≒25,887）
+    mon: ['25年8月','25年9月','25年10月','25年11月','25年12月','26年1月','26年2月','26年3月','26年4月','26年5月','26年6月','26年7月','26年8月','26年9月','26年10月'],
+    monDom: { '長城汽車':[8500,9000,7800,8300,9800,9200,6600,14200,10300,8200,7800,7400,6800,6700,6100],
+              '江鈴汽車':[3600,3900,3600,3900,5100,3900,3000,5800,4400,3400,3400,3000,2900,3100,2600],
+              '鄭州日産':[2100,2400,2300,2200,3500,3200,2300,4400,3800,2000,2200,1900,2100,2200,2000],
+              '江西いすゞ':[1200,1400,1300,1500,2000,1500,1200,2100,1500,1200,1300,1100,1000,1100,900],
+              '吉利汽車':[1000,1200,900,1200,2100,700,400,1100,1300,1200,1800,1400,1400,1300,1300] },
+    monExp: { '上汽大通':[2600,4000,4100,5600,3100,5300,4100,5000,4400,5800,7400,5200,7800,13500,8400],
+              '長城汽車':[5400,5500,5500,5600,5700,5700,5800,6300,5500,5800,6800,8800,6700,8700,7600],
+              '江淮汽車':[3100,4200,3700,4200,5900,4300,3500,5500,5100,5500,5300,5000,5500,4800,6500],
+              '長安汽車':[3700,4300,5500,6500,5500,2800,2900,5900,5900,5700,6200,6600,5700,5800,5400],
+              'BYD':[900,1600,3400,3600,1400,3100,1600,2700,4500,4300,4100,5600,4400,4100,4400],
+              '北汽福田':[2100,2400,2200,2200,2700,3100,2500,3400,3200,3400,3200,3700,2500,2800,1800],
+              '江鈴汽車':[1200,900,500,700,1100,700,1100,2300,900,1900,1700,1700,1100,2400,2100],
+              '河北中興':[1100,1400,1400,1300,1300,1200,800,900,1000,1100,1100,1000,1000,1000,1100] }
   };
 
   function tt(extra){
@@ -19969,6 +21055,36 @@ window.addEventListener('resize', __rafThrottle(function(){
     });
   }
 
+
+  // 図9・図10：主要メーカーの月別の国内販売・輸出（概算）。同じメーカーはどちらのタブでも同じ色
+  var PK_MON = 'dom';
+  var PK_MON_COL = { '長城汽車':P8[0], '江鈴汽車':P8[1], '鄭州日産':P8[5], '江西いすゞ':P8[2], '吉利汽車':P8[3],
+                     '上汽大通':P8[7], '江淮汽車':P8[2], '長安汽車':P8[6], 'BYD':P8[3], '北汽福田':P8[4], '河北中興':P8[5] };
+  window.pkMonView = function(v, btn){
+    PK_MON = v;
+    document.querySelectorAll('#pk-mon-tabs .btn').forEach(function(b){ b.className = 'btn btn-sm btn-outline-secondary'; });
+    if (btn) btn.className = 'btn btn-sm btn-primary active';
+    pkMon();
+  };
+  function pkMon(){
+    var dom = PK_MON === 'dom', D = dom ? PK.monDom : PK.monExp, names = Object.keys(D);
+    var el = document.getElementById('ec-pk-mon'), nar = el && el.clientWidth < 520;
+    draw('ec-pk-mon', {
+      tooltip: tt({ formatter:function(p){
+        var s = '<b>' + p[0].axisValue + '</b>（' + (dom ? '国内販売' : '輸出') + '、グラフからの読み取り値）<br>';
+        p.slice().sort(function(a, b){ return b.value - a.value; }).forEach(function(x){ s += x.marker + x.seriesName + '：<b>約' + num(x.value) + '台</b><br>'; });
+        return s; } }),
+      legend: leg({ data:names, type:'scroll' }),
+      grid: { left:10, right: dom ? 52 : 18, top:44, bottom:10, containLabel:true },
+      xAxis: catAxis(PK.mon, { boundaryGap:false, axisLabel:{ interval: nar ? 2 : 1, fontFamily:FONT, fontSize:10.5, color:INK } }),
+      yAxis: valAxis('台', { min:0 }),
+      series: names.map(function(n){
+        var col = PK_MON_COL[n] || '#94a3b8';
+        return { name:n, type:'line', symbol:'circle', symbolSize:5, data:D[n], lineStyle:{ color:col, width: n === '長城汽車' ? 3 : 2 }, itemStyle:{ color:col },
+          endLabel:{ show:dom, fontFamily:FONT, fontSize:10.5, color:INK, formatter:function(p){ return num(p.value); } }, labelLayout:{ moveOverlap:'shiftY' } };
+      })
+    });
+  }
   // ── ④ 地域・都市 ──
   function heat(id, xLabels, yLabels, cells, colors, maxV, tipFn, fmt){
     return draw(id, {
@@ -20058,7 +21174,7 @@ window.addEventListener('resize', __rafThrottle(function(){
 
   CDS_FNS['pk-overview'] = pkOverview;
   CDS_FNS['pk-nev']      = pkNev;
-  CDS_FNS['pk-maker']    = pkMaker;
+  CDS_FNS['pk-maker']    = function(){ pkMaker(); pkMon(); };
   CDS_FNS['pk-region']   = pkRegion;
 })();
 </script>

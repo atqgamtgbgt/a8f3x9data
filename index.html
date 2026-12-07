@@ -4418,7 +4418,7 @@ body.tray-open { padding-bottom: 105px; }
               <!-- ===== 月次総論カード（CAAM公式レポート 綜述）===== -->
               <div class="chart-card" id="commentary-card" style="background:linear-gradient(135deg,#eff6ff 0%,#f8fafc 100%);border-left:4px solid #3b82f6;margin-bottom:14px">
                 <div class="chart-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-                  <span>📋 <span id="commentary-title-month">2026年4月</span> 産業運行 総論（CAAM公式レポート）</span>
+                  <span>📋 <span id="commentary-title-month">2026年10月</span> 産業運行 総論（CAAM公式レポート）</span>
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <select id="commentary-month-select" class="form-select form-select-sm" style="width:auto;font-size:12px;padding:2px 24px 2px 8px;height:auto"></select>
                     <a id="commentary-source-link" href="https://mp.weixin.qq.com/s/zqDrjDV3hp1oltPQu-LlAA" target="_blank" rel="noopener" style="font-size:11px;font-weight:400;color:#3b82f6;text-decoration:none">原典 ↗</a>
@@ -4523,7 +4523,7 @@ body.tray-open { padding-bottom: 105px; }
             <div class="tab-pane fade show active" id="cccm-overview">
               <div class="chart-card" id="cccm-commentary-card" style="background:linear-gradient(135deg,#f0fdf4 0%,#f8fafc 100%);border-left:4px solid #16a34a;margin-bottom:14px">
                 <div class="chart-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-                  <span>🏍️ <span id="cccm-commentary-title-month">2026年4月</span> 産業動向 総論（CCCM公式レポート）</span>
+                  <span>🏍️ <span id="cccm-commentary-title-month">2026年10月</span> 産業動向 総論（CCCM公式レポート）</span>
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <select id="cccm-commentary-month-select" class="form-select form-select-sm" style="width:auto;font-size:12px;padding:2px 24px 2px 8px;height:auto"></select>
                     <a id="cccm-commentary-source-link" href="#" target="_blank" rel="noopener" style="font-size:11px;font-weight:400;color:#16a34a;text-decoration:none">原典 ↗</a>
@@ -4543,8 +4543,8 @@ body.tray-open { padding-bottom: 105px; }
             </div>
             <div class="tab-pane fade" id="cccm-bike-type">
               <div class="row g-3">
-                <div class="col-12"><div class="chart-card"><div class="chart-title">二輪 車種別月次販売（オートバイ・スクーター・カブ型）</div><div class="chart-subtitle">4〜6月は直接データ、7〜11月は累計差し引き逆算、12月はデータなし</div><div id="cccm-ec-bike-type" class="echart-box"></div></div></div>
-                <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">二輪車 ＋ 三輪車内訳（貨運・客運）</div><div class="chart-subtitle">三輪内訳は4〜6月のみ</div><div id="cccm-ec-bike-trike" class="echart-box" style="height:340px"></div></div></div>
+                <div class="col-12"><div class="chart-card"><div class="chart-title">二輪 車種別月次販売（オートバイ・スクーター・カブ型）</div><div class="chart-subtitle">2025年は4〜6月が直接データ、7〜11月は累計差し引き逆算、12月はデータなし。2026年6〜9月も累計差し引き逆算</div><div id="cccm-ec-bike-type" class="echart-box"></div></div></div>
+                <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">二輪車 ＋ 三輪車内訳（貨運・客運）</div><div class="chart-subtitle">三輪内訳：2025年7〜12月・2026年3〜4月は未収録。2026年5月以降は累計差し引き逆算</div><div id="cccm-ec-bike-trike" class="echart-box" style="height:340px"></div></div></div>
                 <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">二輪・三輪 前年同月比（%）</div><div class="chart-subtitle">前年同月比</div><div id="cccm-ec-bike-trike-yoy" class="echart-box" style="height:340px"></div></div></div>
               </div>
             </div>
@@ -4558,8 +4558,8 @@ body.tray-open { padding-bottom: 105px; }
               <div class="row g-3">
                 <div class="col-12"><div class="chart-card"><div class="chart-title">月次完成車輸出台数 ＋ 輸出金額</div><div class="chart-subtitle">棒グラフ＝台数（万台）、折れ線＝金額（億ドル）</div><div id="cccm-ec-export" class="echart-box"></div></div></div>
                 <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">輸出台数 前年同月比（%）</div><div class="chart-subtitle">前年同月比</div><div id="cccm-ec-export-yoy" class="echart-box" style="height:300px"></div></div></div>
-                <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">排気量別輸出台数（月次）</div><div class="chart-subtitle">積み上げ棒グラフ / 7・8月は400ccが上位入り</div><div id="cccm-ec-cc-export" class="echart-box" style="height:300px"></div></div></div>
-                <div class="col-12"><div class="chart-card"><div class="chart-title">排気量別輸出 前年同月比（%）</div><div class="chart-subtitle">1〜3月は累計YoY / 各ccの成長率比較</div><div id="cccm-ec-cc-yoy" class="echart-box" style="height:320px"></div></div></div>
+                <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">排気量別輸出台数（月次）</div><div class="chart-subtitle">積み上げ棒グラフ / 2025年7・8月と2026年8月以降は400ccが上位入り。2026年4月以降は累計の前月差（2026年7月の50cc・400ccは算出不可）</div><div id="cccm-ec-cc-export" class="echart-box" style="height:300px"></div></div></div>
+                <div class="col-12"><div class="chart-card"><div class="chart-title">排気量別輸出 前年同月比（%）</div><div class="chart-subtitle">単月と累計（1〜N月）の前年比が混在（ツールチップの注記を参照）。2026年は累計の前年比</div><div id="cccm-ec-cc-yoy" class="echart-box" style="height:320px"></div></div></div>
                 <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">輸出企業 TOP10 シェア推移</div><div class="chart-subtitle">上位10社の合計と市場シェア（%）。年初からの累計。2026年2月以降は輸出金額の上位10社（億ドル・右端の軸）</div><div id="cccm-ec-export-co" class="echart-box" style="height:300px"></div></div></div>
                 <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">完成車以外の輸出内訳（エンジン・ATV・部品）</div><div class="chart-subtitle">年初からの累計（億ドル）</div><div id="cccm-ec-sub-export" class="echart-box" style="height:300px"></div></div></div>
               </div>
@@ -4572,7 +4572,7 @@ body.tray-open { padding-bottom: 105px; }
             </div>
             <div class="tab-pane fade" id="cccm-balance">
               <div class="row g-3">
-                <div class="col-12"><div class="chart-card"><div class="chart-title">期末残高：売掛金 ・ 製品在庫</div><div class="chart-subtitle">億元 / 全月あり</div><div id="cccm-ec-balance" class="echart-box"></div></div></div>
+                <div class="col-12"><div class="chart-card"><div class="chart-title">期末残高：売掛金 ・ 製品在庫</div><div class="chart-subtitle">億元 / 月末値。2026年1〜4月・7月は未収録（前後を線でつないで表示）</div><div id="cccm-ec-balance" class="echart-box"></div></div></div>
                 <div class="col-12 col-lg-6"><div class="chart-card"><div class="chart-title">売掛金・製品在庫 前年同月比（%）</div><div class="chart-subtitle">前年同月比</div><div id="cccm-ec-balance-yoy" class="echart-box" style="height:320px"></div></div></div>
               </div>
             </div>

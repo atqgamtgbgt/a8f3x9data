@@ -7,15 +7,17 @@
       "2026-06",
       "2026-07",
       "2026-08",
-      "2026-09"
+      "2026-09",
+      "2026-10"
     ],
-    "description": "2026年5〜9月の中国汽車工業協会公式記者会見スライドの単月表示値。画像から目視転記。合算による逆算は使用せず、各項目は発表資料の値を採用。小数点以下の丸めで内訳と合計が一致しない場合がある。未掲載の内訳は空欄。 乗用車・商用車の国内販売／輸出、乗用車のICE国内販売は同じ公式資料から転記。",
+    "description": "2026年5〜10月の中国汽車工業協会公式記者会見スライドの単月表示値。画像から目視転記。合算による逆算は使用せず、各項目は発表資料の値を採用。小数点以下の丸めで内訳と合計が一致しない場合がある。未掲載の内訳は空欄。 乗用車・商用車の国内販売／輸出、乗用車のICE国内販売は同じ公式資料から転記。",
     "sources": {
       "2026-05": "https://mp.weixin.qq.com/s/tyLxaTLabQ_FTNyiir0lIg",
       "2026-06": "https://mp.weixin.qq.com/s/ji-oZh_VqJiUUBHGLXSTXg",
       "2026-07": "https://mp.weixin.qq.com/s/X717QTcViRIT6duzIKCY0Q",
       "2026-08": "https://mp.weixin.qq.com/s/IdxMfEol1F-1O8iiVwJMuw",
-      "2026-09": "https://mp.weixin.qq.com/s/rpJlWjDbCU8cTMJLWaB-bA"
+      "2026-09": "https://mp.weixin.qq.com/s/rpJlWjDbCU8cTMJLWaB-bA",
+      "2026-10": "https://mp.weixin.qq.com/s/tHVdxzxfT0K3BRLinUJcvg"
     },
     "cumulative_reference": {
       "2026-05": {
@@ -47,6 +49,12 @@
         "total_sales": 2327.1,
         "nev_total": 1247.2,
         "export_total": 820.5
+      },
+      "2026-10": {
+        "total_prod": 2631.8,
+        "total_sales": 2628.6,
+        "nev_total": 1441.1,
+        "export_total": 927.1
       }
     },
     "commentary_source": "公式記者会見スライド2「綜述」の日本語訳。公式記事本文の中国語を転載したものではない。",
@@ -187,6 +195,33 @@
       "pax_export": 91.9,
       "com_domestic": 23.5,
       "com_export": 13.3
+    },
+    "2026-10": {
+      "total_prod": 306.3,
+      "total_sales": 301.6,
+      "domestic_sales": 195,
+      "export_total": 106.6,
+      "pax_prod": 271.3,
+      "pax_sales": 266.2,
+      "com_prod": 35,
+      "com_sales": 35.4,
+      "nev_prod": 201.7,
+      "nev_total": 194,
+      "bev_prod": 140.5,
+      "bev_sales": 135.3,
+      "phev_prod": 61.2,
+      "phev_sales": 58.7,
+      "nev_domestic": 133.4,
+      "nev_pax_dom": 122.2,
+      "nev_com_dom": 11.2,
+      "nev_exp": 60.6,
+      "nev_pax_exp": 59.1,
+      "nev_com_exp": 1.5,
+      "pax_domestic": 173.4,
+      "pax_trad_dom": 51.3,
+      "pax_export": 92.7,
+      "com_domestic": 21.6,
+      "com_export": 13.9
     }
   },
   "commentary": {
@@ -242,6 +277,18 @@
       ],
       "source": "中国汽車工業協会・公式記者会見資料「綜述」（スライド2）／日本語訳",
       "url": "https://mp.weixin.qq.com/s/rpJlWjDbCU8cTMJLWaB-bA",
+      "lang": "ja",
+      "source_type": "official_press_slides",
+      "slide_page": 2
+    },
+    "2026-10": {
+      "paragraphs": [
+        "年初来、中国経済は圧力を受けながらも前進し、安定の中で進展を続けている。さまざまな外部ショックの試練に耐え、経済成長は合理的な範囲を保ち、新たな成長エンジンのけん引役も強まって、マクロ経済は強い底堅さと活力を示している。",
+        "10月の自動車生産・販売は前月比で増加し、前年同月比では小幅に減少した。輸出は強い底堅さを保ち、月間輸出台数は5か月連続で100万台を超えた。NEVは安定して伸び、販売に占める比率も上昇を続けており、こうした好材料が業界の安定運営を支えている。一方、国内市場は年初から複数の要因が重なって減少が続き、国内販売の前年同月比の減少幅は7か月連続で20%を超えた。",
+        "中国共産党第20期中央委員会第5回全体会議（五中全会）は、年末年始の各種業務にしっかり取り組み、マクロ政策を十分に活用して内需の潜在力を深く掘り起こすよう強調しており、自動車業界の安定運営に資する。ただし、外部ショックが自動車業界に及ぼす影響は深まり、対外貿易には多くの不確実性がある。EUがハイブリッド車に対するセーフガード（緊急輸入制限）調査を開始したことで対欧輸出は制約され、自動車の輸出還付率の引き下げは企業の利益余地を圧迫する。全体として国内自動車市場はまだ有効に改善しておらず、供給過剰・需要不足の矛盾は依然として際立ち、業界の利益水準は低位にとどまり、運営全体が大きな圧力に直面している。既存政策と追加政策を連携して発動し、市場の見通しを安定させ、消費者の信頼感を高める必要がある。"
+      ],
+      "source": "中国汽車工業協会・公式記者会見資料「綜述」（スライド2）／日本語訳",
+      "url": "https://mp.weixin.qq.com/s/tHVdxzxfT0K3BRLinUJcvg",
       "lang": "ja",
       "source_type": "official_press_slides",
       "slide_page": 2

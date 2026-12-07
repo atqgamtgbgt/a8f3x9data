@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-07T03:28:27+00:00",
+ "updated_at": "2026-12-07T14:24:21+00:00",
  "articles": [
+  {
+   "id": "1111331799",
+   "title": "从地铁涨价看电动车刚需崛起：车市反转的底气与信心",
+   "published_at": "2026-12-07T11:24+08:00",
+   "url": "https://www.sohu.com/a/1111331799_115312",
+   "topic": "market",
+   "topic_label": "乗用車市場",
+   "path": "cds/articles/2026/12/1111331799",
+   "image_count": 2,
+   "images_saved": 2,
+   "text_chars": 2792,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年中国车市正经历深度调整，终端零售承压、价格战白热化，但在这种短期的“体感冰冷”之下，出行领域的底层逻辑正在发生剧烈重构。从近期多地地铁票价机制调整这一微观现象切入，我们可以清晰地看到：电动车正在成为越来越多普通百姓的绝对刚需，而这也是中国车市必将迎来反",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1111331799/img/01.jpg",
+   "fetched_at": "2026-12-07T14:24:20+00:00"
+  },
   {
    "id": "1111074957",
    "title": "乘用车新车的分级测算探讨—11月",

@@ -1233,6 +1233,30 @@ header {
   font-weight: normal;
 }
 
+/* 車名の下の「初登場 YYYY/MM・最新 YYYY/MM」（js/dashboard-core.js の launchCellHtml） */
+.vehicle-launch {
+  font-size: 0.72rem;
+  font-weight: normal;
+  color: #6c757d;
+  line-height: 1.35;
+}
+.vehicle-launch:empty {
+  display: none;
+}
+.vehicle-launch .vl-item {
+  white-space: nowrap;
+}
+.vehicle-launch .vl-sep {
+  color: #adb5bd;
+}
+@media (min-width: 577px) {
+  /* PC ではリンクが padding 8px のブロックなので、文字の左端をそろえて車名に寄せる */
+  .vehicle-launch {
+    padding: 0 8px;
+    margin-top: -6px;
+  }
+}
+
 /* リンク内の車両名表示の下線を完全に削除 */
 a .vehicle-name-wrapper,
 a .vehicle-name-main,

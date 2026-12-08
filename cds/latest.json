@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-08T03:25:27+00:00",
- "total": 252,
+ "updated_at": "2026-12-08T14:24:04+00:00",
+ "total": 253,
  "articles": [
+  {
+   "id": "1111949541",
+   "title": "【月度分析】2026年11月份全国乘用车市场分析",
+   "published_at": "2026-12-08T14:11+08:00",
+   "url": "https://www.sohu.com/a/1111949541_115312",
+   "topic": "market",
+   "topic_label": "乗用車市場",
+   "path": "cds/articles/2026/12/1111949541",
+   "image_count": 9,
+   "images_saved": 9,
+   "text_chars": 11657,
+   "lead": "本文全文共10490字，阅读全文约需35分钟  1.2026年11月全国乘用车市场回顾  零售：11月全国乘用车市场零售171.7万辆，同比下降22.9%，环比增长4.2%；1-11月乘用车累计零售1,670.0万辆，同比下降22.4%。  在11月车市大盘依然承压、同比显著下滑的背景下，出口的强劲表现仍是支撑车企销量",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1111949541/img/01.jpg",
+   "fetched_at": "2026-12-08T14:24:03+00:00"
+  },
   {
    "id": "1111331799",
    "title": "从地铁涨价看电动车刚需崛起：车市反转的底气与信心",
@@ -950,21 +966,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1084086892/img/01.jpg",
    "fetched_at": "2026-10-10T12:58:41+00:00"
-  },
-  {
-   "id": "1083812341",
-   "title": "汽车整车上市公司市值变化分析-9月",
-   "published_at": "2026-10-04T05:50+08:00",
-   "url": "https://www.sohu.com/a/1083812341_115312",
-   "topic": "world_finance",
-   "topic_label": "世界企業財務",
-   "path": "cds/articles/2026/10/1083812341",
-   "image_count": 7,
-   "images_saved": 7,
-   "text_chars": 2846,
-   "lead": "汽车整车上市公司市值不仅是资本市场对企业当前经营成果的定价，更是反映汽车行业趋势、技术变革与政策导向的“晴雨表”。很多整车企业都把市值管理作为重要的工作，因此跟踪市值变化也是行业研究的重要领域。整车企业A股上市艰难，带来A股相对国际股市的竞争力较差。  世界汽车整车企业市值中，美股市场的整车企业规模最大，2026年9月",
-   "thumb": "cds/articles/2026/10/1083812341/img/01.jpg",
-   "fetched_at": "2026-10-10T12:11:27+00:00"
   }
  ]
 }

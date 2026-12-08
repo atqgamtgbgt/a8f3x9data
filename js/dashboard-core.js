@@ -378,6 +378,11 @@ function imgTag(rankStr, model, imageUrl, source, originalName, row) {
   return `<img class="car-thumb" src="${imgBase}${fileName}?v=${window.IMG_CACHE_VER}" alt="${escHtml(model)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.CAR_PLACEHOLDER;" />`;
 }
 
+// 総合だけ Wayback Machine から復元した月（js/series-history-backfill.js）に、外資系・エネルギー別で添える一言
+function backfillOnlyNote(month) {
+  return month && typeof window.backfillTop === 'function' && window.backfillTop(month)
+    ? '（この月は総合ランキングだけ、Wayback Machine の保存版から復元した分があります）' : '';
+}
 // ランキング表に「読み込み中」「読み込み失敗」の1行を出す
 function setTableStatus(tableId, kind, month) {
   const tbody = document.querySelector(`#${tableId} tbody`);
@@ -385,7 +390,7 @@ function setTableStatus(tableId, kind, month) {
   const html = kind === 'error'
     ? '<i class="fa-solid fa-triangle-exclamation me-2"></i>ランキングを読み込めませんでした。時間をおいてページを再読み込みしてください。'
     : kind === 'nomonth'
-    ? `${escHtml(rankMonthLabel(month) || 'この月')}のランキングは保存されていません。`
+    ? `${escHtml(rankMonthLabel(month) || 'この月')}のランキングは保存されていません。${backfillOnlyNote(month)}`
     : '<span class="spinner-border spinner-border-sm text-primary me-2" role="status"></span>ランキングを読み込み中…';
   tbody.innerHTML = `<tr class="table-status"><td colspan="8" class="text-center py-4 ${kind === 'error' ? 'text-danger' : 'text-muted'}">${html}</td></tr>`;
 }
@@ -414,6 +419,19 @@ async function loadData(source, month) {
     const res = await fetch(csvPath, { cache: "no-store" });
     if (token !== _rankLoadToken[source]) return;   // 別の月が選ばれた後に届いた結果は使わない
     if (past && res.status === 404) {
+      // 控えが無い月でも、Wayback Machine から復元した総合ランキングがあればそれを出す（js/series-history-backfill.js）
+      const restored = source === 'autohome' && typeof window.backfillRankRows === 'function'
+        ? window.backfillRankRows(past) : null;
+      if (restored && restored.length) {
+        await domReady();
+        if (token !== _rankLoadToken[source]) return;
+        const rows = tidyRankRows(restored);
+        renderTable(rows, tableId, source, { month: past });
+        if (tbody) tbody.dataset.month = past;
+        updateRankNote(source, rows, past);
+        console.log(`✅ ${label} 復元データで表示 (${rows.length}件・${past})`);
+        return;
+      }
       setTableStatus(tableId, 'nomonth', past);
       if (tbody) tbody.dataset.month = past;
       updateRankNote(source, [], past);
@@ -449,6 +467,11 @@ function updateRankNote(kind, rows, past) {
     parts.push(`<div class="rank-note rank-note-past"><i class="fa-regular fa-calendar me-1" aria-hidden="true"></i><b>${escHtml(rankMonthLabel(past))}</b>のランキングを表示しています。` +
       '仕様表・口コミは当時の内容です（記録が無い場合は最新）。' +
       '<button type="button" class="rank-month-reset" data-rank-month-reset>最新に戻す</button></div>');
+  }
+  // Wayback Machine から復元した月（js/series-history-backfill.js）は、何位まであるかを書く
+  if (past && rows && rows.length && rows[0]._backfill) {
+    parts.push('<div class="rank-note rank-note-restored"><i class="fa-solid fa-box-archive me-1" aria-hidden="true"></i>' +
+      `この月は Autohome に残っていないため、Wayback Machine（Internet Archive）の保存版から復元した<b>上位${rows.length}位</b>までを表示しています。</div>`);
   }
   const gap = rankGap(rows);
   if (gap) {
@@ -1806,7 +1829,7 @@ init();
       const res = await fetch(csvUrl + `?v=${Date.now()}`, { cache: 'no-store' });
       if (token !== loadToken) return;   // 出所や月が切り替わった後に届いた結果は使わない
       if (past && res.status === 404) {
-        showErrorAll(`${rankMonthLabel(past)}のエネルギー別ランキングは保存されていません。`);
+        showErrorAll(`${rankMonthLabel(past)}のエネルギー別ランキングは保存されていません。${backfillOnlyNote(past)}`);
         updateRankNote('energy', null, past);
         return;
       }

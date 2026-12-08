@@ -172,6 +172,83 @@ function decorateMakerCells() {
     if (makerSalesSeries(mk)) td.insertAdjacentHTML('beforeend', makerTrendBtnHtml(mk, td.getAttribute('data-maker-ja') || mk));
   });
 }
+
+// ===== 発売時期（車名の下の「初登場 YYYY/MM・最新 YYYY/MM」）=====
+// output/pipeline/launch/launch_dates.json … private 側の tools/build_launch_dates.py が、Autohome に載っている
+// 各グレードの上市时间（発売日。販売終了の年式も含む）から作る。{ series: { 車系ID: { first, first_src, dates } } }
+//   初登場 = first（Autohome でいちばん古い発売日。最初の年式に日付が無い古い車系は記事で確かめた日付＝first_src "article"）
+//   最新   = dates（古い順）のうち、表示している月の末日まで（最新のランキングは今日まで）でいちばん新しい日付。
+//            初登場と同じ月なら出さない
+// 表を先に描き、データが後から届いたら埋める（データが無い車種・読めない時は何も出さない）
+const LAUNCH_DATES = { series: null, promise: null };
+function loadLaunchDates() {
+  if (!LAUNCH_DATES.promise) {
+    LAUNCH_DATES.promise = fetch(`${RAW_BASE}output/pipeline/launch/launch_dates.json?v=${window.IMG_CACHE_VER}`)
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(json => { LAUNCH_DATES.series = (json && json.series) || {}; })
+      .catch(err => { console.warn('発売時期のデータを読み込めませんでした:', err); LAUNCH_DATES.series = {}; })
+      .then(() => { decorateLaunchCells(); return LAUNCH_DATES.series; });
+  }
+  return LAUNCH_DATES.promise;
+}
+// 2024-10-09 → 2024/10、2003-10 → 2003/10、2000 → 2000年（記事で年までしか確かめられなかったもの）
+function launchMonthLabel(d) {
+  const s = String(d || '');
+  if (/^\d{4}-\d{2}/.test(s)) return `${s.slice(0, 4)}/${s.slice(5, 7)}`;
+  if (/^\d{4}$/.test(s)) return `${s}年`;
+  return '';
+}
+function launchToday() {
+  const t = new Date();
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+}
+// 1車系分の表示 { parts: ['初登場 2024/10', '最新 2026/11'], title }。データが無ければ null
+function launchInfo(carId, past) {
+  const s = LAUNCH_DATES.series && LAUNCH_DATES.series[carId];
+  if (!s) return null;
+  const until = /^\d{4}-\d{2}$/.test(past || '') ? `${past}-31` : launchToday();
+  const dates = (s.dates || []).filter(d => d <= until);
+  const latest = dates.length ? dates[dates.length - 1] : '';
+  const parts = [], notes = [];
+  if (s.first && s.first_src === 'model_year') {
+    parts.push(`初登場 ${s.first}年式`);
+    notes.push(`初登場：${s.first}年式（Autohome に最初の年式の発売日が無いため年式で表示）`);
+  } else if (s.first) {
+    parts.push(`初登場 ${launchMonthLabel(s.first)}`);
+    notes.push(`初登場：${s.first}${s.first_src === 'article' ? '（中国での発売。記事で確認）' : ''}`);
+  }
+  if (latest && launchMonthLabel(latest) !== launchMonthLabel(s.first)) {
+    parts.push(`最新 ${launchMonthLabel(latest)}`);
+    notes.push(`最新：${latest}${past ? `（${rankMonthLabel(past)}時点）` : ''}`);
+  }
+  if (!parts.length) return null;
+  return { parts, title: `${notes.join('　')}　※Autohome に載っている各グレードの発売日から` };
+}
+function launchPartsHtml(parts) {
+  return parts.map(p => `<span class="vl-item">${escHtml(p)}</span>`).join('<span class="vl-sep">・</span>');
+}
+// ランキング表の車名の下（車名の <td> の中、リンクの後ろ）
+function launchCellHtml(carId, past) {
+  if (!carId) return '';
+  const ready = !!LAUNCH_DATES.series;
+  const info = ready ? launchInfo(carId, past) : null;
+  return `<div class="vehicle-launch" data-launch-car="${escHtml(carId)}"` +
+    (past ? ` data-launch-month="${escHtml(past)}"` : '') +
+    (ready ? ' data-launch-done="1"' : '') +
+    (info ? ` title="${escHtml(info.title)}"` : '') +
+    `>${info ? launchPartsHtml(info.parts) : ''}</div>`;
+}
+// 表を先に描いて、発売時期のデータが後から届いたときに埋める
+function decorateLaunchCells() {
+  if (!LAUNCH_DATES.series) return;
+  document.querySelectorAll('.vehicle-launch[data-launch-car]:not([data-launch-done])').forEach(el => {
+    el.setAttribute('data-launch-done', '1');
+    const info = launchInfo(el.getAttribute('data-launch-car'), el.getAttribute('data-launch-month') || '');
+    if (!info) return;
+    el.innerHTML = launchPartsHtml(info.parts);
+    el.title = info.title;
+  });
+}
 function showMakerSales(maker, label) {
   const s = makerSalesSeries(maker);
   if (!s || typeof showSalesTrend !== 'function') return;
@@ -566,7 +643,7 @@ function renderTable(data, tableId, source, opts = {}) {
       <td class="rank-badge">${esc(r.rank)}</td>
       <td class="diff-badge">${diffHtml}</td>
       <td>${img}</td>
-      <td><a href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${displayName}</a></td>
+      <td><a href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${displayName}</a>${launchCellHtml(carId, past)}</td>
       ${makerCellHtml(r)}
       <td style="white-space: nowrap;">${units}</td>
       <td>${price}<br><span class="price-jpy">${priceJPY}</span></td>
@@ -1594,6 +1671,7 @@ async function init() {
   ]);
   const months = initRankMonths();   // 対象月の一覧（表示は待たせない）
   loadMakerSales();                   // メーカー販売動向のボタン。データが届いたら表に足す
+  loadLaunchDates();                  // 車名の下の発売時期（初登場・最新）。データが届いたら表に足す
   await fetchRate();  // 円換算に使うため先に取得（最大4秒で打ち切り）
 
   await Promise.all([
@@ -1680,7 +1758,7 @@ init();
         <td class="rank-badge">${esc(r.rank)}</td>
         <td class="diff-badge"></td>
         <td>${energyImgTag(r.image_url, originalName, source, r, past)}</td>
-        <td><a href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${displayName}</a></td>
+        <td><a href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${displayName}</a>${launchCellHtml(carId, past)}</td>
         ${makerCellHtml(r)}
         <td style="white-space:nowrap;">${units}</td>
         <td>${price}<br><span class="price-jpy">${priceJPY}</span></td>

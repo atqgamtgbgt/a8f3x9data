@@ -3760,6 +3760,9 @@ body.tray-open { padding-bottom: 105px; }
           <i class="fa-solid fa-ship me-1"></i>崔東樹ブログ
         </button>
       </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="yiche-tab" data-bs-toggle="tab" data-bs-target="#yiche-content" type="button" role="tab" aria-controls="yiche-content"><i class="fa-solid fa-chart-column me-1"></i>易車</button>
+      </li>
     </ul>
 
     <!-- 大タブコンテンツ -->
@@ -4613,6 +4616,29 @@ body.tray-open { padding-bottom: 105px; }
         </div>
       </div><!-- end cccm-super-content -->
 
+      <section class="tab-pane fade py-3" id="yiche-content" role="tabpanel" aria-labelledby="yiche-tab" data-print-title="易車 月別統計">
+        <h2 class="h4">易車 月別統計</h2>
+        <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
+          <label>市場・メーカー・車種<select id="yiche-subject" class="form-select"></select></label>
+          <label>指標<select id="yiche-metric" class="form-select"></select></label>
+          <label>対象年<select id="yiche-year" class="form-select"></select></label>
+          <a id="yiche-source" hidden target="_blank" rel="noopener">易車の原表 ↗</a>
+        </div>
+        <p class="small mb-2"><a href="https://car.yiche.com/salesrank/zongsales/">易車の市場統計</a></p>
+        <p id="yiche-status" role="status" class="small text-secondary"></p>
+        <div id="yiche-chart" style="height:280px" aria-hidden="true"></div>
+        <div class="table-responsive"><table class="table table-sm table-striped text-end text-nowrap">
+          <caption>単位は台。全国・区分別の万台表記は台に換算。空欄相当は「—」。増減率は掲載台数から算出。</caption>
+          <thead id="yiche-head"></thead><tbody id="yiche-body"></tbody></table></div>
+        <h3 class="h5 mt-4">価格帯別の売れ筋</h3>
+        <label>対象月・価格帯<select id="yiche-ranking" class="form-select mb-2"></select></label>
+        <p class="small mb-1">価格帯は該当する車系の全販売台数。複数の帯に同一車系が載るため合算できません。汽车之家との照合は同じ月・同じ車名の全国上位100車系が対象です。</p>
+        <p id="yiche-rank-note" class="small text-secondary" role="status"></p>
+        <div class="table-responsive"><table class="table table-sm table-striped text-nowrap">
+          <thead><tr><th>易車順位</th><th>車系</th><th>易車（台）</th><th>汽车之家 全国順位</th><th>汽车之家（台）</th><th>台数差（易車−汽车之家）</th></tr></thead>
+          <tbody id="yiche-rank-body"></tbody></table></div>
+        <a id="yiche-rank-source" hidden target="_blank" rel="noopener">易車のランキング原表 ↗</a>
+      </section>
       <!-- ===== 崔東樹（輸出分析） 大タブ ===== -->
       <div class="tab-pane cds-pane" id="cds-super-content" role="tabpanel" data-print-title="崔東樹（輸出分析）">
         <div class="container-fluid py-3">
@@ -9618,7 +9644,8 @@ body.tray-open { padding-bottom: 105px; }
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/dashboard-core.js"></script>
+<script defer src="js/yiche.js"></script>
+  <script src="js/dashboard-core.js"></script>
 
 <script>
 // ---- 利益率 ペイン切替フック ----

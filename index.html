@@ -17610,15 +17610,15 @@ window.addEventListener('resize', __rafThrottle(function(){
         </ul>
         <div id="trendChartBox" style="width:100%;height:400px;"></div>
         <div id="trendInfoBar" style="color:#64748b;font-size:0.76rem;margin-top:6px;text-align:center;letter-spacing:0.02em;"></div>
-        <!-- 2025年8月以前を含む車種だけ出す（js/series-history-backfill.js） -->
-        <div id="trendBackfillNote" hidden style="color:#64748b;font-size:0.72rem;margin-top:4px;text-align:center;">2025年8月以前は Wayback Machine（Internet Archive）に残っていた Autohome のランキングから復元（月により上位20〜100位まで。圏外の月は空白）</div>
+        <!-- 2025年8月を含む車種だけ出す（js/series-history-backfill.js） -->
+        <div id="trendBackfillNote" hidden style="color:#64748b;font-size:0.72rem;margin-top:4px;text-align:center;">2025年8月は Wayback Machine（Internet Archive）に残っていた Autohome のランキングから復元</div>
       </div>
     </div>
   </div>
 </div>
 
 <script src="js/series-history.js"></script>
-<!-- 2025年8月以前の総合ランキング（Wayback Machine から復元）。series-history.js の後に読む -->
+<!-- 2025年8月の総合ランキング（Wayback Machine から復元）。series-history.js の後に読む -->
 <script src="js/series-history-backfill.js"></script>
 
 <script>

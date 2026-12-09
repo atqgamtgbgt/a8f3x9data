@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-09T03:30:23+00:00",
+ "updated_at": "2026-12-09T14:27:21+00:00",
  "articles": [
+  {
+   "id": "1112400061",
+   "title": "1-11月中国汽车出口1092万台增49%，出口额1906亿美元增52%",
+   "published_at": "2026-12-09T14:28+08:00",
+   "url": "https://www.sohu.com/a/1112400061_115312",
+   "topic": "export",
+   "topic_label": "輸出",
+   "path": "cds/articles/2026/12/1112400061",
+   "image_count": 5,
+   "images_saved": 5,
+   "text_chars": 1725,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年我国汽车出口迎来爆发式增长。2026 年 1-11月汽车出口1092万台，同比大增49%，大幅甩开往年同期水平。其中 11月出口 118.6万台，同比增速 46%，环比大幅上升7%，增长爆发力突出。2026 年 1-11月汽车出口总额1906 亿美元，",
+   "content_method": "pc:lxml:#mp-editor",
+   "thumb": "cds/articles/2026/12/1112400061/img/01.jpg",
+   "fetched_at": "2026-12-09T14:27:20+00:00"
+  },
   {
    "id": "1111949541",
    "title": "【月度分析】2026年11月份全国乘用车市场分析",

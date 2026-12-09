@@ -468,10 +468,10 @@ function updateRankNote(kind, rows, past) {
       '仕様表・口コミは当時の内容です（記録が無い場合は最新）。' +
       '<button type="button" class="rank-month-reset" data-rank-month-reset>最新に戻す</button></div>');
   }
-  // Wayback Machine から復元した月（js/series-history-backfill.js）は、何位まであるかを書く
+  // Wayback Machine から復元した月（js/series-history-backfill.js）は、そのことを書く
   if (past && rows && rows.length && rows[0]._backfill) {
     parts.push('<div class="rank-note rank-note-restored"><i class="fa-solid fa-box-archive me-1" aria-hidden="true"></i>' +
-      `この月は Autohome に残っていないため、Wayback Machine（Internet Archive）の保存版から復元した<b>上位${rows.length}位</b>までを表示しています。</div>`);
+      'この月は Autohome に残っていないため、Wayback Machine（Internet Archive）の保存版から復元したランキングを表示しています。</div>');
   }
   const gap = rankGap(rows);
   if (gap) {

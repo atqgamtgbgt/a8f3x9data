@@ -1,0 +1,1310 @@
+{
+  "全国": {
+    "rows": {
+      "2017-01": {
+        "wholesale": 2170000,
+        "retail": 2077000,
+        "production": 2016000
+      },
+      "2017-02": {
+        "wholesale": 1591000,
+        "retail": 1449000,
+        "production": 1790000
+      },
+      "2017-03": {
+        "wholesale": 2016000,
+        "retail": 1903000,
+        "production": 2124000
+      },
+      "2017-04": {
+        "wholesale": 1668000,
+        "retail": 1653000,
+        "production": 1719000
+      },
+      "2017-05": {
+        "wholesale": 1705000,
+        "retail": 1741000,
+        "production": 1710000
+      },
+      "2017-06": {
+        "wholesale": 1790000,
+        "retail": 1747000,
+        "production": 1808000
+      },
+      "2017-07": {
+        "wholesale": 1658000,
+        "retail": 1674000,
+        "production": 1729000
+      },
+      "2017-08": {
+        "wholesale": 1853000,
+        "retail": 1872000,
+        "production": 1767000
+      },
+      "2017-09": {
+        "wholesale": 2301000,
+        "retail": 2194000,
+        "production": 2254000
+      },
+      "2017-10": {
+        "wholesale": 2315000,
+        "retail": 2248000,
+        "production": 2184000
+      },
+      "2017-11": {
+        "wholesale": 2558000,
+        "retail": 2465000,
+        "production": 2620000
+      },
+      "2017-12": {
+        "wholesale": 2597000,
+        "retail": 2745000,
+        "production": 2566000
+      },
+      "2018-01": {
+        "wholesale": 2423000,
+        "retail": 2251000,
+        "production": 2302000
+      },
+      "2018-02": {
+        "wholesale": 1454000,
+        "retail": 1444000,
+        "production": 1408000
+      },
+      "2018-03": {
+        "wholesale": 2123000,
+        "retail": 1980000,
+        "production": 2163000
+      },
+      "2018-04": {
+        "wholesale": 1877000,
+        "retail": 1815000,
+        "production": 1971000
+      },
+      "2018-05": {
+        "wholesale": 1855000,
+        "retail": 1807000,
+        "production": 1915000
+      },
+      "2018-06": {
+        "wholesale": 1831000,
+        "retail": 1684000,
+        "production": 1899000
+      },
+      "2018-07": {
+        "wholesale": 1568000,
+        "retail": 1563000,
+        "production": 1689000
+      },
+      "2018-08": {
+        "wholesale": 1760000,
+        "retail": 1736000,
+        "production": 1676000
+      },
+      "2018-09": {
+        "wholesale": 2024000,
+        "retail": 1905000,
+        "production": 1983000
+      },
+      "2018-10": {
+        "wholesale": 2024000,
+        "retail": 1956000,
+        "production": 1996000
+      },
+      "2018-11": {
+        "wholesale": 2141000,
+        "retail": 2020000,
+        "production": 2095000
+      },
+      "2018-12": {
+        "wholesale": 2184000,
+        "retail": 2216000,
+        "production": 2038000
+      },
+      "2019-01": {
+        "wholesale": 2023000,
+        "retail": 2164000,
+        "production": 1968000
+      },
+      "2019-02": {
+        "wholesale": 1209000,
+        "retail": 1174000,
+        "production": 1110000
+      },
+      "2019-03": {
+        "wholesale": 1930000,
+        "retail": 1754000,
+        "production": 2010000
+      },
+      "2019-04": {
+        "wholesale": 1556000,
+        "retail": 1514000,
+        "production": 1612000
+      },
+      "2019-05": {
+        "wholesale": 1544000,
+        "retail": 1580000,
+        "production": 1462000
+      },
+      "2019-06": {
+        "wholesale": 1685000,
+        "retail": 1764000,
+        "production": 1538000
+      },
+      "2019-07": {
+        "wholesale": 1523000,
+        "retail": 1483000,
+        "production": 1491000
+      },
+      "2019-08": {
+        "wholesale": 1622000,
+        "retail": 1564000,
+        "production": 1648000
+      },
+      "2019-09": {
+        "wholesale": 1900000,
+        "retail": 1780000,
+        "production": 1828000
+      },
+      "2019-10": {
+        "wholesale": 1905000,
+        "retail": 1844000,
+        "production": 1903000
+      },
+      "2019-11": {
+        "wholesale": 2033000,
+        "retail": 1927000,
+        "production": 2110000
+      },
+      "2019-12": {
+        "wholesale": 2166000,
+        "retail": 2146000,
+        "production": 2076000
+      },
+      "2020-01": {
+        "wholesale": 1599000,
+        "retail": 1718000,
+        "terminal": 1928000,
+        "production": 1392000,
+        "export": 41829
+      },
+      "2020-02": {
+        "wholesale": 223000,
+        "retail": 249000,
+        "terminal": 203000,
+        "production": 198000,
+        "export": 32839
+      },
+      "2020-03": {
+        "wholesale": 1002000,
+        "retail": 1048000,
+        "terminal": 1071000,
+        "production": 979000,
+        "export": 54962
+      },
+      "2020-04": {
+        "wholesale": 1501000,
+        "retail": 1431000,
+        "terminal": 1411000,
+        "production": 1523000,
+        "export": 43419
+      },
+      "2020-05": {
+        "wholesale": 1640000,
+        "retail": 1608000,
+        "terminal": 1585000,
+        "production": 1619000,
+        "export": 30451
+      },
+      "2020-06": {
+        "wholesale": 1705000,
+        "retail": 1659000,
+        "terminal": 1638000,
+        "production": 1744000,
+        "export": 40549
+      },
+      "2020-07": {
+        "wholesale": 1642000,
+        "retail": 1599000,
+        "terminal": 1642000,
+        "production": 1689000,
+        "export": 40985
+      },
+      "2020-08": {
+        "wholesale": 1737000,
+        "retail": 1703000,
+        "terminal": 1735000,
+        "production": 1672000,
+        "export": 50005
+      },
+      "2020-09": {
+        "wholesale": 2070000,
+        "retail": 1913000,
+        "terminal": 1993000,
+        "production": 2019000,
+        "export": 70928
+      },
+      "2020-10": {
+        "wholesale": 2078000,
+        "retail": 1994000,
+        "terminal": 1937000,
+        "production": 2043000,
+        "export": 78412
+      },
+      "2020-11": {
+        "wholesale": 2265000,
+        "retail": 2081000,
+        "terminal": 2024000,
+        "production": 2278000,
+        "export": 89298
+      },
+      "2020-12": {
+        "wholesale": 2314000,
+        "retail": 2287000,
+        "terminal": 2673000,
+        "production": 2299000,
+        "export": 100513
+      },
+      "2021-01": {
+        "wholesale": 2034000,
+        "retail": 2187000,
+        "terminal": 2357000,
+        "production": 1865000,
+        "export": 82342
+      },
+      "2021-02": {
+        "wholesale": 1147000,
+        "retail": 1196000,
+        "terminal": 1294000,
+        "production": 1135000,
+        "export": 69606
+      },
+      "2021-03": {
+        "wholesale": 1843000,
+        "retail": 1764000,
+        "terminal": 1747000,
+        "production": 1828000,
+        "export": 80531
+      },
+      "2021-04": {
+        "wholesale": 1661000,
+        "retail": 1616000,
+        "terminal": 1643000,
+        "production": 1645000,
+        "export": 106687
+      },
+      "2021-05": {
+        "wholesale": 1611000,
+        "retail": 1629000,
+        "terminal": 1687000,
+        "production": 1569000,
+        "export": 104109
+      },
+      "2021-06": {
+        "wholesale": 1536000,
+        "retail": 1577000,
+        "terminal": 1690000,
+        "production": 1505000,
+        "export": 111672
+      },
+      "2021-07": {
+        "wholesale": 1516000,
+        "retail": 1510000,
+        "terminal": 1646000,
+        "production": 1524000,
+        "export": 127862
+      },
+      "2021-08": {
+        "wholesale": 1517000,
+        "retail": 1452000,
+        "terminal": 1605000,
+        "production": 1492000,
+        "export": 141987
+      },
+      "2021-09": {
+        "wholesale": 1736000,
+        "retail": 1581000,
+        "terminal": 1717000,
+        "production": 1721000,
+        "export": 128262
+      },
+      "2021-10": {
+        "wholesale": 1974000,
+        "retail": 1714000,
+        "terminal": 1677000,
+        "production": 1957000,
+        "export": 189826
+      },
+      "2021-11": {
+        "wholesale": 2151000,
+        "retail": 1816000,
+        "terminal": 1758000,
+        "production": 2228000,
+        "export": 165838
+      },
+      "2021-12": {
+        "wholesale": 2365000,
+        "retail": 2106000,
+        "terminal": 2264000,
+        "production": 2465000,
+        "export": 170356
+      },
+      "2022-01": {
+        "wholesale": 2160000,
+        "retail": 2081000,
+        "terminal": 2262000,
+        "production": 2049000,
+        "export": 168620
+      },
+      "2022-02": {
+        "wholesale": 1469000,
+        "retail": 1259000,
+        "terminal": 1156000,
+        "production": 1497000,
+        "export": 133749
+      },
+      "2022-03": {
+        "wholesale": 1818000,
+        "retail": 1583000,
+        "terminal": 1476000,
+        "production": 1826000,
+        "export": 106838
+      },
+      "2022-04": {
+        "wholesale": 953000,
+        "retail": 1048000,
+        "terminal": 1006000,
+        "production": 992000,
+        "export": 90760
+      },
+      "2022-05": {
+        "wholesale": 1592000,
+        "retail": 1355000,
+        "terminal": 1322000,
+        "production": 1672000,
+        "export": 183940
+      },
+      "2022-06": {
+        "wholesale": 2190000,
+        "retail": 1944000,
+        "terminal": 1933000,
+        "production": 2207000,
+        "export": 189395
+      },
+      "2022-07": {
+        "wholesale": 2135000,
+        "retail": 1817000,
+        "terminal": 1791000,
+        "production": 2156000,
+        "export": 225900
+      },
+      "2022-08": {
+        "wholesale": 2101000,
+        "retail": 1874000,
+        "terminal": 1887000,
+        "production": 2125000,
+        "export": 252522
+      },
+      "2022-09": {
+        "wholesale": 2298000,
+        "retail": 1922000,
+        "terminal": 1863000,
+        "production": 2365000,
+        "export": 237729
+      },
+      "2022-10": {
+        "wholesale": 2197000,
+        "retail": 1844000,
+        "terminal": 1656000,
+        "production": 2287000,
+        "export": 256760
+      },
+      "2022-11": {
+        "wholesale": 2035000,
+        "retail": 1651000,
+        "terminal": 1620000,
+        "production": 2115000,
+        "export": 251025
+      },
+      "2022-12": {
+        "wholesale": 2224000,
+        "retail": 2168000,
+        "terminal": 2525000,
+        "production": 2113000,
+        "export": 257914
+      },
+      "2023-01": {
+        "wholesale": 1446000,
+        "retail": 1293000,
+        "terminal": 1294000,
+        "production": 1348000,
+        "export": 230787
+      },
+      "2023-02": {
+        "wholesale": 1617000,
+        "retail": 1386000,
+        "terminal": 1286000,
+        "production": 1665000,
+        "export": 256515
+      },
+      "2023-03": {
+        "wholesale": 1989000,
+        "retail": 1591000,
+        "terminal": 1645000,
+        "production": 2081000,
+        "export": 288081
+      },
+      "2023-04": {
+        "wholesale": 1777000,
+        "retail": 1624000,
+        "terminal": 1603000,
+        "production": 1730000,
+        "export": 293433
+      },
+      "2023-05": {
+        "wholesale": 2006000,
+        "retail": 1742000,
+        "terminal": 1760000,
+        "production": 1990000,
+        "export": 309712
+      },
+      "2023-06": {
+        "wholesale": 2237000,
+        "retail": 1894000,
+        "terminal": 1972000,
+        "production": 2196000,
+        "export": 299123
+      },
+      "2023-07": {
+        "wholesale": 2065000,
+        "retail": 1769000,
+        "terminal": 1783000,
+        "production": 2094000,
+        "export": 311743
+      },
+      "2023-08": {
+        "wholesale": 2241000,
+        "retail": 1924000,
+        "terminal": 1920000,
+        "production": 2241000,
+        "export": 331615
+      },
+      "2023-09": {
+        "wholesale": 2453000,
+        "retail": 2019000,
+        "terminal": 1970000,
+        "production": 2438000,
+        "export": 359029
+      },
+      "2023-10": {
+        "wholesale": 2450000,
+        "retail": 2032000,
+        "terminal": 1958000,
+        "production": 2458000,
+        "export": 392682
+      },
+      "2023-11": {
+        "wholesale": 2551000,
+        "retail": 2079000,
+        "terminal": 1973000,
+        "production": 2648000,
+        "export": 376270
+      },
+      "2023-12": {
+        "wholesale": 2737000,
+        "retail": 2353000,
+        "terminal": 2532000,
+        "production": 2680000,
+        "export": 388476
+      },
+      "2024-01": {
+        "wholesale": 2107000,
+        "retail": 2041000,
+        "terminal": 2236000,
+        "production": 2034000,
+        "export": 355995
+      },
+      "2024-02": {
+        "wholesale": 1320000,
+        "retail": 1100000,
+        "terminal": 1119000,
+        "production": 1252000,
+        "export": 299460
+      },
+      "2024-03": {
+        "wholesale": 2214000,
+        "retail": 1696000,
+        "terminal": 1601000,
+        "production": 2225000,
+        "export": 413893
+      },
+      "2024-04": {
+        "wholesale": 1978000,
+        "retail": 1533000,
+        "terminal": 1571000,
+        "production": 2029000,
+        "export": 418251
+      },
+      "2024-05": {
+        "wholesale": 2047000,
+        "retail": 1705000,
+        "terminal": 1717000,
+        "production": 2016000,
+        "export": 383425
+      },
+      "2024-06": {
+        "wholesale": 2163000,
+        "retail": 1764000,
+        "terminal": 1780000,
+        "production": 2135000,
+        "export": 377074
+      },
+      "2024-07": {
+        "wholesale": 1965000,
+        "retail": 1719000,
+        "terminal": 1827000,
+        "production": 1988000,
+        "export": 380190
+      },
+      "2024-08": {
+        "wholesale": 2146000,
+        "retail": 1906000,
+        "terminal": 1988000,
+        "production": 2161000,
+        "export": 419582
+      },
+      "2024-09": {
+        "wholesale": 2494000,
+        "retail": 2108000,
+        "terminal": 2183000,
+        "production": 2421000,
+        "export": 438672
+      },
+      "2024-10": {
+        "wholesale": 2726000,
+        "retail": 2261000,
+        "terminal": 2345000,
+        "production": 2650000,
+        "export": 443997
+      },
+      "2024-11": {
+        "wholesale": 2931000,
+        "retail": 2422000,
+        "terminal": 2433000,
+        "production": 3016000,
+        "export": 399590
+      },
+      "2024-12": {
+        "wholesale": 3064000,
+        "retail": 2630000,
+        "terminal": 2790000,
+        "production": 2926000,
+        "export": 405168
+      },
+      "2025-01": {
+        "wholesale": 2103000,
+        "retail": 1795000,
+        "terminal": 1841000,
+        "production": 2096000,
+        "export": 381822
+      },
+      "2025-02": {
+        "wholesale": 1771000,
+        "retail": 1408000,
+        "terminal": 1336000,
+        "production": 1737000,
+        "export": 352012
+      },
+      "2025-03": {
+        "wholesale": 2417000,
+        "retail": 1937000,
+        "terminal": 1898000,
+        "production": 2485000,
+        "export": 395231
+      },
+      "2025-04": {
+        "wholesale": 2199000,
+        "retail": 1762000,
+        "terminal": 1716000,
+        "production": 2233000,
+        "export": 427143
+      },
+      "2025-05": {
+        "wholesale": 2318000,
+        "retail": 1938000,
+        "terminal": 1883000,
+        "production": 2279000,
+        "export": 457615
+      },
+      "2025-06": {
+        "wholesale": 2500000,
+        "retail": 2086000,
+        "terminal": 2158000,
+        "production": 2402000,
+        "export": 482823
+      },
+      "2025-07": {
+        "wholesale": 2255000,
+        "retail": 1847000,
+        "terminal": 1860000,
+        "production": 2258000,
+        "export": 486008
+      },
+      "2025-08": {
+        "wholesale": 2485000,
+        "retail": 2017000,
+        "terminal": 2002000,
+        "production": 2458000,
+        "export": 503908
+      },
+      "2025-09": {
+        "wholesale": 2799000,
+        "retail": 2247000,
+        "terminal": 2270000,
+        "production": 2850000,
+        "export": 531963
+      },
+      "2025-10": {
+        "wholesale": 2931000,
+        "retail": 2252000,
+        "terminal": 2118000,
+        "production": 2952000,
+        "export": 552432
+      },
+      "2025-11": {
+        "wholesale": 3001000,
+        "retail": 2227000,
+        "terminal": 2041000,
+        "production": 3107000,
+        "export": 603900
+      },
+      "2025-12": {
+        "wholesale": 2789000,
+        "retail": 2261000,
+        "terminal": 2322000,
+        "production": 2791000,
+        "export": 599934
+      },
+      "2026-01": {
+        "wholesale": 1973000,
+        "retail": 1545000,
+        "terminal": 1559000,
+        "production": 2004000,
+        "export": 574722
+      },
+      "2026-02": {
+        "wholesale": 1518000,
+        "retail": 1034000,
+        "terminal": 1146000,
+        "production": 1373000,
+        "export": 554608
+      },
+      "2026-03": {
+        "wholesale": 2378000,
+        "retail": 1647000,
+        "terminal": 1485000,
+        "production": 2364000,
+        "export": 685337
+      },
+      "2026-04": {
+        "wholesale": 2110000,
+        "retail": 1382000,
+        "terminal": 1382000,
+        "production": 2193000,
+        "export": 767834
+      },
+      "2026-05": {
+        "wholesale": 2212000,
+        "retail": 1510000,
+        "terminal": 1509000,
+        "production": 2211000,
+        "export": 781806
+      },
+      "2026-06": {
+        "wholesale": 2357000,
+        "retail": 1602000,
+        "terminal": 1698000,
+        "production": 2337000,
+        "export": 862555
+      },
+      "2026-07": {
+        "wholesale": 2252000,
+        "retail": 1461000,
+        "terminal": 1481000,
+        "production": 2222000,
+        "export": 902524
+      },
+      "2026-08": {
+        "wholesale": 2358000,
+        "retail": 1541000,
+        "terminal": 1552000,
+        "production": 2348000,
+        "export": 875417
+      },
+      "2026-09": {
+        "wholesale": 2549000,
+        "retail": 1618000,
+        "terminal": 1609000,
+        "production": 2590000,
+        "export": 906720
+      },
+      "2026-10": {
+        "wholesale": 2640000,
+        "retail": 1648000,
+        "terminal": 1606000,
+        "production": 2689000,
+        "export": 917125
+      },
+      "2026-11": {
+        "wholesale": 2688000,
+        "retail": 1717000,
+        "production": 2757000,
+        "export": 872949
+      }
+    },
+    "sources": {
+      "wholesale": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=0",
+        "checked": "2026-12-09"
+      },
+      "retail": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=1",
+        "checked": "2026-12-09"
+      },
+      "terminal": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=2",
+        "checked": "2026-12-09"
+      },
+      "production": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=3",
+        "checked": "2026-12-09"
+      },
+      "export": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=4",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "長安マツダ": {
+    "rows": {
+      "2026-01": {
+        "wholesale": 8001,
+        "retail": 8008,
+        "export": 3391,
+        "terminal": 3770
+      },
+      "2026-02": {
+        "wholesale": 4535,
+        "retail": 4702,
+        "export": 1742,
+        "terminal": 2717
+      },
+      "2026-03": {
+        "wholesale": 10972,
+        "retail": 8909,
+        "export": 2941,
+        "terminal": 3083
+      },
+      "2026-04": {
+        "wholesale": 8221,
+        "retail": 8410,
+        "export": 3615,
+        "terminal": 2646
+      },
+      "2026-05": {
+        "wholesale": 9325,
+        "retail": 9755,
+        "export": 3029,
+        "terminal": 2741
+      },
+      "2026-06": {
+        "wholesale": 7845,
+        "retail": 8515,
+        "export": 2680,
+        "terminal": 2707
+      },
+      "2026-07": {
+        "wholesale": 7940,
+        "retail": 10036,
+        "export": 4322,
+        "terminal": 2314
+      },
+      "2026-08": {
+        "wholesale": 10001,
+        "retail": 10001,
+        "export": 4740,
+        "terminal": 2249
+      },
+      "2026-09": {
+        "wholesale": 11646,
+        "retail": 11675,
+        "export": 6700,
+        "terminal": 2468
+      },
+      "2026-10": {
+        "wholesale": 11408,
+        "retail": 11001,
+        "export": 6124,
+        "terminal": 2145
+      },
+      "2026-11": {
+        "wholesale": 10879,
+        "retail": 9133,
+        "export": 6767,
+        "terminal": null
+      }
+    },
+    "sources": {
+      "wholesale": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?type=2&brandIds=20706,20074&masterId=18",
+        "checked": "2026-12-09"
+      },
+      "retail": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?type=2&brandIds=20706,20074&masterId=18",
+        "checked": "2026-12-09"
+      },
+      "export": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?type=2&brandIds=20706,20074&masterId=18",
+        "checked": "2026-12-09"
+      },
+      "terminal": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?type=2&brandIds=20706,20074&masterId=18",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "MAZDA EZ-6": {
+    "rows": {
+      "2026-01": {
+        "wholesale": 1202,
+        "retail": 1305,
+        "export": 1187,
+        "terminal": 88
+      },
+      "2026-02": {
+        "wholesale": 650,
+        "retail": 703,
+        "export": 644,
+        "terminal": 67
+      },
+      "2026-03": {
+        "wholesale": 1188,
+        "retail": 1287,
+        "export": 1169,
+        "terminal": 88
+      },
+      "2026-04": {
+        "wholesale": 2041,
+        "retail": 2038,
+        "export": 1909,
+        "terminal": 106
+      },
+      "2026-05": {
+        "wholesale": 1694,
+        "retail": 1833,
+        "export": 1621,
+        "terminal": 223
+      },
+      "2026-06": {
+        "wholesale": 897,
+        "retail": 1033,
+        "export": 884,
+        "terminal": 147
+      },
+      "2026-07": {
+        "wholesale": 2469,
+        "retail": 2586,
+        "export": 2457,
+        "terminal": 90
+      },
+      "2026-08": {
+        "wholesale": 1130,
+        "retail": 1191,
+        "export": 1121,
+        "terminal": 70
+      },
+      "2026-09": {
+        "wholesale": 2532,
+        "retail": 2706,
+        "export": 2500,
+        "terminal": 98
+      },
+      "2026-10": {
+        "wholesale": 2525,
+        "retail": 2454,
+        "export": 2269,
+        "terminal": 42
+      },
+      "2026-11": {
+        "wholesale": 3094,
+        "retail": 2090,
+        "export": 2630,
+        "terminal": null
+      }
+    },
+    "sources": {
+      "wholesale": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=10841&type=1",
+        "checked": "2026-12-09"
+      },
+      "retail": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=10841&type=1",
+        "checked": "2026-12-09"
+      },
+      "export": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=10841&type=1",
+        "checked": "2026-12-09"
+      },
+      "terminal": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=10841&type=1",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "MAZDA EZ-60": {
+    "rows": {
+      "2026-01": {
+        "wholesale": 2579,
+        "retail": 2976,
+        "export": 2204,
+        "terminal": 523
+      },
+      "2026-02": {
+        "wholesale": 1318,
+        "retail": 1524,
+        "export": 1098,
+        "terminal": 449
+      },
+      "2026-03": {
+        "wholesale": 2130,
+        "retail": 2379,
+        "export": 1772,
+        "terminal": 621
+      },
+      "2026-04": {
+        "wholesale": 2693,
+        "retail": 2644,
+        "export": 1706,
+        "terminal": 777
+      },
+      "2026-05": {
+        "wholesale": 2287,
+        "retail": 2337,
+        "export": 1408,
+        "terminal": 737
+      },
+      "2026-06": {
+        "wholesale": 3271,
+        "retail": 2916,
+        "export": 1796,
+        "terminal": 660
+      },
+      "2026-07": {
+        "wholesale": 2665,
+        "retail": 2929,
+        "export": 1865,
+        "terminal": 597
+      },
+      "2026-08": {
+        "wholesale": 4349,
+        "retail": 4532,
+        "export": 3619,
+        "terminal": 479
+      },
+      "2026-09": {
+        "wholesale": 4732,
+        "retail": 5103,
+        "export": 4200,
+        "terminal": 540
+      },
+      "2026-10": {
+        "wholesale": 5570,
+        "retail": 5155,
+        "export": 3855,
+        "terminal": 574
+      },
+      "2026-11": {
+        "wholesale": 5596,
+        "retail": 4503,
+        "export": 4137,
+        "terminal": null
+      }
+    },
+    "sources": {
+      "wholesale": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=11504&type=1",
+        "checked": "2026-12-09"
+      },
+      "retail": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=11504&type=1",
+        "checked": "2026-12-09"
+      },
+      "export": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=11504&type=1",
+        "checked": "2026-12-09"
+      },
+      "terminal": {
+        "url": "https://car.yiche.com/paihangbang/salesdetail/?serialId=11504&type=1",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "セダン": {
+    "rows": {
+      "2026-01": {
+        "export": 165146
+      },
+      "2026-02": {
+        "export": 133384
+      },
+      "2026-03": {
+        "export": 150372
+      },
+      "2026-04": {
+        "export": 177034
+      },
+      "2026-05": {
+        "export": 168939
+      },
+      "2026-06": {
+        "export": 199355
+      },
+      "2026-07": {
+        "export": 207894
+      },
+      "2026-08": {
+        "export": 198446
+      },
+      "2026-09": {
+        "export": 236147
+      },
+      "2026-10": {
+        "export": 223255
+      },
+      "2026-11": {
+        "export": 204121
+      }
+    },
+    "sources": {
+      "export": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=4&carLevel=1",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "SUV": {
+    "rows": {
+      "2026-01": {
+        "export": 399658
+      },
+      "2026-02": {
+        "export": 407670
+      },
+      "2026-03": {
+        "export": 513118
+      },
+      "2026-04": {
+        "export": 569195
+      },
+      "2026-05": {
+        "export": 592973
+      },
+      "2026-06": {
+        "export": 640073
+      },
+      "2026-07": {
+        "export": 675306
+      },
+      "2026-08": {
+        "export": 660966
+      },
+      "2026-09": {
+        "export": 649321
+      },
+      "2026-10": {
+        "export": 675626
+      },
+      "2026-11": {
+        "export": 648542
+      }
+    },
+    "sources": {
+      "export": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=4&carLevel=2",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "MPV": {
+    "rows": {
+      "2026-01": {
+        "export": 5889
+      },
+      "2026-02": {
+        "export": 7983
+      },
+      "2026-03": {
+        "export": 14421
+      },
+      "2026-04": {
+        "export": 13409
+      },
+      "2026-05": {
+        "export": 13668
+      },
+      "2026-06": {
+        "export": 15151
+      },
+      "2026-07": {
+        "export": 13311
+      },
+      "2026-08": {
+        "export": 9027
+      },
+      "2026-09": {
+        "export": 14812
+      },
+      "2026-10": {
+        "export": 12954
+      },
+      "2026-11": {
+        "export": 14230
+      }
+    },
+    "sources": {
+      "export": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=4&carLevel=3",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "NEV": {
+    "rows": {
+      "2026-01": {
+        "export": 280714
+      },
+      "2026-02": {
+        "export": 264303
+      },
+      "2026-03": {
+        "export": 334373
+      },
+      "2026-04": {
+        "export": 397844
+      },
+      "2026-05": {
+        "export": 417055
+      },
+      "2026-06": {
+        "export": 480817
+      },
+      "2026-07": {
+        "export": 519844
+      },
+      "2026-08": {
+        "export": 499579
+      },
+      "2026-09": {
+        "export": 544347
+      },
+      "2026-10": {
+        "export": 567089
+      },
+      "2026-11": {
+        "export": 536666
+      }
+    },
+    "sources": {
+      "export": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=4&carLevel=4",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "BEV": {
+    "rows": {
+      "2026-01": {
+        "export": 178538
+      },
+      "2026-02": {
+        "export": 149476
+      },
+      "2026-03": {
+        "export": 171193
+      },
+      "2026-04": {
+        "export": 219747
+      },
+      "2026-05": {
+        "export": 240880
+      },
+      "2026-06": {
+        "export": 279269
+      },
+      "2026-07": {
+        "export": 307548
+      },
+      "2026-08": {
+        "export": 315753
+      },
+      "2026-09": {
+        "export": 326197
+      },
+      "2026-10": {
+        "export": 350218
+      },
+      "2026-11": {
+        "export": 314842
+      }
+    },
+    "sources": {
+      "export": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=4&carLevel=5",
+        "checked": "2026-12-09"
+      }
+    }
+  },
+  "PHEV": {
+    "rows": {
+      "2026-01": {
+        "export": 90126
+      },
+      "2026-02": {
+        "export": 99748
+      },
+      "2026-03": {
+        "export": 140430
+      },
+      "2026-04": {
+        "export": 156678
+      },
+      "2026-05": {
+        "export": 150105
+      },
+      "2026-06": {
+        "export": 175421
+      },
+      "2026-07": {
+        "export": 177593
+      },
+      "2026-08": {
+        "export": 155804
+      },
+      "2026-09": {
+        "export": 178374
+      },
+      "2026-10": {
+        "export": 182329
+      },
+      "2026-11": {
+        "export": 182551
+      }
+    },
+    "sources": {
+      "export": {
+        "url": "https://car.yiche.com/salesrank/zongsales/?saleType=4&carLevel=6",
+        "checked": "2026-12-09"
+      }
+    }
+  }
+}

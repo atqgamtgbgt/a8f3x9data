@@ -1,0 +1,631 @@
+{
+  "2026-10 8–12万元・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=2",
+    "rows": [
+      {
+        "name": "星愿",
+        "units": 50190,
+        "autohome": {
+          "units": 50190,
+          "rank": 1
+        }
+      },
+      {
+        "name": "元UP",
+        "units": 28514,
+        "autohome": {
+          "units": 28514,
+          "rank": 2
+        }
+      },
+      {
+        "name": "零跑A10",
+        "units": 27247,
+        "autohome": {
+          "units": 27247,
+          "rank": 3
+        }
+      },
+      {
+        "name": "长安启源Q05",
+        "units": 20022,
+        "autohome": {
+          "units": 20022,
+          "rank": 6
+        }
+      },
+      {
+        "name": "海狮05",
+        "units": 18314,
+        "autohome": null
+      },
+      {
+        "name": "海豚",
+        "units": 17160,
+        "autohome": {
+          "units": 17160,
+          "rank": 9
+        }
+      },
+      {
+        "name": "博越L",
+        "units": 15547,
+        "autohome": {
+          "units": 15547,
+          "rank": 15
+        }
+      },
+      {
+        "name": "MG4",
+        "units": 15503,
+        "autohome": {
+          "units": 15503,
+          "rank": 16
+        }
+      },
+      {
+        "name": "AION i60",
+        "units": 14158,
+        "autohome": {
+          "units": 14158,
+          "rank": 19
+        }
+      },
+      {
+        "name": "奇瑞QQ3EV",
+        "units": 14041,
+        "autohome": null
+      }
+    ],
+    "archive": "2026-10"
+  },
+  "2026-10 5万元以下・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=0",
+    "rows": [
+      {
+        "name": "宏光MINIEV",
+        "units": 24518,
+        "autohome": {
+          "units": 24518,
+          "rank": 4
+        }
+      },
+      {
+        "name": "奔腾小马",
+        "units": 17887,
+        "autohome": {
+          "units": 17887,
+          "rank": 7
+        }
+      },
+      {
+        "name": "长安Lumin",
+        "units": 5224,
+        "autohome": null
+      },
+      {
+        "name": "熊猫",
+        "units": 4501,
+        "autohome": null
+      },
+      {
+        "name": "五菱之光新能源",
+        "units": 1685,
+        "autohome": null
+      },
+      {
+        "name": "拾月",
+        "units": 1383,
+        "autohome": null
+      },
+      {
+        "name": "五菱宏光V",
+        "units": 860,
+        "autohome": null
+      },
+      {
+        "name": "易至EV2",
+        "units": 528,
+        "autohome": null
+      },
+      {
+        "name": "五菱之光",
+        "units": 519,
+        "autohome": null
+      },
+      {
+        "name": "埃尚",
+        "units": 370,
+        "autohome": null
+      }
+    ],
+    "archive": "2026-10"
+  },
+  "2026-10 5–8万元・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=1",
+    "rows": [
+      {
+        "name": "星愿",
+        "units": 50190,
+        "autohome": {
+          "units": 50190,
+          "rank": 1
+        }
+      },
+      {
+        "name": "元UP",
+        "units": 28514,
+        "autohome": {
+          "units": 28514,
+          "rank": 2
+        }
+      },
+      {
+        "name": "零跑A10",
+        "units": 27247,
+        "autohome": {
+          "units": 27247,
+          "rank": 3
+        }
+      },
+      {
+        "name": "宏光MINIEV",
+        "units": 24518,
+        "autohome": {
+          "units": 24518,
+          "rank": 4
+        }
+      },
+      {
+        "name": "长安启源Q05",
+        "units": 20022,
+        "autohome": {
+          "units": 20022,
+          "rank": 6
+        }
+      },
+      {
+        "name": "奔腾小马",
+        "units": 17887,
+        "autohome": {
+          "units": 17887,
+          "rank": 7
+        }
+      },
+      {
+        "name": "MG4",
+        "units": 15503,
+        "autohome": {
+          "units": 15503,
+          "rank": 16
+        }
+      },
+      {
+        "name": "缤果Pro",
+        "units": 15331,
+        "autohome": {
+          "units": 15331,
+          "rank": 17
+        }
+      },
+      {
+        "name": "奇瑞QQ3EV",
+        "units": 14041,
+        "autohome": null
+      },
+      {
+        "name": "朗逸",
+        "units": 13891,
+        "autohome": {
+          "units": 13891,
+          "rank": 22
+        }
+      }
+    ],
+    "archive": "2026-10"
+  },
+  "2026-10 12–18万元・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=3",
+    "rows": [
+      {
+        "name": "元UP",
+        "units": 28514,
+        "autohome": {
+          "units": 28514,
+          "rank": 2
+        }
+      },
+      {
+        "name": "钛7",
+        "units": 23663,
+        "autohome": {
+          "units": 23663,
+          "rank": 5
+        }
+      },
+      {
+        "name": "海狮05",
+        "units": 18314,
+        "autohome": null
+      },
+      {
+        "name": "RAV4荣放",
+        "units": 17750,
+        "autohome": {
+          "units": 17750,
+          "rank": 8
+        }
+      },
+      {
+        "name": "海豚",
+        "units": 17160,
+        "autohome": {
+          "units": 17160,
+          "rank": 9
+        }
+      },
+      {
+        "name": "海狮06",
+        "units": 16902,
+        "autohome": {
+          "units": 16902,
+          "rank": 10
+        }
+      },
+      {
+        "name": "宋Ultra",
+        "units": 16844,
+        "autohome": {
+          "units": 16844,
+          "rank": 11
+        }
+      },
+      {
+        "name": "小鹏MONA L03",
+        "units": 16563,
+        "autohome": {
+          "units": 16563,
+          "rank": 12
+        }
+      },
+      {
+        "name": "星越L",
+        "units": 16376,
+        "autohome": {
+          "units": 16376,
+          "rank": 13
+        }
+      },
+      {
+        "name": "卡罗拉锐放",
+        "units": 16190,
+        "autohome": {
+          "units": 16190,
+          "rank": 14
+        }
+      }
+    ],
+    "archive": "2026-10"
+  },
+  "2026-10 18–25万元・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=4",
+    "rows": [
+      {
+        "name": "钛7",
+        "units": 23663,
+        "autohome": {
+          "units": 23663,
+          "rank": 5
+        }
+      },
+      {
+        "name": "RAV4荣放",
+        "units": 17750,
+        "autohome": {
+          "units": 17750,
+          "rank": 8
+        }
+      },
+      {
+        "name": "海狮06",
+        "units": 16902,
+        "autohome": {
+          "units": 16902,
+          "rank": 10
+        }
+      },
+      {
+        "name": "小米澎程N70",
+        "units": 14545,
+        "autohome": {
+          "units": 14545,
+          "rank": 18
+        }
+      },
+      {
+        "name": "小米SU7",
+        "units": 12954,
+        "autohome": {
+          "units": 12954,
+          "rank": 24
+        }
+      },
+      {
+        "name": "凯美瑞",
+        "units": 12877,
+        "autohome": {
+          "units": 12877,
+          "rank": 25
+        }
+      },
+      {
+        "name": "途观L",
+        "units": 12483,
+        "autohome": {
+          "units": 12483,
+          "rank": 28
+        }
+      },
+      {
+        "name": "大唐",
+        "units": 11658,
+        "autohome": {
+          "units": 11658,
+          "rank": 32
+        }
+      },
+      {
+        "name": "长城H10",
+        "units": 11006,
+        "autohome": {
+          "units": 11006,
+          "rank": 36
+        }
+      },
+      {
+        "name": "迈腾",
+        "units": 10780,
+        "autohome": {
+          "units": 10780,
+          "rank": 38
+        }
+      }
+    ],
+    "archive": "2026-10"
+  },
+  "2026-10 25–40万元・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=5",
+    "rows": [
+      {
+        "name": "小米SU7",
+        "units": 12954,
+        "autohome": {
+          "units": 12954,
+          "rank": 24
+        }
+      },
+      {
+        "name": "凯美瑞",
+        "units": 12877,
+        "autohome": {
+          "units": 12877,
+          "rank": 25
+        }
+      },
+      {
+        "name": "小米澎程N90",
+        "units": 12587,
+        "autohome": {
+          "units": 12587,
+          "rank": 27
+        }
+      },
+      {
+        "name": "途观L",
+        "units": 12483,
+        "autohome": {
+          "units": 12483,
+          "rank": 28
+        }
+      },
+      {
+        "name": "大唐",
+        "units": 11658,
+        "autohome": {
+          "units": 11658,
+          "rank": 32
+        }
+      },
+      {
+        "name": "宝马3系",
+        "units": 11034,
+        "autohome": {
+          "units": 11034,
+          "rank": 35
+        }
+      },
+      {
+        "name": "帕萨特",
+        "units": 10573,
+        "autohome": {
+          "units": 10573,
+          "rank": 39
+        }
+      },
+      {
+        "name": "探岳",
+        "units": 10511,
+        "autohome": {
+          "units": 10511,
+          "rank": 40
+        }
+      },
+      {
+        "name": "小米YU7",
+        "units": 10037,
+        "autohome": {
+          "units": 10037,
+          "rank": 44
+        }
+      },
+      {
+        "name": "问界M6",
+        "units": 9130,
+        "autohome": {
+          "units": 9130,
+          "rank": 53
+        }
+      }
+    ],
+    "archive": "2026-10"
+  },
+  "2026-10 40–80万元・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=6",
+    "rows": [
+      {
+        "name": "蔚来ES8",
+        "units": 8735,
+        "autohome": {
+          "units": 8735,
+          "rank": 58
+        }
+      },
+      {
+        "name": "问界M9",
+        "units": 8705,
+        "autohome": {
+          "units": 8705,
+          "rank": 60
+        }
+      },
+      {
+        "name": "奔驰E级",
+        "units": 7960,
+        "autohome": {
+          "units": 7960,
+          "rank": 64
+        }
+      },
+      {
+        "name": "奔驰GLC",
+        "units": 7696,
+        "autohome": {
+          "units": 7696,
+          "rank": 68
+        }
+      },
+      {
+        "name": "蔚来ES9",
+        "units": 6690,
+        "autohome": {
+          "units": 6690,
+          "rank": 79
+        }
+      },
+      {
+        "name": "宝马5系",
+        "units": 6448,
+        "autohome": {
+          "units": 6448,
+          "rank": 82
+        }
+      },
+      {
+        "name": "奥迪A6L",
+        "units": 6420,
+        "autohome": {
+          "units": 6420,
+          "rank": 83
+        }
+      },
+      {
+        "name": "岚图梦想家",
+        "units": 5177,
+        "autohome": null
+      },
+      {
+        "name": "宝马X5",
+        "units": 4394,
+        "autohome": null
+      },
+      {
+        "name": "极氪9X",
+        "units": 4356,
+        "autohome": null
+      }
+    ],
+    "archive": "2026-10"
+  },
+  "2026-10 80万元以上・単月": {
+    "month": "2026-10",
+    "checked": "2026-12-09",
+    "url": "https://car.yiche.com/newcar/salesrank/?date=2026-10-01&priceRange=7",
+    "rows": [
+      {
+        "name": "极氪009",
+        "units": 1165,
+        "autohome": null
+      },
+      {
+        "name": "尊界V800",
+        "units": 605,
+        "autohome": null
+      },
+      {
+        "name": "尊界S800",
+        "units": 261,
+        "autohome": null
+      },
+      {
+        "name": "仰望U8L",
+        "units": 111,
+        "autohome": null
+      },
+      {
+        "name": "仰望U7",
+        "units": 97,
+        "autohome": null
+      },
+      {
+        "name": "蔚来ET9",
+        "units": 74,
+        "autohome": null
+      },
+      {
+        "name": "沃尔沃EM90",
+        "units": 43,
+        "autohome": null
+      },
+      {
+        "name": "仰望U8",
+        "units": 42,
+        "autohome": null
+      },
+      {
+        "name": "沃尔沃EX90",
+        "units": 10,
+        "autohome": null
+      },
+      {
+        "name": "仰望U9",
+        "units": 6,
+        "autohome": null
+      }
+    ],
+    "archive": "2026-10"
+  }
+}

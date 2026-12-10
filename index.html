@@ -676,6 +676,38 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
 
     var _isShowingHover = false;
 
+    // ★ 線グラフでも凡例ホバーで縦軸をその系列に合わせるグラフ（グラフの要素に data-hover-scale="1" を付ける）。
+    //   卸売・小売・輸出・終端のように桁の違う線が並ぶと、少ない系列（輸出など）が底に張り付いて動きが見えないため。
+    //   付いていないグラフは従来どおり（線の系列では軸を変えない）。
+    function _wantsLineScale() {
+      var d = instance.getDom && instance.getDom();
+      return !!(d && d.getAttribute && d.getAttribute('data-hover-scale') === '1');
+    }
+    // 表示中の範囲（下のスライダーで期間を絞っていればその範囲）のデータの添字 [最初, 最後]
+    function _visibleRange(len) {
+      var lo = 0, hi = Math.max(0, len - 1);
+      try {
+        var dz = instance.getModel().getComponent('dataZoom', 0);
+        var ax = dz && dz.getFirstTargetAxisModel && dz.getFirstTargetAxisModel();
+        if (ax && ax.mainType === 'xAxis' && ax.get('type') === 'category') {
+          var vr = dz.getValueRange();
+          if (vr && isFinite(vr[0]) && isFinite(vr[1])) {
+            lo = Math.max(lo, Math.floor(vr[0]));
+            hi = Math.min(hi, Math.ceil(vr[1]));
+          }
+        }
+      } catch (e) {}
+      return [lo, hi];
+    }
+    // 軸の上限に使う切りのよい数（1・1.2・1.5・2・2.5・3・4・5・6・8 × 10のべき乗）
+    function _niceCeil(v) {
+      if (!(v > 0)) return v;
+      var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+      var steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+      for (var i = 0; i < steps.length; i++) if (steps[i] * p >= v * (1 - 1e-9)) return +(steps[i] * p).toPrecision(12);
+      return 10 * p;
+    }
+
     function resetHoverLabels() {
       if (!_isShowingHover) return;
       if (!_lastOption) return;
@@ -833,6 +865,14 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
       };
     }
 
+    // 凡例の代わりにグラフの外の部品（メーカー比較の色チップなど）から、凡例ホバーと同じ強調を出し入れする。
+    //   instance.__hoverFocus('系列名') で強調、instance.__hoverFocus(null) で元に戻す。
+    instance.__hoverFocus = function(name) {
+      if (name == null) { resetHoverLabels(); return; }
+      _isShowingHover = true;
+      showHoverLabels(name);
+    };
+
     // 単位を axis オブジェクトから判定
     function detectUnit(axisObj, isPercent) {
       if (isPercent) return '%';
@@ -891,21 +931,34 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
       var hovSeries = seriesArr.find(function(s) { return s.name === hoveredName; });
       var isHovLine = hovSeries && (hovSeries.type === 'line' || hovSeries.type === 'scatter');
       var hovUnit = hovSeries ? getUnitForSeries(hovSeries) : '';
+      // data-hover-scale="1" のグラフは、積み上げでない線でも軸をホバー中の系列（表示中の期間）に合わせる
+      var scaleLine = !!(isHovLine && !hovSeries.stack && !isHorizontal && _wantsLineScale());
+      var vis = scaleLine ? _visibleRange((hovSeries.data || []).length) : null;
 
-      // ホバー中のbar系列のdataMaxからniceMaxを算出（line系列ホバー時は軸上書きしない）
-      var dataMax = 0;
+      // ホバー中のbar系列のdataMaxからniceMaxを算出（line系列ホバー時は軸上書きしない。scaleLine のグラフは除く）
+      var dataMax = 0, dataMin = 0;
       if (!isHovLine) {
         ((hovSeries && hovSeries.data) || []).forEach(function(v) {
           var n = (v != null && typeof v === 'object') ? (v.value || 0) : (v || 0);
           if (n > dataMax) dataMax = n;
         });
+      } else if (scaleLine) {
+        var _hd = hovSeries.data || [];
+        for (var _vi = vis[0]; _vi <= vis[1]; _vi++) {
+          var _v = _hd[_vi];
+          var _n = (_v != null && typeof _v === 'object') ? _v.value : _v;
+          if (_n == null || _n === '-' || !isFinite(_n)) continue;
+          _n = +_n;
+          if (_n > dataMax) dataMax = _n;
+          if (_n < dataMin) dataMin = _n;
+        }
       }
       var hovAxisIdx = hovSeries ? (hovSeries.yAxisIndex || 0) : 0;
       var hovAxis = isHorizontal ? xAxisArr[hovSeries ? (hovSeries.xAxisIndex||0) : 0] : yAxisArr[hovAxisIdx];
       var hovFmt = (hovAxis && hovAxis.axisLabel && hovAxis.axisLabel.formatter)
         ? hovAxis.axisLabel.formatter.toString() : '';
       var hovIsPercent = hovFmt.indexOf('%') >= 0 || (hovAxis && hovAxis.max === 100);
-      var niceMax = null;
+      var niceMax = null, niceMin = null;
       if (!isHovLine) {
         if (dataMax > 0) {
           // 単一系列ホバー時はその系列のデータ範囲に合わせて自動スケール
@@ -915,6 +968,11 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
         } else if (hovIsPercent) {
           niceMax = 100;
         }
+      } else if (scaleLine && (dataMax > 0 || dataMin < 0)) {
+        // 線：表示中の期間の最大（マイナスがあれば最小も）に合わせる。上は1割ほど余白を空けて切りのよい数に
+        niceMax = dataMax > 0 ? _niceCeil(dataMax * 1.1) : 0;
+        if (hovIsPercent && niceMax > 100 && dataMax <= 100) niceMax = 100;
+        if (dataMin < 0) niceMin = -_niceCeil(-dataMin * 1.1);
       }
 
       var labelPos = isHorizontal ? 'right' : 'top';
@@ -977,11 +1035,32 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
             return v !== 0 ? String(v) + u : '';
           }; })(sUnit, isDiv10000);
 
+          // scaleLine のグラフ：単位の無い台数は「1,234」「12.3万」、％は小数1桁で出す。
+          //   線は点（symbol）が無いとラベルも出ないので、ホバー中の線だけ小さな点を出す（離すと元に戻る）
+          var w0 = 0, w1 = (s.data || []).length - 1;
+          if (scaleLine && isLine) {
+            w0 = vis[0]; w1 = vis[1];
+            patched.showSymbol = true;
+            patched.showAllSymbol = true;   // 点が間引かれるとラベルも消えるので（スマホの狭い画面）
+            patched.symbolSize = 5;
+            patched.labelLayout = { hideOverlap: true };   // 隣どうしで重なるラベルは片方を隠す
+            fmtVal = (function(base, u) { return function(v) {
+              if (v == null || !isFinite(v)) return '';
+              if (u === '') return Math.abs(v) >= 10000 ? stripZero((v / 10000).toFixed(1)) + '万' : Math.round(v).toLocaleString('ja-JP');
+              if (u === '%') return (+v).toFixed(1) + '%';
+              return base(v);
+            }; })(fmtVal, sUnit);
+          }
+
           // ── ぎちぎち判定 ──
           var dataArr = s.data || [];
           var n = dataArr.length;
+          // scaleLine のグラフは表示中の期間の点の数で判定する
+          var nShown = scaleLine && isLine ? Math.max(1, w1 - w0 + 1) : n;
           // サンプルからラベル1個の推定幅(px)を算出
-          var sampleText = fmtVal(dataArr[0] != null && typeof dataArr[0] === 'object' ? dataArr[0].value : dataArr[0]);
+          var sampleText = scaleLine && isLine
+            ? fmtVal(Math.max(Math.abs(dataMax), Math.abs(dataMin)))
+            : fmtVal(dataArr[0] != null && typeof dataArr[0] === 'object' ? dataArr[0].value : dataArr[0]);
           var estCharW = Math.max(sampleText.length, 4) * 7 + 8; // 文字幅×係数 + 余白
           var gridL = 55, gridR = 20;
           if (opt.grid) {
@@ -990,7 +1069,7 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
             if (g.right != null) gridR = typeof g.right === 'number' ? g.right : 20;
           }
           var plotWidth = instance.getWidth() - gridL - gridR;
-          var totalLabelW = n * estCharW;
+          var totalLabelW = nShown * estCharW;
           // /10000軸のチャートでは常に全ラベル表示（ユーザー要望）
           var isCrowded = isDiv10000 ? false : (totalLabelW > plotWidth);
 
@@ -1017,29 +1096,49 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
               return v;
             });
             var maxVal = -Infinity, minVal = Infinity, maxIdx = 0, minIdx = 0;
-            nums.forEach(function(v, i) {
-              if (v > maxVal) { maxVal = v; maxIdx = i; }
-              if (v < minVal) { minVal = v; minIdx = i; }
-            });
             var pinnedSet = {};
-            pinnedSet[0] = true;         // first
-            pinnedSet[n - 1] = true;     // last
-            pinnedSet[maxIdx] = true;     // max
-            pinnedSet[minIdx] = true;     // min
+            var stepFrom = 0;
+            if (scaleLine && isLine) {
+              // 表示中の期間の中で、最初・最後・最大・最小（データの無い月は飛ばす）
+              var firstIdx = -1, lastIdx = -1;
+              for (var wi = w0; wi <= w1; wi++) {
+                var wv = nums[wi];
+                var raw = dataArr[wi];
+                if (raw == null || raw === '-' || (typeof raw === 'object' && raw.value == null)) continue;
+                if (firstIdx < 0) firstIdx = wi;
+                lastIdx = wi;
+                if (wv > maxVal) { maxVal = wv; maxIdx = wi; }
+                if (wv < minVal) { minVal = wv; minIdx = wi; }
+              }
+              if (firstIdx >= 0) {
+                pinnedSet[firstIdx] = true; pinnedSet[lastIdx] = true;
+                pinnedSet[maxIdx] = true; pinnedSet[minIdx] = true;
+              }
+              stepFrom = w0;
+            } else {
+              nums.forEach(function(v, i) {
+                if (v > maxVal) { maxVal = v; maxIdx = i; }
+                if (v < minVal) { minVal = v; minIdx = i; }
+              });
+              pinnedSet[0] = true;         // first
+              pinnedSet[n - 1] = true;     // last
+              pinnedSet[maxIdx] = true;     // max
+              pinnedSet[minIdx] = true;     // min
+            }
 
             patched.label = {
               show: true,
               position: isLine ? 'top' : labelPos,
-              formatter: (function(fmt, ps, st) { return function(p) {
+              formatter: (function(fmt, ps, st, from) { return function(p) {
                 var v = (p.value != null && typeof p.value === 'object') ? p.value.value : p.value;
                 if (v == null || v === 0) return '';
                 var text = fmt(v);
                 if (!text) return '';
                 var isPinned = ps[p.dataIndex];
-                var isStep = (p.dataIndex % st === 0);
+                var isStep = ((p.dataIndex - from) % st === 0);
                 if (!isPinned && !isStep) return '';
                 return isPinned ? '{bold|' + text + '}' : '{sub|' + text + '}';
-              }; })(fmtVal, pinnedSet, step),
+              }; })(fmtVal, pinnedSet, step, stepFrom),
               rich: {
                 bold: { fontSize: 11, fontWeight: 'bold', color: 'inherit' },
                 sub:  { fontSize: 9,  fontWeight: 'normal', color: '#888' }
@@ -1057,17 +1156,19 @@ window.CAR_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=
       var mergeOpt = { series: patchSeries };
 
       // 軸max上書き：二軸配列を保持したまま、ホバー系列の軸のみ調整
-      // line系列ホバー時は軸上書きしない
-      if (niceMax && !isHovLine) {
+      // line系列ホバー時は軸上書きしない（data-hover-scale="1" のグラフの線は上書きする。マイナスがあれば min も）
+      if ((niceMax && !isHovLine) || (scaleLine && niceMax != null)) {
+        var _range = { max: niceMax };
+        if (scaleLine && niceMin != null) _range.min = niceMin;
         if (isHorizontal) {
           var newXArr = xAxisArr.map(function(a, i) {
             return (i === (hovSeries ? (hovSeries.xAxisIndex||0) : 0))
-              ? Object.assign({}, a, { max: niceMax }) : a;
+              ? Object.assign({}, a, _range) : a;
           });
           mergeOpt.xAxis = newXArr;
         } else {
           var newYArr = yAxisArr.map(function(a, i) {
-            return (i === hovAxisIdx) ? Object.assign({}, a, { max: niceMax }) : a;
+            return (i === hovAxisIdx) ? Object.assign({}, a, _range) : a;
           });
           mergeOpt.yAxis = newYArr;
         }
@@ -2917,6 +3018,8 @@ img.car-thumb {
 .ms-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .12rem .2rem .12rem .55rem; border: 1px solid #e5e7eb; border-radius: 999px; font-size: .78rem; background: #fff; color: #374151; }
 .ms-chip button { border: 0; background: none; color: #9ca3af; font-size: 1rem; line-height: 1; padding: 0 .25rem; cursor: pointer; }
 .ms-chip button:hover { color: #b42318; }
+.ms-chip[data-name] { cursor: default; transition: border-color .15s, box-shadow .15s; }
+.ms-chip.is-focus { border-color: #9ca3af; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
 .ms-market { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
 .ms-foot { font-size: .74rem; color: #888; margin: .9rem .2rem 0; line-height: 1.6; }
 .ms-tt { display: flex; justify-content: space-between; gap: 14px; min-width: 160px; }
@@ -4161,7 +4264,7 @@ body.tray-open { padding-bottom: 105px; }
                   </section>
                   <section class="chart-card ms-chart" id="msMarketCard">
                     <div class="chart-title">全国の月次台数（易車の总销量）</div>
-                    <div class="chart-subtitle">易車の総銷量（万台単位で掲載）。終端は1か月遅れ。</div>
+                    <div class="chart-subtitle">易車の総銷量（万台単位で掲載）。終端は1か月遅れ。凡例にマウスを乗せると（スマホはタップ）その指標を強調し、縦軸をその指標に合わせます。</div>
                     <div id="ec-ms-market" class="echart-box ms-box"></div>
                     <details class="ms-details"><summary>数値の表で見る</summary><div id="msMarketTable"></div></details>
                   </section>

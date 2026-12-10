@@ -237,9 +237,22 @@
   function chart(id) {
     const el = $(id);
     if (!el || !window.echarts) return null;
+    // 凡例（比較はチップ）にマウスを乗せたとき、線グラフでも縦軸をその系列に合わせる（index.html の凡例ホバーの仕組み）。
+    // 輸出のように少ない系列や台数の少ないメーカーが、底に張り付かずに読めるようにするため
+    el.setAttribute('data-hover-scale', '1');
     let c = echarts.getInstanceByDom(el);
     if (!c) { c = echarts.init(el); S.charts[id] = c; }
     return c;
+  }
+  // 比較のチップ（このグラフの凡例）にマウスを乗せると、その社の線を強調して縦軸を合わせる。
+  // スマホはチップをタップで強調、もう一度タップかグラフの外をタップで元に戻る
+  let chipFocus = null;
+  function focusCompare(name) {
+    const c = S.charts['ec-ms-compare'];
+    if (!c || !c.__hoverFocus) return;
+    chipFocus = name;
+    c.__hoverFocus(name);
+    document.querySelectorAll('#msChips .ms-chip').forEach(ch => ch.classList.toggle('is-focus', name != null && ch.dataset.name === name));
   }
   const axisCommon = {
     axisLine: { lineStyle: { color: AXIS } }, axisTick: { show: false },
@@ -303,7 +316,8 @@
       }, true);
     }
     $('msDetailChartSub').textContent =
-      `${label(m)}の${METRICS.filter(({ k }) => m[k].some(v => v != null)).map(x => x.label).join('・')}（台/月）。下のバーで期間を動かせます（初期表示は直近3年）。`;
+      `${label(m)}の${METRICS.filter(({ k }) => m[k].some(v => v != null)).map(x => x.label).join('・')}（台/月）。下のバーで期間を動かせます（初期表示は直近3年）。` +
+      '凡例にマウスを乗せると（スマホはタップ）その指標を強調し、縦軸をその指標に合わせます。';
     // 表
     const rows = S.months.slice(firstIdx).map((mo, j) => ({ mo, i: firstIdx + j })).reverse().slice(0, 36);
     $('msDetailTable').innerHTML = `<table class="ms-table ms-mini"><thead><tr><th>月</th>${METRICS.map(x => `<th>${x.label}</th>`).join('')}<th>輸出比率</th></tr></thead><tbody>` +
@@ -381,10 +395,11 @@
   }
   function renderCompare() {
     const k = S.metric, mt = MET[k];
+    chipFocus = null;   // 描き直すと強調は消える
     $('msCompareTitle').textContent = `メーカー比較（${mt.label}）`;
     $('msChips').innerHTML = S.compare.map(id => {
       const m = S.byId[id];
-      return m ? `<span class="ms-chip"><i class="ms-dot" style="background:${S.slotOf[id]}"></i>${esc(label(m))}` +
+      return m ? `<span class="ms-chip" data-name="${esc(label(m))}"><i class="ms-dot" style="background:${S.slotOf[id]}"></i>${esc(label(m))}` +
         `<button type="button" data-act="uncmp" data-id="${esc(id)}" aria-label="${esc(label(m))}を比較から外す">×</button></span>` : '';
     }).join('') + (S.compare.length ? '' : '<span class="ms-note">表のチェックで比べたいメーカーを選んでください（最大8社）。</span>');
     document.querySelectorAll('#msCompareMode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
@@ -427,7 +442,7 @@
       units: `${mt.label}の台数（台/月）。`,
       share: `${mt.label}のシェア。分母は全国の台数（易車の总销量）と各社合計の大きい方。`,
       yoy: `${mt.label}の前年同月比。前年の台数が無い月は空白。`,
-    }[S.mode] + '初期表示は直近3年。';
+    }[S.mode] + '初期表示は直近3年。色のチップにマウスを乗せると（スマホはタップ）その社を強調し、縦軸をその社に合わせます。';
   }
 
   // ---------- 市場全体 ----------
@@ -587,6 +602,30 @@
       renderDetail();
       renderCompare();
     });
+    // 比較のチップ：PCはマウスを乗せている間だけ、スマホはタップで強調（focusCompare）
+    const chips = $('msChips');
+    const noHover = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+    if (!noHover) {
+      chips.addEventListener('mouseover', e => {
+        const ch = e.target.closest && e.target.closest('.ms-chip[data-name]');
+        if (ch && ch.dataset.name !== chipFocus) focusCompare(ch.dataset.name);
+      });
+      chips.addEventListener('mouseout', e => {
+        const to = e.relatedTarget;
+        if (chipFocus != null && !(to && to.closest && to.closest('.ms-chip[data-name]'))) focusCompare(null);
+      });
+    } else {
+      chips.addEventListener('click', e => {
+        if (!e.target.closest || e.target.closest('[data-act="uncmp"]')) return;   // × は比較から外す
+        const ch = e.target.closest('.ms-chip[data-name]');
+        if (ch) focusCompare(ch.dataset.name === chipFocus ? null : ch.dataset.name);
+      });
+      document.addEventListener('click', e => {
+        if (chipFocus == null || !e.target.closest) return;
+        if (e.target.closest('#msChips') || e.target.closest('#ec-ms-compare')) return;
+        focusCompare(null);
+      });
+    }
     window.addEventListener('resize', (window.__rafThrottle || (f => f))(() => {
       Object.values(S.charts).forEach(c => (window.__ecResize ? window.__ecResize(c) : c.resize()));
     }));

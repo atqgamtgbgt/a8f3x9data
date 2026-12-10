@@ -2831,6 +2831,126 @@ img.car-thumb {
   .rank-month .form-select { flex: 1; min-width: 0; }
 }
 
+/* ===== メーカー販売ランキング（易車：js/maker-stats.js） ===== */
+.ms-root { padding-top: .75rem; }
+.ms-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .25rem 1rem; margin-bottom: .6rem; }
+.ms-title { font-size: 1.08rem; font-weight: 700; color: #191919; margin: 0 0 .15rem; }
+.ms-lead { font-size: .8rem; color: #666; margin: 0; }
+.ms-source { font-size: .74rem; color: #888; text-align: right; line-height: 1.5; }
+.ms-status { padding: 1.5rem 1rem; text-align: center; color: #666; font-size: .9rem; }
+.ms-status.is-error { color: #b42318; }
+.ms-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .6rem .75rem; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; }
+.ms-seg { display: inline-flex; border: 1px solid #cfd6de; border-radius: 8px; overflow: hidden; background: #fff; }
+.ms-seg button { border: 0; background: #fff; color: #374151; padding: .3rem .8rem; font-size: .85rem; line-height: 1.4; cursor: pointer; }
+.ms-seg button + button { border-left: 1px solid #e5e7eb; }
+.ms-seg button:hover { background: #f1f5f9; }
+.ms-seg button[aria-pressed="true"] { background: #2563eb; color: #fff; font-weight: 600; }
+.ms-seg button:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+.ms-seg-sm button { padding: .2rem .6rem; font-size: .78rem; }
+.ms-field { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; color: #555; margin: 0; white-space: nowrap; }
+.ms-field .form-select { width: auto; min-width: 8.5rem; }
+.ms-search { flex: 1 1 12rem; max-width: 18rem; }
+.ms-metric-note { font-size: .78rem; color: #666; margin: .4rem .2rem .8rem; }
+.ms-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.ms-card { background: #fff; border: 1px solid #e9ecef; border-radius: 12px; padding: .9rem 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); min-width: 0; }
+.ms-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .75rem; margin-bottom: .4rem; }
+.ms-card-head h3 { font-size: .98rem; font-weight: 700; margin: 0; color: #191919; }
+.ms-card-head h3 span { font-weight: 400; color: #555; font-size: .85rem; margin-left: .25rem; }
+.ms-count { font-size: .75rem; color: #888; }
+.ms-table-wrap { overflow-x: auto; }
+.ms-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.ms-table th { font-weight: 600; color: #666; font-size: .74rem; white-space: nowrap; padding: .35rem .45rem; border-bottom: 1px solid #e7e7e7; background: #fff; text-align: left; }
+.ms-table td { padding: .42rem .4rem; border-bottom: 1px solid #f1f3f5; vertical-align: middle; }
+.ms-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ms-row { cursor: pointer; }
+.ms-row:hover { background: #f8fafc; }
+.ms-row.is-selected { background: #eef4ff; box-shadow: inset 3px 0 0 #2563eb; }
+.ms-rk { width: 3.2rem; font-weight: 700; color: #191919; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ms-rkchg { font-size: .66rem; font-weight: 600; margin-left: .3rem; }
+.ms-new { color: #2563eb; border: 1px solid #93b4f5; border-radius: 4px; padding: 0 3px; }
+.ms-name { min-width: 10rem; }
+.ms-maker { border: 0; background: none; padding: 0; font-weight: 600; color: #1f2937; text-align: left; cursor: pointer; line-height: 1.35; }
+.ms-maker:hover { color: #2563eb; text-decoration: underline; }
+.ms-tag { display: block; font-size: .7rem; color: #8b929c; line-height: 1.3; }
+.ms-share { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ms-sharebar { display: inline-block; width: 36px; height: 6px; background: #f1f3f5; border-radius: 3px; margin-right: .35rem; vertical-align: middle; overflow: hidden; }
+.ms-sharebar i { display: block; height: 100%; background: #257de0; border-radius: 3px; }
+.ms-delta { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .8rem; }
+.ms-up { color: #006c10; }
+.ms-down { color: #b42318; }
+.ms-d0 { color: #9ca3af; }
+.ms-spark { display: block; }
+.ms-cmp { text-align: center; }
+.ms-cmp-label { display: inline-flex; align-items: center; gap: 4px; margin: 0; cursor: pointer; padding: 4px; }
+.ms-cmp-label input { cursor: pointer; width: 16px; height: 16px; }
+.ms-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.ms-empty { text-align: center; color: #888; padding: 1.5rem !important; }
+.ms-more { padding-left: 0; margin-top: .2rem; }
+.ms-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.ms-detail-name { font-size: 1.15rem; font-weight: 700; margin: 0; color: #191919; }
+.ms-detail-sub { font-size: .78rem; color: #888; }
+.ms-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .7rem 0 .25rem; }
+.ms-kpi { border: 1px solid #e9ecef; border-radius: 10px; padding: .5rem .7rem; min-width: 0; }
+.ms-kpi-label { display: flex; align-items: center; gap: .35rem; font-size: .78rem; color: #666; }
+.ms-kpi-label i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.ms-kpi-label span { margin-left: auto; color: #9ca3af; font-size: .72rem; }
+.ms-kpi-val { font-size: 1.3rem; font-weight: 700; color: #191919; line-height: 1.35; }
+.ms-kpi-val small { font-size: .72rem; font-weight: 400; color: #666; margin-left: 2px; }
+.ms-kpi-na { color: #9ca3af; }
+.ms-kpi-sub { font-size: .72rem; color: #666; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 0 .7rem; }
+.ms-kpi-sub span { white-space: nowrap; }
+.ms-chart { margin-top: 1rem; padding: 1rem 1rem .5rem; }
+.ms-detail .ms-chart { border: 0; box-shadow: none; padding: .75rem 0 0; margin-top: .25rem; border-top: 1px solid #f1f3f5; border-radius: 0; }
+.ms-box { height: 340px; }
+.ms-box-short { height: 250px; }
+.ms-details { margin: .25rem 0 .5rem; }
+.ms-details summary { font-size: .8rem; color: #2563eb; cursor: pointer; }
+.ms-details .ms-table { margin-top: .4rem; }
+.ms-mini { font-size: .76rem; }
+.ms-mini td, .ms-mini th { padding: .28rem .4rem; }
+.ms-th-group { text-align: center !important; }
+.ms-note { font-size: .74rem; color: #888; margin: .3rem 0 0; }
+.ms-models { margin-top: .75rem; border-top: 1px solid #f1f3f5; padding-top: .6rem; }
+.ms-h4 { font-size: .88rem; font-weight: 700; color: #191919; margin: 0 0 .35rem; }
+.ms-compare-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+.ms-chips { display: flex; flex-wrap: wrap; gap: .35rem; min-width: 0; }
+.ms-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .12rem .2rem .12rem .55rem; border: 1px solid #e5e7eb; border-radius: 999px; font-size: .78rem; background: #fff; color: #374151; }
+.ms-chip button { border: 0; background: none; color: #9ca3af; font-size: 1rem; line-height: 1; padding: 0 .25rem; cursor: pointer; }
+.ms-chip button:hover { color: #b42318; }
+.ms-market { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.ms-foot { font-size: .74rem; color: #888; margin: .9rem .2rem 0; line-height: 1.6; }
+.ms-tt { display: flex; justify-content: space-between; gap: 14px; min-width: 160px; }
+.ms-th-short { display: none; }
+@media (max-width: 991px) {
+  .ms-grid, .ms-market { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 576px) {
+  .ms-source { text-align: left; }
+  .ms-col-spark, .ms-col-mom, .ms-sharebar, .ms-cmp, .ms-th-cmp { display: none; }
+  .ms-table { font-size: .8rem; }
+  .ms-table td, .ms-table th { padding-left: .3rem; padding-right: .3rem; }
+  .ms-name { min-width: 7rem; }
+  .ms-rk { width: 2.4rem; }
+  .ms-card { padding: .7rem .5rem; }
+  .ms-rank .ms-card-head { padding: 0 .3rem; }
+  .ms-th-long { display: none; }
+  .ms-th-short { display: inline; }
+  .ms-search { max-width: none; }
+  .ms-box { height: 300px; }
+  .ms-chart { padding: .75rem .6rem .4rem; }
+}
+
+/* ===== 総合ランキングの価格帯（汽车之家の价格絞り込み） ===== */
+.rank-band { display: flex; align-items: center; gap: .3rem; }
+.rank-band label { margin: 0; white-space: nowrap; }
+.rank-band .form-select { width: auto; min-width: 9rem; }
+.equip-toggle.is-equip .rank-band { display: none; }
+.rank-note-band { background: #f0fdf4; color: #14532d; border: 1px solid #bbf7d0; }
+@media (max-width: 576px) {
+  .rank-band { width: 100%; }
+  .rank-band .form-select { flex: 1; min-width: 0; }
+}
+
 /* ===== メーカー名：ブランドページへのリンクと販売動向（📈） ===== */
 .car-table td a.maker-link,
 .car-table td a.maker-link:hover {
@@ -3760,9 +3880,7 @@ body.tray-open { padding-bottom: 105px; }
           <i class="fa-solid fa-ship me-1"></i>崔東樹ブログ
         </button>
       </li>
-      <li class="nav-item" role="presentation">
-        <button class="nav-link" id="yiche-tab" data-bs-toggle="tab" data-bs-target="#yiche-content" type="button" role="tab" aria-controls="yiche-content"><i class="fa-solid fa-chart-column me-1"></i>易車</button>
-      </li>
+      
     </ul>
 
     <!-- 大タブコンテンツ -->
@@ -3800,6 +3918,21 @@ body.tray-open { padding-bottom: 105px; }
           <div class="rank-month">
             <label class="text-muted small fw-semibold" for="rankMonth-autohome">対象月：</label>
             <select class="form-select form-select-sm" id="rankMonth-autohome" data-rank-month aria-label="ランキングの対象月" disabled><option value="">最新</option></select>
+          </div>
+          <div class="rank-band">
+            <label class="text-muted small fw-semibold" for="rankBand-autohome">価格帯：</label>
+            <select class="form-select form-select-sm" id="rankBand-autohome" data-rank-band aria-label="ランキングの価格帯（汽车之家の価格絞り込み）">
+              <option value="">全価格帯</option>
+              <option value="0_5">5万元以内</option>
+              <option value="5_10">5〜10万元</option>
+              <option value="10_15">10〜15万元</option>
+              <option value="15_20">15〜20万元</option>
+              <option value="20_25">20〜25万元</option>
+              <option value="25_35">25〜35万元</option>
+              <option value="35_50">35〜50万元</option>
+              <option value="50_100">50〜100万元</option>
+              <option value="100_9000">100万元以上</option>
+            </select>
           </div>
         </div>
         <div class="equip-embed" style="display:none">
@@ -3922,45 +4055,122 @@ body.tray-open { padding-bottom: 105px; }
 
           <!-- メーカー販売グラフ タブ -->
 
-          <div class="tab-pane fade" id="cnsuv-charts-content" role="tabpanel">
-            <!-- 引用元バー -->
-            <div class="text-end mt-2 mb-1" style="font-size:0.75rem;color:#aaa;">
-              <span id="cnsuvNotice" style="color:#c0392b;margin-right:8px;"></span>引用元：<span id="cnsuvCite"></span>
-            </div>
-            <div class="mt-3">
-              <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-3" style="background:#f8f9fa;border-radius:10px;border:1px solid #e9ecef;">
-                <span class="fw-semibold text-muted" style="font-size:0.85rem;">🗂 データ</span>
-                <select id="cnsuvSource" class="form-select form-select-sm" style="width:auto;">
-                  <option value="merged" selected>連結（cnsuv → Autohome）</option>
-                  <option value="autohome">Autohomeのみ（2026年3月〜）</option>
-                  <option value="cnsuv">cnsuvのみ（〜2026年3月）</option>
-                </select>
-                <span class="fw-semibold text-muted ms-2" style="font-size:0.85rem;">📅 期間</span>
-                <select id="cnsuvStartYear" class="form-select form-select-sm" style="width:auto;">
-                  <option value="2023">2023年</option><option value="2024">2024年</option><option value="2025">2025年</option>
-                </select>
-                <span class="text-muted">〜</span>
-                <select id="cnsuvEndYear" class="form-select form-select-sm" style="width:auto;">
-                  <option value="2023">2023年</option><option value="2024">2024年</option><option value="2025" selected>2025年</option><option value="2026">2026年</option>
-                </select>
-                <span class="fw-semibold text-muted ms-2" style="font-size:0.85rem;">🏭 メーカー</span>
-                <div id="cnsuvMakerCheckboxes" class="d-flex flex-wrap gap-1" style="max-width:700px;"></div>
-                <button id="cnsuvAllBtn" class="btn btn-outline-secondary btn-sm">全選択</button>
-                <button id="cnsuvNoneBtn" class="btn btn-outline-secondary btn-sm">全解除</button>
+          <div class="tab-pane fade" id="cnsuv-charts-content" role="tabpanel" data-print-title="メーカー販売ランキング">
+            <div class="ms-root" id="makerStats">
+              <div class="ms-head">
+                <div>
+                  <h2 class="ms-title">メーカー別の販売統計（卸売・小売・輸出・終端）</h2>
+                  <p class="ms-lead">易車の品牌销量榜に載っている全メーカーの月次（2018年〜）。表の行を押すとそのメーカーの推移、チェックで比較グラフに入ります。</p>
+                </div>
+                <div class="ms-source">出所：<a href="https://car.yiche.com/salesrank/brandsales/" target="_blank" rel="noopener">易車 品牌销量榜</a>（各メーカーの历史销量）<br><span id="msUpdated"></span></div>
               </div>
-              <ul class="nav nav-pills charts-pills mb-3" id="cnsuvChartPills" role="tablist">
-                <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#cnsuv-line" type="button">📈 月次推移（折れ線）</button></li>
-                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#cnsuv-bar" type="button">📊 積み上げ棒</button></li>
-                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#cnsuv-share" type="button">🥧 シェア推移</button></li>
-                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#cnsuv-rank" type="button">🏆 ランキング変動</button></li>
-                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#cnsuv-yoy" type="button">📉 前年比較</button></li>
-              </ul>
-              <div class="tab-content">
-                <div class="tab-pane fade show active" id="cnsuv-line"><div class="chart-card"><div class="chart-title">メーカー別月次販売台数推移</div><div class="chart-subtitle" id="cnsuvLineSub"></div><div id="ec-cnsuv-line" class="echart-box"></div></div></div>
-                <div class="tab-pane fade" id="cnsuv-bar"><div class="chart-card"><div class="chart-title">メーカー別月次販売台数（積み上げ棒）</div><div class="chart-subtitle" id="cnsuvBarSub"></div><div id="ec-cnsuv-bar" class="echart-box"></div></div></div>
-                <div class="tab-pane fade" id="cnsuv-share"><div class="chart-card"><div class="chart-title">メーカー別シェア推移（%）</div><div class="chart-subtitle" id="cnsuvShareSub"></div><div id="ec-cnsuv-share" class="echart-box"></div></div></div>
-                <div class="tab-pane fade" id="cnsuv-rank"><div class="chart-card"><div class="chart-title">メーカー別ランキング変動</div><div class="chart-subtitle" id="cnsuvRankSub">1位が最上位</div><div id="ec-cnsuv-rank" class="echart-box"></div></div></div>
-                <div class="tab-pane fade" id="cnsuv-yoy"><div class="chart-card"><div class="chart-title">前年同月比較（万台）</div><div class="chart-subtitle" id="cnsuvYoySub"></div><div id="ec-cnsuv-yoy" class="echart-box"></div></div></div>
+              <div class="ms-status" id="msStatus" role="status" hidden></div>
+              <div id="msBody" hidden>
+                <div class="ms-filters" role="group" aria-label="表示の条件（下の表とグラフすべてに効きます）">
+                  <div class="ms-seg" id="msMetric" role="group" aria-label="指標">
+                    <button type="button" data-metric="r" aria-pressed="true">小売</button>
+                    <button type="button" data-metric="w" aria-pressed="false">卸売</button>
+                    <button type="button" data-metric="e" aria-pressed="false">輸出</button>
+                    <button type="button" data-metric="t" aria-pressed="false">終端</button>
+                  </div>
+                  <label class="ms-field">対象月<select id="msMonth" class="form-select form-select-sm"></select></label>
+                  <div class="ms-seg" id="msPeriod" role="group" aria-label="集計">
+                    <button type="button" data-period="m" aria-pressed="true">単月</button>
+                    <button type="button" data-period="ytd" aria-pressed="false">年初来累計</button>
+                  </div>
+                  <label class="ms-field">区分<select id="msGroup" class="form-select form-select-sm">
+                    <option value="all">全メーカー</option>
+                    <option value="cn">中国系</option>
+                    <option value="foreign">中国系以外（合弁・外資・輸入）</option>
+                    <option value="jp">日系</option>
+                    <option value="de">ドイツ系</option>
+                    <option value="us">米国系</option>
+                    <option value="kr">韓国系</option>
+                    <option value="eu">欧州系（独以外）</option>
+                    <option value="jv">合弁のみ</option>
+                    <option value="import">輸入車</option>
+                  </select></label>
+                  <input id="msSearch" type="search" class="form-control form-control-sm ms-search" placeholder="メーカー名で探す（例：马自达・マツダ）" aria-label="メーカー名で探す">
+                </div>
+                <p class="ms-metric-note" id="msMetricNote"></p>
+
+                <div class="ms-grid">
+                  <section class="ms-card ms-rank" aria-labelledby="msRankHead">
+                    <div class="ms-card-head">
+                      <h3 id="msRankHead">ランキング <span id="msRankCaption"></span></h3>
+                      <span class="ms-count" id="msRankCount"></span>
+                    </div>
+                    <div class="ms-table-wrap">
+                      <table class="ms-table" id="msRankTable">
+                        <thead><tr>
+                          <th scope="col">順位</th><th scope="col">メーカー</th><th scope="col" class="ms-num">台数</th>
+                          <th scope="col">シェア</th><th scope="col" class="ms-col-mom" id="msThMom">前月比</th><th scope="col" id="msThYoy">前年同月比</th>
+                          <th scope="col" class="ms-col-spark">直近12か月</th><th scope="col" class="ms-th-cmp">比較</th>
+                        </tr></thead>
+                        <tbody id="msRankBody"></tbody>
+                      </table>
+                    </div>
+                    <button type="button" class="btn btn-link btn-sm ms-more" id="msShowAll"></button>
+                  </section>
+
+                  <section class="ms-card ms-detail" id="msDetail" aria-labelledby="msDetailName">
+                    <div class="ms-detail-head">
+                      <div>
+                        <h3 class="ms-detail-name" id="msDetailName"></h3>
+                        <div class="ms-detail-sub" id="msDetailSub"></div>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-outline-primary" id="msDetailCmp">比較に追加</button>
+                    </div>
+                    <div class="ms-kpis" id="msKpis"></div>
+                    <div class="chart-card ms-chart">
+                      <div class="chart-title">月次推移（卸売・小売・輸出・終端）</div>
+                      <div class="chart-subtitle" id="msDetailChartSub"></div>
+                      <div id="ec-ms-detail" class="echart-box ms-box"></div>
+                      <details class="ms-details"><summary>数値の表で見る</summary><div id="msDetailTable"></div></details>
+                    </div>
+                    <div class="chart-card ms-chart">
+                      <div class="chart-title">年別の合計</div>
+                      <div class="chart-subtitle">最新の年はその月までの合計（終端は1か月遅れ）。</div>
+                      <div id="ec-ms-annual" class="echart-box ms-box-short"></div>
+                    </div>
+                    <div id="msModels" class="ms-models" hidden></div>
+                  </section>
+                </div>
+
+                <section class="chart-card ms-chart ms-compare">
+                  <div class="chart-title" id="msCompareTitle">メーカー比較</div>
+                  <div class="chart-subtitle" id="msCompareSub"></div>
+                  <div class="ms-compare-bar">
+                    <div class="ms-chips" id="msChips"></div>
+                    <div class="ms-seg ms-seg-sm" id="msCompareMode" role="group" aria-label="比較の表し方">
+                      <button type="button" data-mode="units" aria-pressed="true">台数</button>
+                      <button type="button" data-mode="share" aria-pressed="false">シェア</button>
+                      <button type="button" data-mode="yoy" aria-pressed="false">前年同月比</button>
+                    </div>
+                  </div>
+                  <div id="ec-ms-compare" class="echart-box ms-box"></div>
+                  <details class="ms-details"><summary>数値の表で見る</summary><div id="msCompareTable"></div></details>
+                </section>
+
+                <div class="ms-market">
+                  <section class="chart-card ms-chart">
+                    <div class="chart-title" id="msOriginTitle">ブランドの国籍別シェア</div>
+                    <div class="chart-subtitle" id="msOriginSub"></div>
+                    <div id="ec-ms-origin" class="echart-box ms-box"></div>
+                    <details class="ms-details"><summary>数値の表で見る</summary><div id="msOriginTable"></div></details>
+                  </section>
+                  <section class="chart-card ms-chart" id="msMarketCard">
+                    <div class="chart-title">全国の月次台数（易車の总销量）</div>
+                    <div class="chart-subtitle">易車の総銷量（万台単位で掲載）。終端は1か月遅れ。</div>
+                    <div id="ec-ms-market" class="echart-box ms-box"></div>
+                    <details class="ms-details"><summary>数値の表で見る</summary><div id="msMarketTable"></div></details>
+                  </section>
+                </div>
+                <p class="ms-foot">
+                  ・卸売＝工場出荷（輸出を含む）、小売＝国内販売（汽车之家のランキングと同じ「行业综合销量」）、輸出＝輸出台数、終端＝登録ベースの国内販売。<br>
+                  ・易車は月によって同じメーカーに含める品牌IDが違うため、これまでに見た品牌IDの合計で集計しています。<br>
+                  ・シェアの分母は全国（易車の总销量）と各社合計の大きい方。2018〜2020年の各社合計には撤退したブランドが入っていません。
+                </p>
               </div>
             </div>
           </div>
@@ -4616,29 +4826,6 @@ body.tray-open { padding-bottom: 105px; }
         </div>
       </div><!-- end cccm-super-content -->
 
-      <section class="tab-pane fade py-3" id="yiche-content" role="tabpanel" aria-labelledby="yiche-tab" data-print-title="易車 月別統計">
-        <h2 class="h4">易車 月別統計</h2>
-        <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
-          <label>市場・メーカー・車種<select id="yiche-subject" class="form-select"></select></label>
-          <label>指標<select id="yiche-metric" class="form-select"></select></label>
-          <label>対象年<select id="yiche-year" class="form-select"></select></label>
-          <a id="yiche-source" hidden target="_blank" rel="noopener">易車の原表 ↗</a>
-        </div>
-        <p class="small mb-2"><a href="https://car.yiche.com/salesrank/zongsales/">易車の市場統計</a></p>
-        <p id="yiche-status" role="status" class="small text-secondary"></p>
-        <div id="yiche-chart" style="height:280px" aria-hidden="true"></div>
-        <div class="table-responsive"><table class="table table-sm table-striped text-end text-nowrap">
-          <caption>単位は台。全国・区分別の万台表記は台に換算。空欄相当は「—」。増減率は掲載台数から算出。</caption>
-          <thead id="yiche-head"></thead><tbody id="yiche-body"></tbody></table></div>
-        <h3 class="h5 mt-4">価格帯別の売れ筋</h3>
-        <label>対象月・価格帯<select id="yiche-ranking" class="form-select mb-2"></select></label>
-        <p class="small mb-1">価格帯は該当する車系の全販売台数。複数の帯に同一車系が載るため合算できません。汽车之家との照合は同じ月・同じ車名の全国上位100車系が対象です。</p>
-        <p id="yiche-rank-note" class="small text-secondary" role="status"></p>
-        <div class="table-responsive"><table class="table table-sm table-striped text-nowrap">
-          <thead><tr><th>易車順位</th><th>車系</th><th>易車（台）</th><th>汽车之家 全国順位</th><th>汽车之家（台）</th><th>台数差（易車−汽车之家）</th></tr></thead>
-          <tbody id="yiche-rank-body"></tbody></table></div>
-        <a id="yiche-rank-source" hidden target="_blank" rel="noopener">易車のランキング原表 ↗</a>
-      </section>
       <!-- ===== 崔東樹（輸出分析） 大タブ ===== -->
       <div class="tab-pane cds-pane" id="cds-super-content" role="tabpanel" data-print-title="崔東樹（輸出分析）">
         <div class="container-fluid py-3">
@@ -9644,8 +9831,8 @@ body.tray-open { padding-bottom: 105px; }
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script defer src="js/yiche.js"></script>
   <script src="js/dashboard-core.js"></script>
+  <script src="js/maker-stats.js"></script>
 
 <script>
 // ---- 利益率 ペイン切替フック ----

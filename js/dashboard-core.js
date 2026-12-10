@@ -267,25 +267,15 @@ function showMakerSales(maker, label) {
     factories: s.factories,
   });
 }
-// メーカー販売動向のモーダルから「メーカー販売ランキング」タブへ移り、そのメーカーにチェックを入れる
+// メーカー販売動向のモーダルから「メーカー販売ランキング」タブへ移り、そのメーカーを比較グラフに入れる（js/maker-stats.js）
 function gotoMakerRanking(factories) {
   const modalEl = document.getElementById('trendModal');
   const modal = modalEl && bootstrap.Modal.getInstance(modalEl);
   if (modal) modal.hide();
   const tab = document.getElementById('cnsuv-charts-tab');
   if (!tab) return;
-  tab.click();
-  let tries = 0;
-  const tick = () => {
-    const boxes = document.querySelectorAll('#cnsuvMakerCheckboxes input[type=checkbox]');
-    if (!boxes.length) { if (++tries < 50) setTimeout(tick, 200); return; }
-    let changed = false;
-    boxes.forEach(cb => { if ((factories || []).indexOf(cb.value) >= 0 && !cb.checked) { cb.checked = true; changed = true; } });
-    if (changed && typeof cnsuvRefresh === 'function') cnsuvRefresh();
-    const pane = document.getElementById('cnsuv-charts-content');
-    if (pane) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-  setTimeout(tick, 300);
+  if (typeof window.makerStatsFocus === 'function') window.makerStatsFocus(factories || []);
+  else tab.click();
 }
 
 const CNY_JPY_FALLBACK = 23.9;  // 為替APIが使えない時の値（2026年7月時点の実勢レート。年に数回は見直し推奨）
@@ -391,6 +381,8 @@ function setTableStatus(tableId, kind, month) {
     ? '<i class="fa-solid fa-triangle-exclamation me-2"></i>ランキングを読み込めませんでした。時間をおいてページを再読み込みしてください。'
     : kind === 'nomonth'
     ? `${escHtml(rankMonthLabel(month) || 'この月')}のランキングは保存されていません。${backfillOnlyNote(month)}`
+    : kind === 'noband'
+    ? `${escHtml(rankMonthLabel(month) || 'この月')}の価格帯別ランキングはまだ保存されていません（汽车之家の価格帯別のページを毎月保存しています。汽车之家に残っていない古い月はありません）。`
     : '<span class="spinner-border spinner-border-sm text-primary me-2" role="status"></span>ランキングを読み込み中…';
   tbody.innerHTML = `<tr class="table-status"><td colspan="8" class="text-center py-4 ${kind === 'error' ? 'text-danger' : 'text-muted'}">${html}</td></tr>`;
 }
@@ -401,10 +393,71 @@ function domReady() {
     : Promise.resolve();
 }
 
+// ===== 総合ランキングの価格帯 =====
+// 汽车之家の価格帯別ランキング（价格で絞り込んだ车系月销榜）を、private 側の tools/autohome_price_bands.py が
+// 毎月 output/pipeline/autohome-ranking-archive/price-bands/YYYY-MM.json に保存している。
+// 価格帯は汽车之家と同じで、指導価格の幅がその価格帯に掛かる車系はすべて入る（複数の価格帯に出る車系がある）。
+const RANK_BAND = { selected: '' };
+async function loadBandData(month) {
+  const past = month || '';
+  const band = RANK_BAND.selected;
+  const tableId = 'autohomeTable';
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  setTableStatus(tableId, 'loading');
+  const token = (_rankLoadToken.autohome = (_rankLoadToken.autohome || 0) + 1);
+  const target = past || RANK_MONTH.latest;
+  const noData = () => {
+    setTableStatus(tableId, 'noband', target);
+    if (tbody) tbody.dataset.month = `${past}|${band}`;
+    updateRankNote('autohome', [], past, band);
+  };
+  try {
+    if (!target) { noData(); return; }
+    const res = await fetch(`${ARCHIVE_BASE}price-bands/${target}.json?v=${Date.now()}`, { cache: 'no-store' });
+    if (token !== _rankLoadToken.autohome) return;
+    if (res.status === 404) { noData(); return; }
+    if (!res.ok) throw new Error(res.statusText || ('HTTP ' + res.status));
+    const json = await res.json();
+    if (token !== _rankLoadToken.autohome) return;
+    const b = json && json.bands && json.bands[band];
+    if (!b || !Array.isArray(b.rows) || !b.rows.length) { noData(); return; }
+    await domReady();
+    if (token !== _rankLoadToken.autohome) return;
+    const rows = b.rows.map(r => ({
+      rank: r.rank, name: r.name, global_name: r.global_name || r.name, units: r.units, price: r.price || '',
+      link: r.link || (r.series_id ? `https://www.autohome.com.cn/${r.series_id}/` : ''),
+      image_url: r.image_url || '', manufacturer: r.manufacturer || '',
+      manufacturer_ja: r.manufacturer_ja || r.manufacturer || '', brand_id: r.brand_id || '',
+      delta_vs_last_month: '', series_id: r.series_id || '',
+    }));
+    renderTable(rows, tableId, 'autohome', { month: past, band });
+    if (tbody) tbody.dataset.month = `${past}|${band}`;
+    updateRankNote('autohome', rows, past, band, b.label);
+    console.log(`✅ 価格帯 ${band} (${rows.length}件・${target})`);
+  } catch (err) {
+    if (token !== _rankLoadToken.autohome) return;
+    console.error('価格帯別ランキングの読み込みエラー: ' + err.message);
+    setTableStatus(tableId, 'error');
+  }
+}
+function setRankBand(band) {
+  RANK_BAND.selected = band || '';
+  document.querySelectorAll('select[data-rank-band]').forEach(sel => { sel.value = RANK_BAND.selected; });
+  loadData('autohome', RANK_MONTH.selected);
+}
+document.addEventListener('change', e => {
+  const sel = e.target;
+  if (sel && sel.matches && sel.matches('select[data-rank-band]')) setRankBand(sel.value);
+});
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('[data-rank-band-reset]')) setRankBand('');
+});
+
 // month を渡すと過去月の控え、省略（''）なら最新を読む
 const _rankLoadToken = {};
 async function loadData(source, month) {
   currentSource = source;
+  if (source === 'autohome' && RANK_BAND.selected) return loadBandData(month);
   const past = month || '';
   const tableId = source === 'autohome' ? 'autohomeTable' : 'heziTable';
   const tbody = document.querySelector(`#${tableId} tbody`);
@@ -459,10 +512,16 @@ async function loadData(source, month) {
 }
 
 // ランキングの上のお知らせ（過去月を表示中・取得の一部に失敗した月）
-function updateRankNote(kind, rows, past) {
+function updateRankNote(kind, rows, past, band, bandLabel) {
   const el = document.getElementById(`rankNote-${kind}`);
   if (!el) return;
   const parts = [];
+  if (band) {
+    const name = bandLabel || (document.querySelector(`select[data-rank-band] option[value="${band}"]`) || {}).textContent || band;
+    parts.push(`<div class="rank-note rank-note-band"><i class="fa-solid fa-tags me-1" aria-hidden="true"></i>価格帯 <b>${escHtml(name)}</b> のランキング（汽车之家の価格絞り込み）。` +
+      '指導価格の幅がこの価格帯に掛かる車系はすべて入るため、複数の価格帯に出る車系があります。順位は価格帯の中での順位です。' +
+      '<button type="button" class="rank-month-reset" data-rank-band-reset>全価格帯に戻す</button></div>');
+  }
   if (past) {
     parts.push(`<div class="rank-note rank-note-past"><i class="fa-regular fa-calendar me-1" aria-hidden="true"></i><b>${escHtml(rankMonthLabel(past))}</b>のランキングを表示しています。` +
       '仕様表・口コミは当時の内容です（記録が無い場合は最新）。' +
@@ -648,7 +707,8 @@ function renderTable(data, tableId, source, opts = {}) {
     const units = r.units ? parseInt(r.units).toLocaleString('ja-JP') + "台" : "";
     const btnData = `data-car="${esc(carId)}" data-name="${esc(globalName)}" data-src="${esc(source)}"` +
       (past ? ` data-month="${esc(past)}"` : '');
-    const img = past
+    // 価格帯別の行は、控え（by_series）の画像か、同じ車種の別の月の画像を使う
+    const img = (past || opts.band)
       ? carImgHtml(archiveImageUrl(r), originalName)
       : imgTag(rankStr, originalName, r.image_url, source, originalName, r);
     const specBtn = carId
@@ -4501,498 +4561,10 @@ function cccmLoadAuto() {
 }
 cccmLoadAuto();
 
-// =============================================
-// メーカー販売グラフ（cnsuv.com 〜2026/03 ＋ 汽车之家 2026/03〜）
-// =============================================
-// cnsuv.com は閉鎖（2026年3月分が最終）。汽车之家の厂商月销榜は2026年3月分から。
-// 既定の「連結」表示では、汽车之家の最初の月より前を cnsuv、その月以降を汽车之家で表示し、
-// cnsuv の名前を CNSUV_TO_AH で汽车之家の表記に揃えて1本の線につなぐ。
-// JSON は private リポの tools/scrape_market_data.py（market_data_scraper）が更新し、
-// deploy_public で本リポにミラーされる。
-var CNSUV_FILES = {
-  autohome: 'output/market/autohome_factory_monthly.json',
-  cnsuv:    'output/market/cnsuv_factory_monthly.json'
-};
-var CNSUV_AH_CITE = 'https://www.autohome.com.cn/rank/1#pvareaid=6863887';
-var CNSUV_CN_CITE = 'https://www.cnsuv.com/sales/factory/';
-
-// cnsuv → 汽车之家 の名前対応（両方にある2026年3月分で台数を突き合わせて確認）
-//   cnsuv は同じ月に同じ厂商名の行が複数ある（実体はブランド別の行）ため、
-//   各月の1件目（台数の多い方）を本体として対応させ、2件目以降は「名前（2）」として残す。
-var CNSUV_TO_AH = {
-  "上汽通用五菱": "五菱汽车",     // 66,405 一致
-  "长安汽车":     "长安",         // cnsuv 55,357 / 汽车之家 52,416（差あり・同一系列と判断）
-  "东风日产":     "日产",         // 47,506 一致
-  "理想":         "理想汽车",     // 41,053 一致
-  "一汽-大众奥迪": "一汽奥迪",    // 38,550 一致
-  "广汽埃安":     "埃安",         // 32,678 一致
-  "奇瑞汽车":     "奇瑞",         // 27,594 一致（cnsuv の1件目）
-  "长城汽车":     "哈弗",         // 24,520 一致
-  "广汽乘用车":   "广汽传祺",     // 23,632 一致
-  "长安启源":     "长安启源（2）" // 22,860 一致（汽车之家では同名2件のうち2件目）
-  // 名前が同じもの（比亚迪・广汽丰田・吉利汽车・上汽大众 等）は対応不要
-};
-
-var CNSUV_SOURCES = {
-  merged: {
-    lineSub:  function(){ return 'cnsuv.com（〜' + cnsuvMonthBefore(CNSUV_JOIN) + '）→ Autohome メーカー月間販売ランキング（' + CNSUV_JOIN + '〜）　点線が切替月'; },
-    barSub:   function(){ return 'cnsuv.com → Autohome（' + CNSUV_JOIN + '〜）　点線が切替月'; },
-    shareSub: function(){ return 'Autohomeの期間は「掲載上位社の合計 × ' + CNSUV_SHARE_RATIO.toFixed(3) + '」を市場総数として推計（' + CNSUV_JOIN + ' の cnsuv 総数との比）'; },
-    rankSub:  function(){ return '1位が最上位。切替月以降はAutohomeの順位（cnsuv に無かったアウディ・ホンダなどが加わるため数位ずれることがあります）'; }
-  },
-  autohome: {
-    lineSub:  function(){ return 'Autohome メーカー月間販売ランキング（各月の掲載上位社）'; },
-    barSub:   function(){ return 'Autohome メーカー月間販売ランキング'; },
-    shareSub: function(){ return '掲載上位社の合計に対するシェア（Autohomeは市場全体の総数を掲載していないため）'; },
-    rankSub:  function(){ return '1位が最上位'; }
-  },
-  cnsuv: {
-    lineSub:  function(){ return 'cnsuv.com / 乗聯会データ（各月上位30行・2026年3月で更新終了）'; },
-    barSub:   function(){ return 'cnsuv.com / 乗聯会データ'; },
-    shareSub: function(){ return '月次シェア変動（乗聯会の総数比）'; },
-    rankSub:  function(){ return '1位が最上位'; }
-  }
-};
-var CNSUV_SOURCE = 'merged';
-var CNSUV_FILE_CACHE = {};
-var CNSUV_RAW = {};
-var CNSUV_RAW_LOADED = false;
-var CNSUV_JOIN = null;        // 連結表示で汽车之家に切り替わる月
-var CNSUV_SHARE_RATIO = 1;    // 連結表示で汽车之家の上位合計を市場総数に換算する比
-
-// 月データの行配列（汽车之家=top / cnsuv=top_30）
-function cnsuvRows(md) { return md ? (md.top || md.top_30 || []) : []; }
-function cnsuvFind(m, mk) { return cnsuvRows(CNSUV_RAW[m]).find(function(r){ return r.factory === mk; }); }
-function cnsuvMonthAdd(m, n) {
-  var y = +m.slice(0,4), mo = +m.slice(5,7) - 1 + n;
-  y += Math.floor(mo / 12); mo = ((mo % 12) + 12) % 12;
-  return y + '-' + String(mo + 1).padStart(2, '0');
-}
-function cnsuvMonthBefore(m) { return m ? cnsuvMonthAdd(m, -1) : ''; }
-
-async function cnsuvFetchFile(key) {
-  if (!CNSUV_FILE_CACHE[key]) {
-    const res = await fetch(`${RAW_BASE}${CNSUV_FILES[key]}?v=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(key + ': ' + res.status + ' ' + res.statusText);
-    const json = await res.json();
-    const months = json.months || json;
-    if (!Object.keys(months).length) throw new Error(key + ': データが空です');
-    CNSUV_FILE_CACHE[key] = months;
-  }
-  return CNSUV_FILE_CACHE[key];
-}
-
-// cnsuv の1ヶ月分を整える
-//   ・ページ送りで二重に入った完全一致行（同名・同台数）を除去
-//   ・同名の2件目以降は「名前（2）」にする（これまでは2件目が表示されていなかった）
-//   ・mapNames=true なら1件目の名前を汽车之家の表記に置き換える
-function cnsuvNormalizeCnsuvMonth(md, mapNames) {
-  var seenRow = {}, count = {}, used = {}, rows = [];
-  (md.top_30 || md.top || []).forEach(function(r) {
-    var rowKey = r.factory + '|' + r.sales;
-    if (seenRow[rowKey]) return;
-    seenRow[rowKey] = true;
-    count[r.factory] = (count[r.factory] || 0) + 1;
-    var name = count[r.factory] === 1 && mapNames && CNSUV_TO_AH[r.factory] ? CNSUV_TO_AH[r.factory] : r.factory;
-    var n = count[r.factory];
-    if (n > 1) name = r.factory + '（' + n + '）';
-    while (used[name]) { n++; name = r.factory + '（' + n + '）'; }
-    used[name] = true;
-    rows.push(Object.assign({}, r, { factory: name, cnsuv_name: r.factory }));
-  });
-  return { total_sales: md.total_sales, factory_count: md.factory_count, top: rows, scraped_at: md.scraped_at, src: 'cnsuv' };
-}
-
-// 連結データ：汽车之家の最初の月より前は cnsuv、以降は汽车之家
-function cnsuvBuildMerged(cn, ah) {
-  var ahMonths = Object.keys(ah).sort();
-  var join = ahMonths[0];
-  var out = {};
-  Object.keys(cn).forEach(function(m){ if (m < join) out[m] = cnsuvNormalizeCnsuvMonth(cn[m], true); });
-  // シェア用の総数：重なる月（2026-03）の「cnsuv 総数 ÷ 汽车之家 上位合計」で換算
-  var ratio = 1;
-  if (cn[join] && ah[join] && ah[join].total_sales) ratio = cn[join].total_sales / ah[join].total_sales;
-  ahMonths.forEach(function(m){
-    out[m] = Object.assign({}, ah[m], { share_total: Math.round(ah[m].total_sales * ratio), src: 'autohome' });
-  });
-  return { months: out, join: join, ratio: ratio };
-}
-
-async function loadCnsuvRaw(source) {
-  var months, join = null, ratio = 1, notice = '';
-  if (source === 'cnsuv') {
-    var cn = await cnsuvFetchFile('cnsuv');
-    months = {};
-    Object.keys(cn).forEach(function(m){ months[m] = cnsuvNormalizeCnsuvMonth(cn[m], false); });
-  } else if (source === 'autohome') {
-    months = await cnsuvFetchFile('autohome');
-  } else {
-    var res = await Promise.allSettled([cnsuvFetchFile('cnsuv'), cnsuvFetchFile('autohome')]);
-    var cn2 = res[0].status === 'fulfilled' ? res[0].value : null;
-    var ah2 = res[1].status === 'fulfilled' ? res[1].value : null;
-    if (cn2 && ah2) {
-      var mg = cnsuvBuildMerged(cn2, ah2);
-      months = mg.months; join = mg.join; ratio = mg.ratio;
-    } else if (cn2) {
-      months = {};
-      Object.keys(cn2).forEach(function(m){ months[m] = cnsuvNormalizeCnsuvMonth(cn2[m], true); });
-      notice = '⚠ Autohomeのデータを読み込めなかったため cnsuv（〜2026年3月）のみ表示中';
-    } else if (ah2) {
-      months = ah2;
-      notice = '⚠ cnsuvのデータを読み込めなかったためAutohomeのみ表示中';
-    } else {
-      throw res[1].reason || res[0].reason;
-    }
-  }
-  CNSUV_SOURCE = source;
-  CNSUV_JOIN = join;
-  CNSUV_SHARE_RATIO = ratio;
-  Object.keys(CNSUV_RAW).forEach(function(k){ delete CNSUV_RAW[k]; });
-  Object.assign(CNSUV_RAW, months);
-  CNSUV_RAW_LOADED = true;
-  console.log(source + ' 読み込み成功:', Object.keys(CNSUV_RAW).length + 'ヶ月', join ? '（切替月 ' + join + '）' : '');
-  // データに含まれる年の範囲でセレクトボックスを作り直す
-  const allYears = [...new Set(Object.keys(CNSUV_RAW).map(m => parseInt(m.split('-')[0])))].sort();
-  const startSel = document.getElementById('cnsuvStartYear');
-  const endSel   = document.getElementById('cnsuvEndYear');
-  if (startSel && endSel) {
-    [startSel, endSel].forEach(sel => {
-      sel.innerHTML = '';
-      allYears.forEach(y => {
-        const opt = document.createElement('option');
-        opt.value = y; opt.textContent = y + '年';
-        sel.appendChild(opt);
-      });
-    });
-    startSel.value = allYears[0];
-    endSel.value   = allYears[allYears.length - 1];
-  }
-  return notice;
-}
-
-// 連結表示の切替月に点線を引く（表示範囲に切替月があるときだけ）
-function cnsuvSeamMarkLine(months) {
-  if (CNSUV_SOURCE !== 'merged' || !CNSUV_JOIN || months.indexOf(CNSUV_JOIN) < 0) return null;
-  return {
-    silent: true, symbol: 'none',
-    lineStyle: { type: 'dashed', color: '#999', width: 1 },
-    label: { formatter: 'cnsuv ｜ Autohome', position: 'insideEndTop', color: '#888', fontSize: 10 },
-    data: [{ xAxis: CNSUV_JOIN }]
-  };
-}
-function cnsuvAddSeam(series, months) {
-  var ml = cnsuvSeamMarkLine(months);
-  if (ml && series.length) series[0].markLine = ml;
-  return series;
-}
-
-// 表示テキスト（引用元・サブタイトル）をソースに合わせて切替
-function cnsuvApplySourceTexts(notice) {
-  var S = CNSUV_SOURCES[CNSUV_SOURCE];
-  var sel = document.getElementById('cnsuvSource');
-  if (sel) sel.value = CNSUV_SOURCE;
-  var keys = Object.keys(CNSUV_RAW).sort();
-  var a = function(href, txt){ return '<a href="' + href + '" target="_blank" rel="noopener" style="color:#aaa;word-break:break-all;">' + txt + '</a>'; };
-  var ahLast = keys.filter(function(k){ return CNSUV_RAW[k].src !== 'cnsuv'; }).pop();
-  var ahHref = (ahLast && CNSUV_RAW[ahLast].source_url) || CNSUV_AH_CITE;
-  var cite = document.getElementById('cnsuvCite');
-  if (cite) {
-    if (CNSUV_SOURCE === 'cnsuv') cite.innerHTML = a(CNSUV_CN_CITE, 'cnsuv.com（2026年3月で更新終了）');
-    else if (CNSUV_SOURCE === 'autohome') cite.innerHTML = a(ahHref, 'Autohome メーカー月間販売ランキング');
-    else cite.innerHTML = a(CNSUV_CN_CITE, 'cnsuv.com') + '（〜' + cnsuvMonthBefore(CNSUV_JOIN) + '）／' + a(ahHref, 'Autohome メーカー月間販売ランキング') + '（' + (CNSUV_JOIN || '') + '〜）';
-  }
-  var set = function(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; };
-  set('cnsuvNotice', notice || '');
-  if (CNSUV_SOURCE === 'merged' && !CNSUV_JOIN) S = CNSUV_SOURCES.cnsuv;   // 片方しか読めなかった場合
-  set('cnsuvLineSub', S.lineSub());
-  set('cnsuvBarSub', S.barSub());
-  set('cnsuvShareSub', S.shareSub());
-  set('cnsuvRankSub', S.rankSub());
-}
-
-// ソースを読み込み → メーカー一覧・チェックボックス・グラフを作り直す
-async function cnsuvActivate(source) {
-  var notice = '';
-  try {
-    notice = await loadCnsuvRaw(source);
-  } catch (err) {
-    console.error(source + ' 読み込み失敗:', err);
-    if (source === 'merged') return;
-    try {
-      notice = (await loadCnsuvRaw('merged')) || '⚠ 選択したデータを読み込めなかったため連結表示にしています';
-    } catch (err2) {
-      console.error('連結データ 読み込み失敗:', err2);
-      return;
-    }
-  }
-  cnsuvApplySourceTexts(notice);
-  rebuildCnsuvAllMakers();
-  var cont = document.getElementById('cnsuvMakerCheckboxes');
-  if (cont) cont.innerHTML = '';
-  cnsuvBuildCheckboxes();
-  cnsuvRefresh();
-}
-
+// ===== メーカー販売ランキング =====
+// 以前の cnsuv.com＋汽车之家のメーカー別グラフは、易車の全メーカー統計（js/maker-stats.js）に置き換えた。
+// 汽车之家の厂商名 → 日本語（ランキング表の「メーカー販売動向」モーダルで使う）
 var CNSUV_MAKER_JA = {"比亚迪":"BYD","吉利汽车":"吉利","长安汽车":"長安","奇瑞汽车":"奇瑞","长城汽车":"長城","一汽红旗":"紅旗","上汽集团":"SAIC","特斯拉中国":"Tesla","理想":"Li Auto","蔚来":"NIO","小鹏汽车":"XPENG","零跑汽车":"Leapmotor","极氪":"Zeekr","小米汽车":"Xiaomi","深蓝汽车":"Deepal","AITO 问界":"AITO（問界）","广汽埃安":"広汽AION","领克":"LYNK&CO（領克）","合众汽车":"Neta（合衆汽車）","方程豹":"方程豹（BYD傘下）","长安启源":"長安啓源","一汽-大众":"FAW-フォルクスワーゲン","上汽大众":"SAIC-フォルクスワーゲン","一汽-大众奥迪":"FAW-アウディ","一汽-大众捷达":"FAW-捷達（Jetta）","上汽大众斯柯达":"SAIC-シュコダ","上汽通用别克":"Buick（上汽GM）","上汽通用凯迪拉克":"Cadillac（上汽GM）","上汽通用雪佛兰":"Chevrolet（上汽GM）","上汽通用五菱":"GM五菱（SGMW）","广汽丰田":"広汽トヨタ","一汽丰田":"一汽トヨタ","广汽本田":"広汽Honda","东风本田":"東風Honda","东风日产":"東風日産","华晨宝马":"華晨BMW","北京奔驰":"北京メルセデス","北京现代":"北京ヒュンダイ","悦达起亚":"悦達・起亜（Kia）","长安福特":"長安Ford","长安马自达":"長安Mazda","广汽三菱":"広汽Mitsubishi","广汽菲克Jeep":"広汽Jeep","沃尔沃亚太":"Volvo（中国生産）","东风标致":"東風Peugeot","北汽新能源":"BJEV（北汽新能源）","北京汽车":"BAIC（北京汽車）","北汽幻速":"BAIC幻速","广汽乘用车":"広汽乗用（Trumpchi）","奇瑞新能源":"奇瑞EV","长城新能源":"長城EV","一汽奔腾":"FAW-奔騰","东风乘用车":"東風乗用","东风小康":"東風小康","东风风行":"東風Forthing","众泰汽车":"Zotye（衆泰）","江淮汽车":"JAC（江淮）","江汽集团":"JAC集団（江汽）","鑫源汽车":"鑫源","五菱汽车":"GM五菱（SGMW）","长安":"長安","日产":"日産","理想汽车":"Li Auto","奥迪":"アウディ","一汽奥迪":"FAW-アウディ","本田":"Honda","埃安":"広汽AION","奇瑞":"奇瑞","鸿蒙智行":"HIMA（鴻蒙智行）","哈弗":"Haval（哈弗）","广汽传祺":"広汽Trumpchi（伝祺）","吉利银河":"Geely Galaxy（吉利銀河）","捷途":"Jetour（捷途）","MG":"MG（名爵）","北京越野":"BAIC越野","岚图汽车":"Voyah（嵐図）","坦克":"Tank（坦克）","荣威":"Roewe（栄威）","魏牌":"WEY（魏牌）","特斯拉":"Tesla","小鹏":"XPENG","ARCFOX极狐":"ARCFOX（極狐）","长安启源（2）":"長安啓源（2）"};
-var CNSUV_COLORS = ["#5470c6","#ee6666","#91cc75","#fac858","#73c0de","#3ba272","#fc8452","#9a60b4","#ea7ccc","#48b6c8","#ff9e7d","#a0c878","#6baed6","#fd8d3c","#9e9ac8"];
-// 初期チェック（両ソースの表記を併記。存在しない名前は無視される）
-var CNSUV_DEFAULT = ["比亚迪","吉利汽车","上汽大众","一汽-大众","上汽通用五菱","广汽丰田","一汽丰田","华晨宝马","长安汽车","特斯拉中国","奇瑞汽车","理想","零跑汽车","小米汽车","AITO 问界",
-                     "五菱汽车","吉利银河","长安","奇瑞","理想汽车","鸿蒙智行"];
-var CNSUV_EC = {};
-var CNSUV_INITED = false;
-
-// 全メーカー一覧（出現頻度順）- loadCnsuvRaw() 後に rebuildCnsuvAllMakers() で構築
-var CNSUV_ALL_MAKERS = [];
-
-function rebuildCnsuvAllMakers() {
-  var freq = {};
-  Object.values(CNSUV_RAW).forEach(function(m) {
-    cnsuvRows(m).forEach(function(r) { freq[r.factory] = (freq[r.factory]||0)+1; });
-  });
-  CNSUV_ALL_MAKERS = Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; });
-}
-
-function cnsuvJa(name) {
-  if (CNSUV_MAKER_JA[name] && /（\d+）$/.test(name)) return CNSUV_MAKER_JA[name] + ' (' + name + ')';
-  // 同名別エントリ（例「吉利汽车（2）」）は元の名前で引いて番号を付け直す
-  var dup = /^(.*)（(\d+)）$/.exec(name);
-  if (dup) return cnsuvJa(dup[1]) + '（' + dup[2] + '）';
-  var ja = CNSUV_MAKER_JA[name];
-  if (!ja || ja === name) return name;
-  return ja + ' (' + name + ')';
-}
-function cnsuvColor(maker) { return CNSUV_COLORS[CNSUV_ALL_MAKERS.indexOf(maker) % CNSUV_COLORS.length]; }
-
-function cnsuvGetMonths() {
-  var sy = parseInt(document.getElementById('cnsuvStartYear').value);
-  var ey = parseInt(document.getElementById('cnsuvEndYear').value);
-  var ks = Object.keys(CNSUV_RAW).filter(function(m){ var y=parseInt(m.split('-')[0]); return y>=sy&&y<=ey; }).sort();
-  if (!ks.length) return ks;
-  var out = [], cur = ks[0];
-  while (cur <= ks[ks.length-1]) { out.push(cur); cur = cnsuvMonthAdd(cur, 1); }
-  return out;
-}
-function cnsuvGetMakers() {
-  return Array.from(document.querySelectorAll('#cnsuvMakerCheckboxes input:checked')).map(function(cb){ return cb.value; });
-}
-function cnsuvGetChart(id) {
-  var el = document.getElementById(id);
-  if (!el) return null;
-  if (CNSUV_EC[id]) { try { CNSUV_EC[id].dispose(); } catch(e){} }
-  CNSUV_EC[id] = echarts.init(el);
-  return CNSUV_EC[id];
-}
-
-// ツールチップを値の降順でソートして表示する共通formatter
-function cnsuvSortedTooltip(unit) {
-  return {
-    trigger: 'axis',
-    formatter: function(params) {
-      var valid = params.filter(function(p){ return p.value != null; });
-      valid.sort(function(a, b){ return b.value - a.value; });
-      var header = '<b>' + (params[0] ? params[0].axisValueLabel : '') + '</b><br/>';
-      return header + valid.map(function(p){
-        return p.marker + p.seriesName + ': <b>' + p.value.toFixed(1) + unit + '</b>';
-      }).join('<br/>');
-    }
-  };
-}
-
-function cnsuvDrawLine() {
-  var c = cnsuvGetChart('ec-cnsuv-line'); if (!c) return;
-  var months = cnsuvGetMonths(), makers = cnsuvGetMakers();
-  c.setOption({ backgroundColor:'transparent',
-    tooltip: cnsuvSortedTooltip('万台'),
-    legend:{top:8,type:'scroll',textStyle:{fontSize:11}},
-    grid:{left:60,right:20,top:60,bottom:55},
-    xAxis:{type:'category',data:months,axisLabel:{rotate:45,fontSize:10}},
-    yAxis:{type:'value',name:'万台'},
-    series: cnsuvAddSeam(makers.map(function(mk){ return {name:cnsuvJa(mk),type:'line',smooth:true,symbolSize:4,color:cnsuvColor(mk),connectNulls:false,
-      data:months.map(function(m){ var e=cnsuvFind(m,mk); return e?Math.round(e.sales/10000*10)/10:null; })}; }), months)
-  });
-}
-function cnsuvDrawBar() {
-  var c = cnsuvGetChart('ec-cnsuv-bar'); if (!c) return;
-  var months = cnsuvGetMonths(), makers = cnsuvGetMakers();
-  c.setOption({ backgroundColor:'transparent',
-    tooltip: cnsuvSortedTooltip('万台'),
-    legend:{top:8,type:'scroll',textStyle:{fontSize:11}},
-    grid:{left:60,right:20,top:60,bottom:55},
-    xAxis:{type:'category',data:months,axisLabel:{rotate:45,fontSize:10}},
-    yAxis:{type:'value',name:'万台'},
-    series: cnsuvAddSeam(makers.map(function(mk){ return {name:cnsuvJa(mk),type:'bar',stack:'total',color:cnsuvColor(mk),
-      data:months.map(function(m){ var e=cnsuvFind(m,mk); return e?Math.round(e.sales/10000*10)/10:null; })}; }), months)
-  });
-}
-function cnsuvDrawShare() {
-  var c = cnsuvGetChart('ec-cnsuv-share'); if (!c) return;
-  var months = cnsuvGetMonths(), makers = cnsuvGetMakers();
-  c.setOption({ backgroundColor:'transparent',
-    tooltip: cnsuvSortedTooltip('%'),
-    legend:{top:8,type:'scroll',textStyle:{fontSize:11}},
-    grid:{left:60,right:20,top:60,bottom:55},
-    xAxis:{type:'category',data:months,axisLabel:{rotate:45,fontSize:10}},
-    yAxis:{type:'value',name:'シェア(%)'},
-    series: cnsuvAddSeam(makers.map(function(mk){ return {name:cnsuvJa(mk),type:'line',smooth:true,color:cnsuvColor(mk),connectNulls:false,
-      data:months.map(function(m){ var md=CNSUV_RAW[m]; var tot=md&&(md.share_total||md.total_sales); if(!tot)return null; var e=cnsuvFind(m,mk); return e?Math.round(e.sales/tot*1000)/10:null; })}; }), months)
-  });
-}
-function cnsuvDrawRank() {
-  var c = cnsuvGetChart('ec-cnsuv-rank'); if (!c) return;
-  var months = cnsuvGetMonths(), makers = cnsuvGetMakers();
-  var series = makers.map(function(mk){ return {name:cnsuvJa(mk),type:'line',smooth:false,symbolSize:5,color:cnsuvColor(mk),connectNulls:false,
-      data:months.map(function(m){ var e=cnsuvFind(m,mk); return e?e.rank:null; })}; });
-  // 縦軸の下限：表示中メーカーの最下位に合わせる（最低10位）
-  var maxRank = 10;
-  series.forEach(function(s){ s.data.forEach(function(v){ if (v != null && v > maxRank) maxRank = v; }); });
-  var interval = maxRank > 30 ? 5 : (maxRank > 15 ? 2 : 1);
-  maxRank = Math.ceil(maxRank / interval) * interval;
-  c.setOption({ backgroundColor:'transparent',
-    tooltip:{trigger:'axis',valueFormatter:function(v){return v!=null?v+'位':'圏外';}},
-    legend:{top:8,type:'scroll',textStyle:{fontSize:11}},
-    grid:{left:60,right:20,top:60,bottom:55},
-    xAxis:{type:'category',data:months,axisLabel:{rotate:45,fontSize:10}},
-    // 目盛りを 5,10,15… に揃えるため間隔>1のときは0起点（0は非表示）
-    yAxis:{type:'value',name:'順位',inverse:true,min:interval>1?0:1,max:maxRank,interval:interval,
-      axisLabel:{formatter:function(v){ return v===0?'':v; }}},
-    series: cnsuvAddSeam(series, months)
-  });
-}
-function cnsuvDrawYoy() {
-  var c = cnsuvGetChart('ec-cnsuv-yoy'); if (!c) return;
-  var makers = cnsuvGetMakers();
-  // データ内の最新年とその前年を比較（共通する月のみ）
-  var years = [...new Set(Object.keys(CNSUV_RAW).map(function(m){ return m.slice(0,4); }))].sort();
-  var yB = years[years.length-1], yA = years[years.length-2];
-  var sub = document.getElementById('cnsuvYoySub');
-  if (!yA) {
-    if (sub) sub.textContent = '比較できる前年データがありません';
-    c.setOption({ title:{text:'前年データなし',left:'center',top:'middle',textStyle:{color:'#999',fontSize:14}}, series:[] });
-    return;
-  }
-  if (sub) sub.textContent = yA + '年 vs ' + yB + '年（共通する月のみ）';
-  var mA = Object.keys(CNSUV_RAW).filter(function(m){return m.startsWith(yA);}).sort();
-  var mB = Object.keys(CNSUV_RAW).filter(function(m){return m.startsWith(yB);}).sort();
-  var common = mA.map(function(m){return m.slice(5);}).filter(function(mm){return mB.some(function(m2){return m2.slice(5)===mm;});});
-  var sA = '(' + yA.slice(2) + ')', sB = '(' + yB.slice(2) + ')';
-  var series = [];
-  makers.forEach(function(mk) {
-    series.push({name:cnsuvJa(mk)+sA,type:'bar',color:cnsuvColor(mk),itemStyle:{opacity:0.5},
-      data:common.map(function(mm){ var e=cnsuvFind(yA+'-'+mm,mk); return e?Math.round(e.sales/10000*10)/10:null; })});
-    series.push({name:cnsuvJa(mk)+sB,type:'bar',color:cnsuvColor(mk),
-      data:common.map(function(mm){ var e=cnsuvFind(yB+'-'+mm,mk); return e?Math.round(e.sales/10000*10)/10:null; })});
-  });
-  c.setOption({ backgroundColor:'transparent',
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
-    legend:{top:8,type:'scroll',textStyle:{fontSize:10}},
-    grid:{left:60,right:20,top:80,bottom:40},
-    xAxis:{type:'category',data:common.map(function(mm){return mm+'月';})},
-    yAxis:{type:'value',name:'万台'},
-    series:series
-  });
-}
-
-function cnsuvRefresh() {
-  var active = document.querySelector('#cnsuvChartPills .nav-link.active');
-  if (!active) return;
-  var t = active.getAttribute('data-bs-target');
-  if (t==='#cnsuv-line') cnsuvDrawLine();
-  else if (t==='#cnsuv-bar') cnsuvDrawBar();
-  else if (t==='#cnsuv-share') cnsuvDrawShare();
-  else if (t==='#cnsuv-rank') cnsuvDrawRank();
-  else if (t==='#cnsuv-yoy') cnsuvDrawYoy();
-}
-
-function cnsuvBuildCheckboxes() {
-  var container = document.getElementById('cnsuvMakerCheckboxes');
-  if (!container || container.children.length > 0 || !CNSUV_ALL_MAKERS.length) return;
-
-  var JV_MAKERS = [
-    "上汽大众","一汽-大众","一汽-大众奥迪","上汽通用别克","上汽通用凯迪拉克","上汽通用雪佛兰",
-    "广汽丰田","一汽丰田","广汽本田","东风本田","东风日产",
-    "华晨宝马","北京奔驰","北京现代","沃尔沃亚太","特斯拉中国","一汽-大众捷达",
-    // 汽车之家の表記
-    "日产","本田","奥迪","一汽奥迪","长安马自达","长安福特","上汽大众斯柯达","悦达起亚","东风标致","广汽三菱","特斯拉"
-  ];
-  var JV_PRESENT  = JV_MAKERS.filter(function(m){ return CNSUV_ALL_MAKERS.indexOf(m) >= 0; });
-  var CN_MAKERS   = CNSUV_ALL_MAKERS.filter(function(m){ return JV_MAKERS.indexOf(m) < 0; });
-
-  var groups = [
-    { label: '🤝 外資合弁・外資系', makers: JV_PRESENT },
-    { label: '🇨🇳 中国系',          makers: CN_MAKERS  }
-  ];
-
-  function makeRow(makers) {
-    var row = document.createElement('div');
-    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px;';
-    makers.forEach(function(maker) {
-      var lbl = document.createElement('label');
-      lbl.style.cssText = 'cursor:pointer;padding:2px 7px;border-radius:12px;border:1px solid #ddd;font-size:0.78rem;background:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;';
-      var cb = document.createElement('input');
-      cb.type = 'checkbox'; cb.value = maker; cb.className = 'form-check-input m-0';
-      cb.checked = CNSUV_DEFAULT.indexOf(maker) >= 0;
-      cb.addEventListener('change', cnsuvRefresh);
-      var dot = document.createElement('span');
-      dot.style.cssText = 'width:8px;height:8px;border-radius:50%;background:'+cnsuvColor(maker)+';display:inline-block;flex-shrink:0;';
-      lbl.appendChild(cb); lbl.appendChild(dot); lbl.appendChild(document.createTextNode(cnsuvJa(maker)));
-      row.appendChild(lbl);
-    });
-    return row;
-  }
-
-  groups.forEach(function(g) {
-    var row = makeRow(g.makers);
-    var header = document.createElement('div');
-    header.style.cssText = 'width:100%;display:flex;align-items:center;gap:5px;margin-top:7px;margin-bottom:2px;';
-    var title = document.createElement('span');
-    title.style.cssText = 'font-size:0.78rem;font-weight:700;color:#444;white-space:nowrap;';
-    title.textContent = g.label;
-    var btnOn = document.createElement('button');
-    btnOn.className = 'btn btn-outline-secondary btn-sm py-0'; btnOn.style.fontSize='0.7rem'; btnOn.textContent='全ON';
-    btnOn.addEventListener('click', function(){ row.querySelectorAll('input').forEach(function(cb){cb.checked=true;}); cnsuvRefresh(); });
-    var btnOff = document.createElement('button');
-    btnOff.className = 'btn btn-outline-secondary btn-sm py-0'; btnOff.style.fontSize='0.7rem'; btnOff.textContent='全OFF';
-    btnOff.addEventListener('click', function(){ row.querySelectorAll('input').forEach(function(cb){cb.checked=false;}); cnsuvRefresh(); });
-    header.appendChild(title); header.appendChild(btnOn); header.appendChild(btnOff);
-    container.appendChild(header);
-    container.appendChild(row);
-  });
-}
-
-function cnsuvSetup() {
-  if (CNSUV_INITED) return;
-  CNSUV_INITED = true;
-  // チェックボックスはデータ読込後に cnsuvActivate() が作る
-  document.getElementById('cnsuvSource').addEventListener('change', function(){ cnsuvActivate(this.value); });
-  document.querySelectorAll('#cnsuvChartPills .nav-link').forEach(function(btn) {
-    btn.addEventListener('shown.bs.tab', function() {
-      var t = this.getAttribute('data-bs-target');
-      setTimeout(function(){
-        if (t==='#cnsuv-line') cnsuvDrawLine();
-        else if (t==='#cnsuv-bar') cnsuvDrawBar();
-        else if (t==='#cnsuv-share') cnsuvDrawShare();
-        else if (t==='#cnsuv-rank') cnsuvDrawRank();
-        else if (t==='#cnsuv-yoy') cnsuvDrawYoy();
-      }, 50);
-    });
-  });
-  document.getElementById('cnsuvStartYear').addEventListener('change', cnsuvRefresh);
-  document.getElementById('cnsuvEndYear').addEventListener('change', cnsuvRefresh);
-  document.getElementById('cnsuvAllBtn').addEventListener('click', function(){ document.querySelectorAll('#cnsuvMakerCheckboxes input').forEach(function(cb){cb.checked=true;}); cnsuvRefresh(); });
-  document.getElementById('cnsuvNoneBtn').addEventListener('click', function(){ document.querySelectorAll('#cnsuvMakerCheckboxes input').forEach(function(cb){cb.checked=false;}); cnsuvRefresh(); });
-}
-
-document.getElementById('cnsuv-charts-tab').addEventListener('click', function() {
-  setTimeout(async function() {
-    cnsuvSetup();
-    if (!CNSUV_RAW_LOADED) await cnsuvActivate(CNSUV_SOURCE);
-    else cnsuvRefresh();
-  }, 100);
-});
-
-window.addEventListener('resize', __rafThrottle(function() {
-  Object.values(CNSUV_EC).forEach(function(c){ __ecResize(c); });
-}));
 
 /* ========================================
    印刷ボタン：アクティブタブのEChartsをリサイズして

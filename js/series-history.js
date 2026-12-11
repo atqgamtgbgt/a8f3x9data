@@ -29,6 +29,45 @@ function _trendUnits(v) {
   return v >= 10000 ? (Math.round(v / 1000) / 10).toFixed(1) + '万' : v.toLocaleString('ja-JP');
 }
 
+// ===== 月の欠け（2026-12）=====
+// ランキングに載らなかった月も横軸に並べ（以前は詰めていたので、月が抜けても気づけなかった）、理由を出す。
+//   ・その月のランキングが最後まで取れている → 「圏外」（N位より下）
+//   ・その月は途中まで（20件・40件…で止まった）しか取れていない、または1件も無い → 「未取得」
+//   ・載っているのに台数が無い（取得の時に台数が取れなかった月。0 で入っている）→ 「台数不明」
+// 何位まで取れているかは、SERIES_HISTORY の各月の件数から数える。
+// 外資系は毎月100位までにそろえた（2026-12）ので、それより下の順位は使わない（150位まで取れていた月がある）。
+const TREND_FULL = { overall: 100, hezi: 100, energy: 50 };
+let _trendCov = null;
+function _trendCoverage() {
+  if (_trendCov) return _trendCov;
+  const count = (obj, list, maxRank) => (list || []).forEach(e => {
+    if (!e || !e.month || (maxRank && e.rank > maxRank)) return;
+    obj[e.month] = (obj[e.month] || 0) + 1;
+  });
+  const cov = { overall: {}, hezi: {}, energy: {} };
+  Object.values(window.SERIES_HISTORY || {}).forEach(h => {
+    if (!h || typeof h !== 'object') return;
+    if (Array.isArray(h.overall)) count(cov.overall, h.overall);
+    if (Array.isArray(h.hezi)) count(cov.hezi, h.hezi, TREND_FULL.hezi);
+    Object.entries(h.energy || {}).forEach(([id, c]) => count(cov.energy[id] || (cov.energy[id] = {}), c && c.data));
+  });
+  const monthsOf = o => Object.keys(o).sort();
+  cov.months = {
+    overall: monthsOf(cov.overall), hezi: monthsOf(cov.hezi),
+    energy: [...new Set(Object.values(cov.energy).flatMap(monthsOf))].sort(),
+  };
+  return (_trendCov = cov);
+}
+// その月にランキングに載っていない理由 { kind: 'out'（圏外）| 'miss'（未取得）, text }
+function _trendGap(type, id, m) {
+  const cov = _trendCoverage();
+  const n = (type === 'energy' ? (cov.energy[id] || {})[m] : cov[type][m]) || 0;
+  if (!n) return { kind: 'miss', text: 'この月のランキングは取れていません' };
+  if (n < TREND_FULL[type] && n % 20 === 0) return { kind: 'miss', text: `この月は${n}位までしか取れていません（それより下は不明）` };
+  return { kind: 'out', text: `${n}位より下（ランキング圏外）` };
+}
+const TREND_UNKNOWN_NOTE = '台数不明（この月の台数は取れていません）';
+
 function showTrend(carId, name) {
   const data = window.SERIES_HISTORY[carId];
   if (!data) return;
@@ -98,29 +137,58 @@ function _drawTrendChart(type) {
 
   // 系列は「区分」ごとに台数（棒）と順位（線）を同じ名前で作る → 凡例は区分ごとに1つ
   let months = [], groups = [], note = '';
+  let gaps = [], unknown = [], notes = [];   // 月ごと：載っていない理由／台数不明／（エネルギー別）区分ごとの説明
   if ((type === 'overall' && data.overall) || (type === 'hezi' && data.hezi)) {
-    const h = data[type];
-    months = h.map(x => x.month);
+    const full = TREND_FULL[type];
+    const raw = data[type].filter(x => x && x.month);
+    const top = type === 'hezi' ? raw.filter(x => x.rank <= full) : raw;
+    const h = top.length ? top : raw;   // 101位より下にしか載っていない車は、そのまま出す
+    const at = Object.fromEntries(h.map(x => [x.month, x]));
+    const first = h.map(x => x.month).sort()[0] || '';
+    // 初めて載った月から最新の月まで、載らなかった月も並べる
+    months = _trendCoverage().months[type].filter(m => m >= first);
     groups = [{
       name: type === 'overall' ? '総合ランキング' : '外資系ランキング',
-      units: h.map(x => x.units), rank: h.map(x => x.rank),
+      units: months.map(m => (at[m] && at[m].units) ? at[m].units : null),
+      rank: months.map(m => (at[m] ? at[m].rank : null)),
       bar: TREND_COLORS[type], line: TREND_COLORS.rank,
     }];
-    note = type === 'overall' ? '順位は総合ランキング内' : '順位は外資系ランキング内';
+    gaps = months.map(m => (at[m] ? null : _trendGap(type, null, m)));
+    unknown = months.map(m => !!(at[m] && !at[m].units));
+    note = type === 'overall' ? '順位は総合ランキング内（100位まで）' : '順位は外資系ランキング内（100位まで）';
   } else if (type === 'energy' && data.energy) {
     const ids = ['456','4','5','6','1'].filter(id => data.energy[id]);
-    months = [...new Set(ids.flatMap(id => data.energy[id].data.map(d => d.month)))].sort();
+    const at = (id, m) => data.energy[id].data.find(d => d.month === m);
+    const first = ids.flatMap(id => data.energy[id].data.map(d => d.month)).sort()[0] || '';
+    months = _trendCoverage().months.energy.filter(m => m >= first);
     groups = ids.map(id => {
-      const at = m => data.energy[id].data.find(d => d.month === m);
       const col = TREND_COLORS.energy[id] || '#94a3b8';
       return {
         name: TREND_ENERGY_LABEL[id] || data.energy[id].label,
-        units: months.map(m => { const e = at(m); return e ? e.units : null; }),
-        rank:  months.map(m => { const e = at(m); return e ? e.rank : null; }),
+        units: months.map(m => { const e = at(id, m); return (e && e.units) ? e.units : null; }),
+        rank:  months.map(m => { const e = at(id, m); return e ? e.rank : null; }),
         bar: col, line: col,
       };
     });
-    note = '順位はエネルギー別ランキング内（区分ごと）';
+    // 区分ごとの説明（ツールチップ）。どれかの区分が未取得の月は、グラフにも印を付ける
+    notes = months.map(m => ids.map(id => {
+      const name = TREND_ENERGY_LABEL[id] || data.energy[id].label;
+      const e = at(id, m);
+      if (e) return e.units ? null : { name, kind: 'unknown', text: '台数不明' };
+      const g = _trendGap('energy', id, m);
+      return { name, kind: g.kind, text: g.text };
+    }).filter(Boolean));
+    // 帯: どれかの区分が未取得 → 「未取得」（区分が複数なら「一部未取得」）／どの区分にも載っていない → 「圏外」
+    gaps = months.map((m, i) => {
+      const present = ids.filter(id => at(id, m)).length;
+      const miss = notes[i].filter(x => x.kind === 'miss');
+      if (miss.length) return ids.length === 1 ? miss[0] : { kind: 'miss', label: '一部未取得', text: '一部の区分が未取得' };
+      if (!present) return ids.length === 1 ? notes[i][0] : { kind: 'out', text: 'どの区分もランキング圏外' };
+      return null;
+    });
+    // 区分が1つの車は、台数不明の月にグラフの中で「台数不明」と出す（総合・外資系と同じ）
+    if (ids.length === 1) unknown = months.map(m => { const e = at(ids[0], m); return !!(e && !e.units); });
+    note = '順位はエネルギー別ランキング（国産・外資を合わせた全体）の中の順位（区分ごと）';
   } else if (type === 'custom' && data.custom) {
     const c = data.custom;
     months = c.data.map(x => x.month);
@@ -142,8 +210,22 @@ function _drawTrendChart(type) {
   const narrow = box.clientWidth < 560;
   const labels = months.map(_trendMonthLabel);
 
+  // 載らなかった月の帯（上の台数の枠に「圏外」「未取得」、下の順位の枠は帯だけ）
+  const bands = [];
+  gaps.forEach((g, i) => {
+    if (!g) return;
+    const miss = g.kind === 'miss';
+    bands.push([{ xAxis: labels[i], name: g.label || (miss ? (single ? '未取得' : '一部未取得') : '圏外'),
+                  itemStyle: { color: miss ? 'rgba(245,158,11,0.10)' : 'rgba(148,163,184,0.13)' } },
+                { xAxis: labels[i] }]);
+  });
+  const bandLabel = { show: true, position: 'insideBottom', distance: 4, color: '#94a3b8', fontSize: narrow ? 8 : 9,
+                      fontFamily: TREND_FONT };
+  const markBands = withLabel => (bands.length
+    ? { silent: true, data: bands, label: withLabel ? bandLabel : { show: false } } : undefined);
+
   const series = [];
-  groups.forEach(g => {
+  groups.forEach((g, gi) => {
     if (!hasRank) {
       series.push({
         name: single ? '販売台数' : g.name, type: 'bar', data: g.units,
@@ -160,6 +242,7 @@ function _drawTrendChart(type) {
       label: { show: single, position: 'top', color: '#475569', fontSize: narrow ? 9 : 10, fontFamily: TREND_FONT,
                formatter: p => _trendUnits(p.value) },
       labelLayout: { hideOverlap: true },
+      markArea: gi === 0 ? markBands(true) : undefined,
     });
     series.push({
       name: single ? '順位' : g.name, type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: g.rank,
@@ -168,8 +251,18 @@ function _drawTrendChart(type) {
       label: { show: single, position: 'top', color: '#b45309', fontSize: narrow ? 9 : 10, fontFamily: TREND_FONT,
                formatter: p => p.value != null ? p.value + '位' : '' },
       labelLayout: { hideOverlap: true },
+      markArea: gi === 0 ? markBands(false) : undefined,
     });
   });
+  // 台数不明の月：棒の代わりに、台数の枠の下に「台数不明」と出す（順位は線で出る）
+  if (hasRank && single && unknown.some(Boolean)) {
+    series.push({
+      id: '_unknown', name: '台数不明', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, silent: true,
+      data: unknown.map(u => (u ? 0 : null)), symbolSize: 0, tooltip: { show: false },
+      label: { show: true, position: 'top', distance: 2, formatter: '台数\n不明', color: '#94a3b8',
+               fontSize: narrow ? 8 : 9, lineHeight: narrow ? 10 : 11, fontFamily: TREND_FONT },
+    });
+  }
 
   const axisLabel = { color: '#64748b', fontSize: 10, fontFamily: TREND_FONT };
   const unitsAxis = { type: 'value', gridIndex: 0, name: '台数', nameTextStyle: { color: '#64748b', fontSize: 10 }, min: 0,
@@ -188,6 +281,9 @@ function _drawTrendChart(type) {
       trigger: 'axis', axisPointer: { type: 'shadow', link: [{ xAxisIndex: 'all' }] },
       formatter(params) {
         if (!params.length) return '';
+        const i = params[0].dataIndex;
+        const gray = t => `<span style="color:#64748b">${escHtml(t)}</span><br>`;
+        params = params.filter(p => p.seriesId !== '_unknown');
         const rows = {};
         params.forEach(p => {
           if (p.value == null) return;
@@ -195,12 +291,14 @@ function _drawTrendChart(type) {
           if (p.seriesType === 'bar') { r.units = p.value; r.marker = p.marker; }
           else { r.rank = p.value; if (!r.marker) r.marker = p.marker; }
         });
-        let s = `<b>${params[0].axisValue}</b><br>`;
+        let s = `<b>${params.length ? params[0].axisValue : ''}</b><br>`;
         if (single) {
           const u = params.find(p => p.seriesType === 'bar' && p.value != null);
           const k = params.find(p => p.seriesType === 'line' && p.value != null);
           if (u) s += `${u.marker}販売台数: <b>${u.value.toLocaleString('ja-JP')}台</b><br>`;
+          else if (unknown[i]) s += gray(TREND_UNKNOWN_NOTE);
           if (k) s += `${k.marker}順位: <b>${k.value}位</b><br>`;
+          if (gaps[i]) s += gray(gaps[i].text);
           return s;
         }
         Object.keys(rows).forEach(n => {
@@ -208,10 +306,12 @@ function _drawTrendChart(type) {
           s += `${r.marker}${n}: <b>${r.units != null ? r.units.toLocaleString('ja-JP') + '台' : '—'}</b>` +
                (r.rank != null ? `（${r.rank}位）` : '') + '<br>';
         });
+        (notes[i] || []).forEach(x => { s += gray(`${x.name}: ${x.kind === 'unknown' ? TREND_UNKNOWN_NOTE : x.text}`); });
         return s;
       }
     },
-    legend: { top: 0, left: 'center', textStyle: { color: '#475569', fontSize: 11 }, itemWidth: 14, itemHeight: 10, itemGap: 10 },
+    legend: { top: 0, left: 'center', textStyle: { color: '#475569', fontSize: 11 }, itemWidth: 14, itemHeight: 10, itemGap: 10,
+              data: [...new Set(series.filter(x => x.id !== '_unknown').map(x => x.name))] },
     axisPointer: { link: [{ xAxisIndex: 'all' }] },
     grid: [
       { left: narrow ? 44 : 56, right: 16, top: single ? 52 : (narrow ? 64 : 52), bottom: '36%' },
@@ -225,7 +325,9 @@ function _drawTrendChart(type) {
     ],
     yAxis: [
       { type: 'value', gridIndex: 0, name: '台数', nameTextStyle: { color: '#64748b', fontSize: 10 }, min: 0,
-        axisLabel: Object.assign({ formatter: v => v >= 10000 ? (v / 10000) + '万' : v.toLocaleString('ja-JP') }, axisLabel),
+        // 台数が1か月も無い（全部「台数不明」か「圏外」）ときは、意味の無い 0〜1 の目盛りを出さない
+        axisLabel: Object.assign({ show: groups.some(g => g.units.some(v => v != null)),
+                                   formatter: v => v >= 10000 ? (v / 10000) + '万' : v.toLocaleString('ja-JP') }, axisLabel),
         splitLine: { lineStyle: { color: '#eef2f7' } } },
       { type: 'value', gridIndex: 1,  // 目盛りに「位」が付くので軸名は省く（上下反転の軸で、名前が値ラベルと重なるため）
         inverse: true, min: 1, max: Math.max(maxRank + 2, 5), minInterval: 1, splitNumber: 2,

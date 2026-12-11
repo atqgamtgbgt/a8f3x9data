@@ -329,6 +329,8 @@ async function fetchSeriesUrls(source) {
 function formatCnyPrice(priceStr) {
   const value = String(priceStr ?? '').trim();
   if (!value) return '';
+  // 「暂无报价」（汽车之家で価格が出ていない車）など数字の無い値は、「元」を付けずに日本語で出す
+  if (!/\d/.test(value)) return '価格情報なし';
   const match = /^(\d+(?:\.\d+)?)(?:\s*[-~〜～]\s*(\d+(?:\.\d+)?))?\s*万(?:元)?$/.exec(value);
   if (!match) return /元$/.test(value) ? value : value + '元';
   const amount = part => new Intl.NumberFormat('ja-JP').format(Math.round(Number(part) * 10000));

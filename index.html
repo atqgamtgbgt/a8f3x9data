@@ -1366,6 +1366,18 @@ header {
     padding-bottom: 5px;
   }
 }
+/* ランキング表の見出しの区切り線（ごく薄く、高さの真ん中あたりだけ） */
+table.car-table thead th.rk-th {
+  position: relative;
+}
+table.car-table thead th.rk-th + th.rk-th::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 28%;
+  bottom: 28%;
+  border-left: 1px solid #e3e7ec;
+}
 /* ページのいちばん下の小さなリンク（試作ページ） */
 .site-footnote {
   margin: 36px 0 84px;   /* 右下の丸いボタンに隠れないよう、下を広めにあける */
@@ -18000,9 +18012,16 @@ window.addEventListener('resize', __rafThrottle(function(){
     if (!row) return;
     var labels = row.cells.length === 8 ? LABELS8 : (row.cells.length === 7 ? LABELS7 : null);
     if (!labels) return;
+    // 写真の列（見出しが空）は「車種」とまとめる（見出しの区切り線が写真と車名の間に入らないように）
+    var cells = [];
+    for (var i = 0; i < labels.length; i++) {
+      if (labels[i] === '' && labels[i + 1] === '車種') { cells.push(['車種', 2]); i++; continue; }
+      cells.push([labels[i], 1]);
+    }
     var thead = document.createElement('thead');
-    thead.innerHTML = '<tr>' + labels.map(function(t){
-      return '<th style="font-size:12px;color:#6c757d;font-weight:600;white-space:nowrap;text-align:center;border-bottom:2px solid #dee2e6">' + t + '</th>';
+    thead.innerHTML = '<tr>' + cells.map(function(c){
+      return '<th class="rk-th"' + (c[1] > 1 ? ' colspan="' + c[1] + '"' : '') +
+        ' style="font-size:12px;color:#6c757d;font-weight:600;white-space:nowrap;text-align:center;border-bottom:2px solid #dee2e6">' + c[0] + '</th>';
     }).join('') + '</tr>';
     tbl.insertBefore(thead, tb);
   }

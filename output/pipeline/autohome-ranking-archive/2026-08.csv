@@ -38,7 +38,7 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 37,长城H10,Chang Cheng H10,10178,,https://www.autohome.com.cn/8586/#pvareaid=6861512,20.98-23.18万,./images/by_series/8586_ac289bf6.png,哈弗,Haval（哈弗）
 38,海鸥,シーガル (Seagull),10103,5.0,https://www.autohome.com.cn/6762/#pvareaid=6861512,6.98-8.59万,./images/by_series/6762_304bc195.png,比亚迪,BYD
 39,问界M9,AITO M9,10098,-6.0,https://www.autohome.com.cn/7207/#pvareaid=6861512,47.98-65.98万,./images/by_series/7207_bd10b070.png,AITO 问界,AITO（問界）
-40,理想L6,L6,9918,125.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,,./images/by_series/6950_5b6c47d6.png,理想汽车,Li Auto
+40,理想L6,L6,9918,125.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,24.98万,./images/by_series/6950_5b6c47d6.png,理想汽车,Li Auto
 41,锋兰达,フロントランダー,9848,-5.0,https://www.autohome.com.cn/6414/#pvareaid=6861512,13.28-17.28万,./images/by_series/6414_436399e7.png,丰田,トヨタ
 42,宝马3系,3シリーズ,9725,-14.0,https://www.autohome.com.cn/66/#pvareaid=6861512,25.80-33.80万,./images/by_series/66_42d48ffb.png,宝马,BMW
 43,深蓝S05,Deepal S05,9246,19.0,https://www.autohome.com.cn/7740/#pvareaid=6861512,11.99-15.19万,./images/by_series/7740_38328c9e.png,深蓝汽车,Deepal（深藍）
@@ -81,7 +81,7 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 80,奥迪Q5L,Q5L,6042,3.0,https://www.autohome.com.cn/4851/#pvareaid=6861512,30.98-39.98万,./images/by_series/4851_eeb1b11e.png,奥迪,Audi
 81,海豹08,Hai Bao 08,6038,103.0,https://www.autohome.com.cn/8485/#pvareaid=6861512,19.69-23.99万,./images/by_series/8485_3d664757.png,比亚迪,BYD
 82,零跑D19,Ling Pao D19,6034,-47.0,https://www.autohome.com.cn/8273/#pvareaid=6861512,21.98-26.98万,./images/by_series/8273_de27ab88.png,零跑汽车,Leapmotor
-83,坦克300新能源,Tank 300 New Energy,6025,42.0,https://www.autohome.com.cn/7210/#pvareaid=6861512,,./images/by_series/7210_0ec2f6f6.png,坦克,Tank（坦克）
+83,坦克300新能源,Tank 300 New Energy,6025,42.0,https://www.autohome.com.cn/7210/#pvareaid=6861512,24.98万,./images/by_series/7210_0ec2f6f6.png,坦克,Tank（坦克）
 84,逸动,Eado,6013,-3.0,https://www.autohome.com.cn/2429/#pvareaid=6861512,7.29-9.99万,./images/by_series/2429_30ad1140.png,长安,長安
 85,途岳,トゥアレ (Tharu),5930,11.0,https://www.autohome.com.cn/4745/#pvareaid=6861512,12.59-19.76万,./images/by_series/4745_2e242b08.png,大众,Volkswagen
 86,宝马X3,X3,5927,-18.0,https://www.autohome.com.cn/4658/#pvareaid=6861512,31.80-39.80万,./images/by_series/4658_e45bfe63.png,宝马,BMW

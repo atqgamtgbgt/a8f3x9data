@@ -64,7 +64,7 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 63,问界M9,AITO M9,8548,-5.0,https://www.autohome.com.cn/7207/,47.98-65.98万,./images/by_series/7207_1d69df16.png,AITO 问界,609,AITO（問界）
 64,卡罗拉,カローラ,8136,12.0,https://www.autohome.com.cn/526/,11.88-14.98万,./images/by_series/526_3e9e202f.png,丰田,3,トヨタ
 65,探岳,タイロン (Tayron),7904,-24.0,https://www.autohome.com.cn/4744/,19.89-25.99万,./images/by_series/4744_b688f35c.png,大众,1,Volkswagen
-66,理想L6,L6,7826,-19.0,https://www.autohome.com.cn/6950/,,./images/by_series/6950_5b6c47d6.png,理想汽车,345,Li Auto
+66,理想L6,L6,7826,-19.0,https://www.autohome.com.cn/6950/,24.98万,./images/by_series/6950_5b6c47d6.png,理想汽车,345,Li Auto
 67,本田CR-V,CR-V,7769,-13.0,https://www.autohome.com.cn/314/,13.79-27.59万,./images/by_series/314_36752b01.png,本田,14,ホンダ
 68,迈腾,マゴタン (Magotan),7756,-29.0,https://www.autohome.com.cn/496/,17.49-24.69万,./images/by_series/496_6cb28c0a.png,大众,1,Volkswagen
 69,奔驰GLC,GLC,7746,-2.0,https://www.autohome.com.cn/3862/,34.98-46.28万,./images/by_series/3862_60e5d9b3.png,奔驰,36,Mercedes-Benz

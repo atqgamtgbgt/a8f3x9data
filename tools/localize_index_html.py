@@ -19,10 +19,8 @@ INDEX = ROOT / "index.html"
 
 # Only display text is changed. Keep data-logo filenames and selectors untouched.
 REPLACEMENTS: tuple[tuple[str, str], ...] = (
-    ('<option value="merged" selected>連結（cnsuv → 汽车之家）</option>',
-     '<option value="merged" selected>連結（cnsuv → Autohome）</option>'),
-    ('<option value="autohome">汽车之家のみ（2026年3月〜）</option>',
-     '<option value="autohome">Autohomeのみ（2026年3月〜）</option>'),
+    # メーカー販売ランキングの「連結（cnsuv → Autohome）」「Autohomeのみ」の選択肢は、易車データに
+    # 作り直したとき（2026-12-10）に index.html から無くなったので、ここからも外した
     ('<div class="huawei-title">华为 五界三境</div>',
      '<div class="huawei-title">ファーウェイ「五界三境」</div>'),
     ('<div class="huawei-brand-name">问界<br>',

@@ -1350,12 +1350,34 @@ header {
 .vehicle-launch .vl-sep {
   color: #adb5bd;
 }
+.vehicle-launch {
+  margin-top: 3px;
+}
 @media (min-width: 577px) {
-  /* PC ではリンクが padding 8px のブロックなので、文字の左端をそろえて車名に寄せる */
+  /* PC ではリンクが padding 8px のブロックなので、文字の左端をそろえて車名に寄せる。
+     以前は margin-top: -6px で詰めていたため、車名にホバーしたときの背景がこの行に重なっていた */
   .vehicle-launch {
     padding: 0 8px;
-    margin-top: -6px;
+    margin-top: 2px;
   }
+  /* 車名のリンクは上下の余白を少し詰め、行の高さを変えずにこの行との間をあける */
+  .car-table td a:has(> .vehicle-name-wrapper) {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}
+/* ページのいちばん下の小さなリンク（試作ページ） */
+.site-footnote {
+  margin: 36px 0 84px;   /* 右下の丸いボタンに隠れないよう、下を広めにあける */
+  text-align: center;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+.site-footnote a {
+  color: #94a3b8;
+}
+.site-footnote a:hover {
+  color: #64748b;
 }
 
 /* リンク内の車両名表示の下線を完全に削除 */
@@ -3956,8 +3978,6 @@ body.tray-open { padding-bottom: 105px; }
 
   <div class="container mt-3">
 
-    <!-- 説明文 -->
-    <p class="site-description" style="padding:10px 14px;margin-bottom:12px">（あくまで実験的）｜<a href="supply-chain/">サプライチェーン分析（試作）：なぜ中国では自動車を安く作れるのか →</a></p>
 
     <!-- 印刷ボタン（一時削除） -->
 
@@ -9851,6 +9871,9 @@ body.tray-open { padding-bottom: 105px; }
       </div><!-- end cds-super-content -->
 
     </div><!-- end mainTabsContent -->
+
+    <!-- 試作ページへのリンク（目立たないよう、ページのいちばん下に小さく） -->
+    <p class="site-footnote">試作：<a href="supply-chain/">サプライチェーン分析（なぜ中国では自動車を安く作れるのか）</a></p>
   </div>
 
   <!-- モーダル: 仕様 -->
@@ -17979,7 +18002,7 @@ window.addEventListener('resize', __rafThrottle(function(){
     if (!labels) return;
     var thead = document.createElement('thead');
     thead.innerHTML = '<tr>' + labels.map(function(t){
-      return '<th style="font-size:12px;color:#6c757d;font-weight:600;white-space:nowrap;border-bottom:2px solid #dee2e6">' + t + '</th>';
+      return '<th style="font-size:12px;color:#6c757d;font-weight:600;white-space:nowrap;text-align:center;border-bottom:2px solid #dee2e6">' + t + '</th>';
     }).join('') + '</tr>';
     tbl.insertBefore(thead, tb);
   }

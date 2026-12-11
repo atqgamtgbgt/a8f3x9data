@@ -32,7 +32,7 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 31,探岳,タイロン (Tayron),11044,-5.0,https://www.autohome.com.cn/4744/#pvareaid=6861512,19.89-25.99万,./images/by_series/4744_8f249a49.png,大众,Volkswagen
 32,大唐,大唐,10997,30.0,https://www.autohome.com.cn/8102/#pvareaid=6861512,23.99-30.99万,./images/by_series/8102_fd596aee.png,比亚迪,BYD
 33,迈腾,マゴタン (Magotan),10883,-4.0,https://www.autohome.com.cn/496/#pvareaid=6861512,17.49-24.69万,./images/by_series/496_5ac1491c.png,大众,Volkswagen
-34,理想L6,L6,10666,6.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,,./images/by_series/6950_e63f24be.png,理想汽车,Li Auto
+34,理想L6,L6,10666,6.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,24.98万,./images/by_series/6950_e63f24be.png,理想汽车,Li Auto
 35,缤越,Coolray,10658,1.0,https://www.autohome.com.cn/4701/#pvareaid=6861512,6.68-9.78万,./images/by_series/4701_02971080.png,吉利汽车,Geely（吉利）
 36,秦PLUS,Qin PLUS,10652,-8.0,https://www.autohome.com.cn/5964/#pvareaid=6861512,7.98-17.98万,./images/by_series/5964_48dee1f1.png,比亚迪,BYD
 37,蔚来ES8,NIO ES8,10539,-5.0,https://www.autohome.com.cn/4427/#pvareaid=6861512,38.28-44.68万,./images/by_series/4427_fc798676.png,蔚来,蔚来
@@ -81,7 +81,7 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 80,艾瑞泽8,Arrizo 8,6705,7.0,https://www.autohome.com.cn/6664/#pvareaid=6861512,9.99-14.89万,./images/by_series/6664_18fbc799.png,奇瑞,Chery（奇瑞）
 81,星光L,星光L,6659,-8.0,https://www.autohome.com.cn/8468/#pvareaid=6861512,11.28-13.58万,./images/by_series/8468_e579946b.png,五菱汽车,Wuling（五菱）
 82,海豹05 DM-i,シール05 DM-i (Seal 05 DM-i),6546,8.0,https://www.autohome.com.cn/7981/#pvareaid=6861512,7.98-11.58万,./images/by_series/7981_1610014d.png,比亚迪,BYD
-83,坦克300新能源,坦克300新能源,6466,,https://www.autohome.com.cn/7210/#pvareaid=6861512,,./images/by_series/7210_0ec2f6f6.png,坦克,坦克
+83,坦克300新能源,坦克300新能源,6466,,https://www.autohome.com.cn/7210/#pvareaid=6861512,24.98万,./images/by_series/7210_0ec2f6f6.png,坦克,坦克
 84,红旗H5,H5,6417,26.0,https://www.autohome.com.cn/4410/#pvareaid=6861512,15.98-21.58万,./images/by_series/4410_2f16de82.png,红旗,紅旗
 85,风云A9,風雲A9,6393,4.0,https://www.autohome.com.cn/7853/#pvareaid=6861512,10.99-16.19万,./images/by_series/7853_20f384be.png,奇瑞风云,Chery Fengyun（奇瑞風雲）
 86,奥迪Q5L,Q5L,6172,-6.0,https://www.autohome.com.cn/4851/#pvareaid=6861512,30.98-39.98万,./images/by_series/4851_eeb1b11e.png,奥迪,Audi

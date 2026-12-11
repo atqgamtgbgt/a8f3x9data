@@ -44,7 +44,7 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 43,长安启源Q06,Changan Qiyuan Q06,10105,121.0,https://www.autohome.com.cn/8589/#pvareaid=6861512,13.99-16.99万,./images/by_series/8589_a4143672.png,长安启源,582,長安啓源
 44,小米YU7,YU7,10037,-15.0,https://www.autohome.com.cn/7793/#pvareaid=6861512,23.35-38.99万,./images/by_series/7793_8e1156a4.png,小米汽车,489,Xiaomi（小米）
 45,缤越,Coolray,9850,-10.0,https://www.autohome.com.cn/4701/#pvareaid=6861512,6.68-9.78万,./images/by_series/4701_3d6315ca.png,吉利汽车,25,Geely（吉利）
-46,理想L6,L6,9727,-12.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,,./images/by_series/6950_e63f24be.png,理想汽车,345,Li Auto
+46,理想L6,L6,9727,-12.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,24.98万,./images/by_series/6950_e63f24be.png,理想汽车,345,Li Auto
 47,秦PLUS,Qin PLUS,9546,-11.0,https://www.autohome.com.cn/5964/#pvareaid=6861512,7.98-17.98万,./images/by_series/5964_aaf1c917.png,比亚迪,75,BYD
 48,零跑B10,B10,9399,-7.0,https://www.autohome.com.cn/7877/#pvareaid=6861512,9.98-14.98万,./images/by_series/7877_b71faa6c.png,零跑汽车,318,Leapmotor
 49,威兰达,ウィランダー,9297,4.0,https://www.autohome.com.cn/5472/#pvareaid=6861512,16.98-23.08万,./images/by_series/5472_962ab92f.png,丰田,3,トヨタ
@@ -97,5 +97,5 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 96,风云A9,Fengyun A9,5540,-11.0,https://www.autohome.com.cn/7853/#pvareaid=6861512,10.99-16.19万,./images/by_series/7853_20f384be.png,奇瑞风云,634,Chery Fengyun（奇瑞風雲）
 97,捷途X70,X70,5527,-2.0,https://www.autohome.com.cn/4683/#pvareaid=6861512,9.99-14.99万,./images/by_series/4683_34bc4ceb.png,捷途,319,Jetour（捷途）
 98,赛那SIENNA,シエナ,5525,-4.0,https://www.autohome.com.cn/6272/#pvareaid=6861512,29.88-39.38万,./images/by_series/6272_2915985e.png,丰田,3,トヨタ
-99,理想i9,Li Xiang i9,5460,93.0,https://www.autohome.com.cn/8727/#pvareaid=6861512,,./images/by_series/8727_838fd96d.png,理想汽车,345,Li Auto
+99,理想i9,Li Xiang i9,5460,93.0,https://www.autohome.com.cn/8727/#pvareaid=6861512,36.98万,./images/by_series/8727_838fd96d.png,理想汽车,345,Li Auto
 100,长安CS75PLUS,CS75 Plus,5372,2.0,https://www.autohome.com.cn/5179/#pvareaid=6861512,10.89-14.39万,./images/by_series/5179_00cc24d5.png,长安,76,長安

@@ -73,8 +73,8 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 72,缤果S,Binguo S,5883,-26.0,https://www.autohome.com.cn/8189/#pvareaid=6861512,6.68-8.98万,./images/by_series/8189_66c04414.png,五菱汽车,Wuling（五菱）
 73,银河E5,Galaxy E5,5876,9.0,https://www.autohome.com.cn/7650/#pvareaid=6861512,10.98-17.98万,./images/by_series/7650_cb82887d.png,吉利银河,Geely Galaxy（吉利銀河）
 74,瑞虎8,Tiggo 8,5859,-22.0,https://www.autohome.com.cn/4693/#pvareaid=6861512,9.99-12.99万,./images/by_series/4693_5ef737a0.png,奇瑞,Chery（奇瑞）
-75,奔腾小马,Pony,5846,,https://www.autohome.com.cn/7231/#pvareaid=6861512,3.49-5.39万,./images/by_series/7231_2e001ecf.png,奔腾,Bestune（奔騰）
-76,理想L6,L6,5560,-15.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,24.98-27.98万,./images/by_series/6950_2e001ecf.png,理想汽车,Li Auto
+75,奔腾小马,Pony,5846,,https://www.autohome.com.cn/7231/#pvareaid=6861512,3.49-5.39万,./images/by_series/7231_1a527b9b.png,奔腾,Bestune（奔騰）
+76,理想L6,L6,5560,-15.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,24.98-27.98万,./images/by_series/6950_2d37dda3.png,理想汽车,Li Auto
 77,威兰达,ウィランダー,5528,-22.0,https://www.autohome.com.cn/5472/#pvareaid=6861512,16.98-23.08万,./images/by_series/5472_962ab92f.png,丰田,トヨタ
 78,昂科威Plus,Envision Plus,5464,-44.0,https://www.autohome.com.cn/3554/#pvareaid=6861512,22.99-25.99万,./images/by_series/3554_5674c06a.png,别克,Buick
 79,哈弗猛龙新能源,Raptor,5441,93.0,https://www.autohome.com.cn/7298/#pvareaid=6861512,17.38-20.88万,./images/by_series/7298_8d1e0cd8.png,哈弗,Haval（哈弗）
@@ -173,8 +173,8 @@ rank,name,global_name,units,delta_vs_last_month,link,price,image_url,manufacture
 72,缤果S,Binguo S,5883,-26.0,https://www.autohome.com.cn/8189/#pvareaid=6861512,6.68-8.98万,./images/by_series/8189_66c04414.png,五菱汽车,Wuling（五菱）
 73,银河E5,Galaxy E5,5876,9.0,https://www.autohome.com.cn/7650/#pvareaid=6861512,10.98-17.98万,./images/by_series/7650_cb82887d.png,吉利银河,Geely Galaxy（吉利銀河）
 74,瑞虎8,Tiggo 8,5859,-22.0,https://www.autohome.com.cn/4693/#pvareaid=6861512,9.99-12.99万,./images/by_series/4693_5ef737a0.png,奇瑞,Chery（奇瑞）
-75,奔腾小马,Pony,5846,,https://www.autohome.com.cn/7231/#pvareaid=6861512,3.49-5.39万,./images/by_series/7231_2e001ecf.png,奔腾,Bestune（奔騰）
-76,理想L6,L6,5560,-15.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,24.98-27.98万,./images/by_series/6950_2e001ecf.png,理想汽车,Li Auto
+75,奔腾小马,Pony,5846,,https://www.autohome.com.cn/7231/#pvareaid=6861512,3.49-5.39万,./images/by_series/7231_1a527b9b.png,奔腾,Bestune（奔騰）
+76,理想L6,L6,5560,-15.0,https://www.autohome.com.cn/6950/#pvareaid=6861512,24.98-27.98万,./images/by_series/6950_2d37dda3.png,理想汽车,Li Auto
 77,威兰达,ウィランダー,5528,-22.0,https://www.autohome.com.cn/5472/#pvareaid=6861512,16.98-23.08万,./images/by_series/5472_962ab92f.png,丰田,トヨタ
 78,昂科威Plus,Envision Plus,5464,-44.0,https://www.autohome.com.cn/3554/#pvareaid=6861512,22.99-25.99万,./images/by_series/3554_5674c06a.png,别克,Buick
 79,哈弗猛龙新能源,Raptor,5441,93.0,https://www.autohome.com.cn/7298/#pvareaid=6861512,17.38-20.88万,./images/by_series/7298_8d1e0cd8.png,哈弗,Haval（哈弗）

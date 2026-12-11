@@ -1,6 +1,7 @@
 ﻿セクション,セクション_ja,項目,項目_ja,2027年モデル 1.5TD i HEV 启星版,2027年モデル 1.5TD i HEV 逐星版,2027年モデル 1.5TD i HEV 朗星版,2027年モデル 1.5TD i HEV 曜星版,2027年モデル 2.0TD 悦享版,2027年モデル 2.0TD 动享版,2027年モデル 2.0TD 驾享版,2027年モデル 2.0TD 驭享版
+基本参数,基本仕様,经销商报价,ディーラー販売価格（元）,"10.97万元（日本円 約2,303,700円）","11.97万元（日本円 約2,513,700円）","12.97万元（日本円 約2,723,700円）","13.97万元（日本円 約2,933,700円）","11.37万元（日本円 約2,387,700円）","12.37万元（日本円 約2,597,700円）","13.37万元（日本円 約2,807,700円）","14.37万元（日本円 約3,017,700円）"
+,nan,购车优惠,購入特典,"<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>解体で最大<span class=""tw-font-medium tw-text-[#FF6A00]"">6000元</span>現金</span> <span class=""tw-flex tw-items-center"">ブラインドボックス<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>"
 基本参数,基本仕様,厂商指导价(元),メーカー希望小売価格(元),"11.97万元（日本円 約2,513,700円）","12.97万元（日本円 約2,723,700円）","13.97万元（日本円 約2,933,700円）","14.97万元（日本円 約3,143,700円）","12.37万元（日本円 約2,597,700円）","13.37万元（日本円 約2,807,700円）","14.37万元（日本円 約3,017,700円）","15.37万元（日本円 約3,227,700円）"
-基本参数,基本仕様,经销商报价,ディーラー販売価格（元）,暂无,暂无,暂无,暂无,暂无,暂无,暂无,暂无
 基本参数,基本仕様,厂商,メーカー,ジーリー自動車,ジーリー自動車,ジーリー自動車,ジーリー自動車,ジーリー自動車,ジーリー自動車,ジーリー自動車,ジーリー自動車
 基本参数,基本仕様,级别,クラス,ミッドサイズカー,ミッドサイズカー,ミッドサイズカー,ミッドサイズカー,ミッドサイズカー,ミッドサイズカー,ミッドサイズカー,ミッドサイズカー
 基本参数,基本仕様,能源类型,エネルギータイプ,ハイブリッド,ハイブリッド,ハイブリッド,ハイブリッド,ガソリン,ガソリン,ガソリン,ガソリン
@@ -59,6 +60,8 @@
 电动机,モーター,电动机总扭矩(N·m),モーター総トルク(N·m),262,262,262,262,-,-,-,-
 电动机,モーター,驱动电机数,駆動モーター数,単モーター,単モーター,単モーター,単モーター,-,-,-,-
 电动机,モーター,电机布局,モーター配置,フロントエンジン,フロントエンジン,フロントエンジン,フロントエンジン,-,-,-,-
+电池/充电,电池/充电,电池类型,バッテリー種類,● 三元リチウム電池,● 三元リチウム電池,● 三元リチウム電池,● 三元リチウム電池,-,-,-,-
+电池/充电,电池/充电,电芯品牌,電池セルブランド,● 吉曜通行,● 吉曜通行,● 吉曜通行,● 吉曜通行,-,-,-,-
 变速箱,トランスミッション,简称,略称,1速DHT,1速DHT,1速DHT,1速DHT,8速AT（マニュアルモード付）,8速AT（マニュアルモード付）,8速AT（マニュアルモード付）,8速AT（マニュアルモード付）
 变速箱,トランスミッション,挡位个数,段数,1,1,1,1,8,8,8,8
 变速箱,トランスミッション,变速箱类型,トランスミッション形式,ハイブリッド専用トランスミッション（DHT）,ハイブリッド専用トランスミッション（DHT）,ハイブリッド専用トランスミッション（DHT）,ハイブリッド専用トランスミッション（DHT）,マニュアルモード付AT,マニュアルモード付AT,マニュアルモード付AT,マニュアルモード付AT

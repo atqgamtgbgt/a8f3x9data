@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-11T03:30:52+00:00",
+ "updated_at": "2026-12-11T14:27:41+00:00",
  "articles": [
+  {
+   "id": "1113413912",
+   "title": "2026年11月全国乘用车市场运行特征分析",
+   "published_at": "2026-12-11T14:35+08:00",
+   "url": "https://www.sohu.com/a/1113413912_115312",
+   "topic": "market",
+   "topic_label": "乗用車市場",
+   "path": "cds/articles/2026/12/1113413912",
+   "image_count": 15,
+   "images_saved": 15,
+   "text_chars": 1985,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  在11月车市大盘依然承压、同比显著下滑的背景下，出口的强劲表现仍是支撑车企销量的关键变量，且出口结构继续呈现明显的“中低价主流车型”特征，这直接促进了主流自主品牌在业绩分化中表现更为突出。具体来看，11月乘用车出口（含整车与CKD）超88万辆，同比增长超46%，",
+   "content_method": "pc:lxml:#mp-editor",
+   "thumb": "cds/articles/2026/12/1113413912/img/01.jpg",
+   "fetched_at": "2026-12-11T14:27:39+00:00"
+  },
   {
    "id": "1112400061",
    "title": "1-11月中国汽车出口1092万台增49%，出口额1906亿美元增52%",

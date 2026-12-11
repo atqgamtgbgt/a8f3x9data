@@ -41,7 +41,7 @@
      "global_name": "Pony",
      "manufacturer": "奔腾",
      "manufacturer_ja": "Bestune（奔騰）",
-     "image_url": "public/autohome_energy/guochan/images/4/45_44_奔腾小马.png",
+     "image_url": "./images/by_series/7231_1a527b9b.png",
      "link": "https://www.autohome.com.cn/7231/"
     },
     {
@@ -50,6 +50,10 @@
      "price": "4.69-5.09万",
      "units": 3444,
      "series_id": "6924",
+     "global_name": "Panda",
+     "manufacturer": "吉利银河",
+     "manufacturer_ja": "Geely Galaxy（吉利銀河）",
+     "image_url": "./images/by_series/6924_f9ee19a3.png",
      "link": "https://www.autohome.com.cn/6924/"
     },
     {
@@ -58,6 +62,10 @@
      "price": "4.60-6.09万",
      "units": 2319,
      "series_id": "2139",
+     "global_name": "Wuling Hongguang",
+     "manufacturer": "五菱汽车",
+     "manufacturer_ja": "Wuling（五菱）",
+     "image_url": "./images/by_series/2139_3d9636e9.png",
      "link": "https://www.autohome.com.cn/2139/"
     },
     {
@@ -66,6 +74,10 @@
      "price": "4.79-6.99万",
      "units": 951,
      "series_id": "6845",
+     "global_name": "凯翼拾月",
+     "manufacturer": "凯翼",
+     "manufacturer_ja": "凯翼",
+     "image_url": "./images/by_series/6845_844ef1d7.png",
      "link": "https://www.autohome.com.cn/6845/"
     },
     {
@@ -74,6 +86,10 @@
      "price": "4.69-5.09万",
      "units": 870,
      "series_id": "8191",
+     "global_name": "睿蓝蓝气球",
+     "manufacturer": "睿蓝汽车",
+     "manufacturer_ja": "睿蓝汽车",
+     "image_url": "./images/by_series/8191_c768ba0e.png",
      "link": "https://www.autohome.com.cn/8191/"
     },
     {
@@ -82,6 +98,10 @@
      "price": "4.69-5.44万",
      "units": 634,
      "series_id": "2566",
+     "global_name": "欧诺S",
+     "manufacturer": "长安凯程",
+     "manufacturer_ja": "长安凯程",
+     "image_url": "./images/by_series/2566_47479474.png",
      "link": "https://www.autohome.com.cn/2566/"
     },
     {
@@ -90,6 +110,10 @@
      "price": "3.69-4.99万",
      "units": 573,
      "series_id": "6309",
+     "global_name": "QQ冰淇淋",
+     "manufacturer": "奇瑞QQ",
+     "manufacturer_ja": "Chery（奇瑞）",
+     "image_url": "./images/by_series/6309_46419d70.png",
      "link": "https://www.autohome.com.cn/6309/"
     },
     {
@@ -98,6 +122,10 @@
      "price": "4.19-4.49万",
      "units": 413,
      "series_id": "6720",
+     "global_name": "易至EV2",
+     "manufacturer": "江铃集团新能源",
+     "manufacturer_ja": "江铃集团新能源",
+     "image_url": "./images/by_series/6720_354515a3.png",
      "link": "https://www.autohome.com.cn/6720/"
     },
     {
@@ -106,6 +134,10 @@
      "price": "4.19-6.19万",
      "units": 330,
      "series_id": "5724",
+     "global_name": "凌宝BOX",
+     "manufacturer": "凌宝汽车",
+     "manufacturer_ja": "凌宝汽车",
+     "image_url": "./images/by_series/5724_d9d99462.png",
      "link": "https://www.autohome.com.cn/5724/"
     },
     {
@@ -114,6 +146,10 @@
      "price": "3.48-4.18万",
      "units": 305,
      "series_id": "6436",
+     "global_name": "凌宝uni",
+     "manufacturer": "凌宝汽车",
+     "manufacturer_ja": "凌宝汽车",
+     "image_url": "./images/by_series/6436_75c65114.png",
      "link": "https://www.autohome.com.cn/6436/"
     },
     {
@@ -122,6 +158,10 @@
      "price": "3.98-5.28万",
      "units": 245,
      "series_id": "8301",
+     "global_name": "埃尚",
+     "manufacturer": "埃尚",
+     "manufacturer_ja": "埃尚",
+     "image_url": "./images/by_series/8301_9266172a.png",
      "link": "https://www.autohome.com.cn/8301/"
     },
     {
@@ -130,6 +170,10 @@
      "price": "4.19-6.88万",
      "units": 5,
      "series_id": "3829",
+     "global_name": "风光330",
+     "manufacturer": "东风风光",
+     "manufacturer_ja": "东风风光",
+     "image_url": "./images/by_series/3829_b240c560.png",
      "link": "https://www.autohome.com.cn/3829/"
     }
    ]
@@ -531,7 +575,7 @@
      "global_name": "Pony",
      "manufacturer": "奔腾",
      "manufacturer_ja": "Bestune（奔騰）",
-     "image_url": "public/autohome_energy/guochan/images/4/45_44_奔腾小马.png",
+     "image_url": "./images/by_series/7231_1a527b9b.png",
      "link": "https://www.autohome.com.cn/7231/"
     },
     {
@@ -543,7 +587,7 @@
      "global_name": "MG 4X",
      "manufacturer": "MG",
      "manufacturer_ja": "MG",
-     "image_url": "public/autohome_energy/guochan/images/4/46_45_MG_4X.png",
+     "image_url": "./images/by_series/8564_4a20677d.png",
      "link": "https://www.autohome.com.cn/8564/"
     },
     {
@@ -567,7 +611,7 @@
      "global_name": "AION RT",
      "manufacturer": "埃安",
      "manufacturer_ja": "埃安",
-     "image_url": "public/autohome_energy/guochan/images/4/47_46_AION_RT.png",
+     "image_url": "./images/by_series/7860_b2ffa236.png",
      "link": "https://www.autohome.com.cn/7860/"
     },
     {
@@ -579,7 +623,7 @@
      "global_name": "Leapmotor Lafa5",
      "manufacturer": "零跑汽车",
      "manufacturer_ja": "Leapmotor",
-     "image_url": "public/autohome_energy/guochan/images/4/49_48_零跑Lafa5.png",
+     "image_url": "./images/by_series/8278_5e6f8c38.png",
      "link": "https://www.autohome.com.cn/8278/"
     },
     {
@@ -588,6 +632,10 @@
      "price": "7.48-12.08万",
      "units": 3588,
      "series_id": "8211",
+     "global_name": "Galaxy Xingyao 6",
+     "manufacturer": "吉利银河",
+     "manufacturer_ja": "Geely Galaxy（吉利銀河）",
+     "image_url": "./images/by_series/8211_3d31c9bb.png",
      "link": "https://www.autohome.com.cn/8211/"
     },
     {
@@ -599,7 +647,7 @@
      "global_name": "X70",
      "manufacturer": "捷途",
      "manufacturer_ja": "Jetour（捷途）",
-     "image_url": "./images/by_series/4683_2e001ecf.png",
+     "image_url": "./images/by_series/4683_34bc4ceb.png",
      "link": "https://www.autohome.com.cn/4683/"
     },
     {
@@ -608,6 +656,10 @@
      "price": "4.69-5.09万",
      "units": 3444,
      "series_id": "6924",
+     "global_name": "Panda",
+     "manufacturer": "吉利银河",
+     "manufacturer_ja": "Geely Galaxy（吉利銀河）",
+     "image_url": "./images/by_series/6924_f9ee19a3.png",
      "link": "https://www.autohome.com.cn/6924/"
     },
     {
@@ -640,6 +692,10 @@
      "price": "7.98-11.58万",
      "units": 2887,
      "series_id": "7981",
+     "global_name": "シール05 DM-i (Seal 05 DM-i)",
+     "manufacturer": "比亚迪",
+     "manufacturer_ja": "BYD",
+     "image_url": "./images/by_series/7981_1b37c699.png",
      "link": "https://www.autohome.com.cn/7981/"
     },
     {
@@ -648,6 +704,10 @@
      "price": "8.98-13.18万",
      "units": 2861,
      "series_id": "8158",
+     "global_name": "銀河A7 EM",
+     "manufacturer": "吉利银河",
+     "manufacturer_ja": "Geely Galaxy（吉利銀河）",
+     "image_url": "./images/by_series/8158_2a24ca7e.png",
      "link": "https://www.autohome.com.cn/8158/"
     },
     {
@@ -680,6 +740,10 @@
      "price": "4.60-6.09万",
      "units": 2319,
      "series_id": "2139",
+     "global_name": "Wuling Hongguang",
+     "manufacturer": "五菱汽车",
+     "manufacturer_ja": "Wuling（五菱）",
+     "image_url": "./images/by_series/2139_3d9636e9.png",
      "link": "https://www.autohome.com.cn/2139/"
     },
     {
@@ -688,6 +752,10 @@
      "price": "6.39-9.09万",
      "units": 2249,
      "series_id": "8569",
+     "global_name": "Leap A05",
+     "manufacturer": "零跑汽车",
+     "manufacturer_ja": "Leapmotor",
+     "image_url": "./images/by_series/8569_7ffeb891.png",
      "link": "https://www.autohome.com.cn/8569/"
     },
     {
@@ -696,6 +764,10 @@
      "price": "7.98-14.99万",
      "units": 2198,
      "series_id": "7899",
+     "global_name": "Bestune Yueyi 03",
+     "manufacturer": "奔腾",
+     "manufacturer_ja": "Bestune（奔騰）",
+     "image_url": "./images/by_series/7899_92219610.png",
      "link": "https://www.autohome.com.cn/7899/"
     },
     {
@@ -704,6 +776,10 @@
      "price": "9.99-14.39万",
      "units": 2164,
      "series_id": "2123",
+     "global_name": "Haval H6",
+     "manufacturer": "哈弗",
+     "manufacturer_ja": "Haval（哈弗）",
+     "image_url": "./images/by_series/2123_8e0c12d8.png",
      "link": "https://www.autohome.com.cn/2123/"
     }
    ]
@@ -1297,7 +1373,7 @@
      "global_name": "ARCFOX Alpha S5",
      "manufacturer": "ARCFOX极狐",
      "manufacturer_ja": "ARCFOX（極狐）",
-     "image_url": "public/autohome_energy/guochan/images/4/42_41_极狐_阿尔法S5.png",
+     "image_url": "./images/by_series/7327_94a63b70.png",
      "link": "https://www.autohome.com.cn/7327/"
     },
     {
@@ -1783,7 +1859,7 @@
      "global_name": "ONVO L60",
      "manufacturer": "乐道",
      "manufacturer_ja": "ONVO（楽道）",
-     "image_url": "public/autohome_energy/guochan/images/4/40_39_乐道L60.png",
+     "image_url": "./images/by_series/7687_93b3e6cf.png",
      "link": "https://www.autohome.com.cn/7687/"
     },
     {
@@ -1795,7 +1871,7 @@
      "global_name": "ARCFOX Alpha S5",
      "manufacturer": "ARCFOX极狐",
      "manufacturer_ja": "ARCFOX（極狐）",
-     "image_url": "public/autohome_energy/guochan/images/4/42_41_极狐_阿尔法S5.png",
+     "image_url": "./images/by_series/7327_94a63b70.png",
      "link": "https://www.autohome.com.cn/7327/"
     },
     {
@@ -1819,7 +1895,7 @@
      "global_name": "H5",
      "manufacturer": "红旗",
      "manufacturer_ja": "紅旗",
-     "image_url": "./images/by_series/4410_778ff228.png",
+     "image_url": "./images/by_series/4410_30103952.png",
      "link": "https://www.autohome.com.cn/4410/"
     },
     {
@@ -1828,6 +1904,10 @@
      "price": "17.58-24.99万",
      "units": 4377,
      "series_id": "8176",
+     "global_name": "Lynk & Co 10",
+     "manufacturer": "领克",
+     "manufacturer_ja": "Lynk & Co",
+     "image_url": "./images/by_series/8176_40c51d90.png",
      "link": "https://www.autohome.com.cn/8176/"
     },
     {
@@ -1851,7 +1931,7 @@
      "global_name": "Trumpchi M8",
      "manufacturer": "广汽传祺",
      "manufacturer_ja": "広汽伝祺",
-     "image_url": "./images/by_series/4174_2e001ecf.png",
+     "image_url": "./images/by_series/4174_f458b2a2.png",
      "link": "https://www.autohome.com.cn/4174/"
     },
     {
@@ -1863,7 +1943,7 @@
      "global_name": "Tiggo 9",
      "manufacturer": "奇瑞",
      "manufacturer_ja": "Chery（奇瑞）",
-     "image_url": "./images/by_series/7072_da874ce1.png",
+     "image_url": "./images/by_series/7072_a6af04ef.png",
      "link": "https://www.autohome.com.cn/7072/"
     },
     {
@@ -1875,7 +1955,7 @@
      "global_name": "Jetour Freeer",
      "manufacturer": "捷途",
      "manufacturer_ja": "Jetour（捷途）",
-     "image_url": "./images/by_series/7828_2e001ecf.png",
+     "image_url": "./images/by_series/7828_5b798407.png",
      "link": "https://www.autohome.com.cn/7828/"
     },
     {
@@ -1896,6 +1976,10 @@
      "price": "12.99-18.69万",
      "units": 3721,
      "series_id": "8435",
+     "global_name": "風雲T9L",
+     "manufacturer": "奇瑞风云",
+     "manufacturer_ja": "Chery Fengyun（奇瑞風雲）",
+     "image_url": "./images/by_series/8435_735cf747.png",
      "link": "https://www.autohome.com.cn/8435/"
     },
     {
@@ -2201,7 +2285,7 @@
      "global_name": "ONVO L60",
      "manufacturer": "乐道",
      "manufacturer_ja": "ONVO（楽道）",
-     "image_url": "public/autohome_energy/guochan/images/4/40_39_乐道L60.png",
+     "image_url": "./images/by_series/7687_93b3e6cf.png",
      "link": "https://www.autohome.com.cn/7687/"
     },
     {
@@ -2225,7 +2309,7 @@
      "global_name": "大唐",
      "manufacturer": "比亚迪",
      "manufacturer_ja": "BYD",
-     "image_url": "public/autohome_energy/guochan/images/4/41_40_大唐.png",
+     "image_url": "./images/by_series/8102_fd596aee.png",
      "link": "https://www.autohome.com.cn/8102/"
     },
     {
@@ -2237,7 +2321,7 @@
      "global_name": "H5",
      "manufacturer": "红旗",
      "manufacturer_ja": "紅旗",
-     "image_url": "./images/by_series/4410_778ff228.png",
+     "image_url": "./images/by_series/4410_30103952.png",
      "link": "https://www.autohome.com.cn/4410/"
     },
     {
@@ -2246,6 +2330,10 @@
      "price": "17.58-24.99万",
      "units": 4377,
      "series_id": "8176",
+     "global_name": "Lynk & Co 10",
+     "manufacturer": "领克",
+     "manufacturer_ja": "Lynk & Co",
+     "image_url": "./images/by_series/8176_40c51d90.png",
      "link": "https://www.autohome.com.cn/8176/"
     },
     {
@@ -2257,7 +2345,7 @@
      "global_name": "Trumpchi M8",
      "manufacturer": "广汽传祺",
      "manufacturer_ja": "広汽伝祺",
-     "image_url": "./images/by_series/4174_2e001ecf.png",
+     "image_url": "./images/by_series/4174_f458b2a2.png",
      "link": "https://www.autohome.com.cn/4174/"
     },
     {
@@ -2269,7 +2357,7 @@
      "global_name": "Tiggo 9",
      "manufacturer": "奇瑞",
      "manufacturer_ja": "Chery（奇瑞）",
-     "image_url": "./images/by_series/7072_da874ce1.png",
+     "image_url": "./images/by_series/7072_a6af04ef.png",
      "link": "https://www.autohome.com.cn/7072/"
     },
     {
@@ -2302,6 +2390,10 @@
      "price": "16.88-22.58万",
      "units": 3527,
      "series_id": "5499",
+     "global_name": "Han",
+     "manufacturer": "比亚迪",
+     "manufacturer_ja": "BYD",
+     "image_url": "./images/by_series/5499_b8fa2d6b.png",
      "link": "https://www.autohome.com.cn/5499/"
     },
     {
@@ -2310,6 +2402,10 @@
      "price": "23.98-32.98万",
      "units": 3515,
      "series_id": "7177",
+     "global_name": "Leopard 5",
+     "manufacturer": "方程豹",
+     "manufacturer_ja": "Fangchengbao（方程豹）",
+     "image_url": "./images/by_series/7177_fea90844.png",
      "link": "https://www.autohome.com.cn/7177/"
     },
     {
@@ -2318,6 +2414,10 @@
      "price": "20.29-26.49万",
      "units": 3352,
      "series_id": "7305",
+     "global_name": "IM LS6",
+     "manufacturer": "智己汽车",
+     "manufacturer_ja": "智己汽车",
+     "image_url": "./images/by_series/7305_8808dfff.png",
      "link": "https://www.autohome.com.cn/7305/"
     },
     {
@@ -2338,6 +2438,10 @@
      "price": "24.28-27.98万",
      "units": 3232,
      "series_id": "8591",
+     "global_name": "乐道L80",
+     "manufacturer": "乐道",
+     "manufacturer_ja": "ONVO（楽道）",
+     "image_url": "./images/by_series/8591_07501e46.png",
      "link": "https://www.autohome.com.cn/8591/"
     },
     {
@@ -2370,6 +2474,10 @@
      "price": "22.98-31.98万",
      "units": 2917,
      "series_id": "8554",
+     "global_name": "尚界Z7T",
+     "manufacturer": "尚界",
+     "manufacturer_ja": "尚界",
+     "image_url": "./images/by_series/8554_e88beefe.png",
      "link": "https://www.autohome.com.cn/8554/"
     },
     {
@@ -2390,6 +2498,10 @@
      "price": "19.59-24.98万",
      "units": 2800,
      "series_id": "4073",
+     "global_name": "比亚迪e5",
+     "manufacturer": "比亚迪",
+     "manufacturer_ja": "BYD",
+     "image_url": "./images/by_series/4073_4e4be1d0.png",
      "link": "https://www.autohome.com.cn/4073/"
     },
     {
@@ -2398,6 +2510,10 @@
      "price": "18.98-23.88万",
      "units": 2756,
      "series_id": "7329",
+     "global_name": "伝祺E8 PHEV",
+     "manufacturer": "广汽传祺",
+     "manufacturer_ja": "広汽伝祺",
+     "image_url": "./images/by_series/7329_542b31ad.png",
      "link": "https://www.autohome.com.cn/7329/"
     },
     {
@@ -2418,6 +2534,10 @@
      "price": "14.99-23.69万",
      "units": 2714,
      "series_id": "7225",
+     "global_name": "Fengyun A9L",
+     "manufacturer": "奇瑞风云",
+     "manufacturer_ja": "Chery Fengyun（奇瑞風雲）",
+     "image_url": "./images/by_series/7225_39da9a97.png",
      "link": "https://www.autohome.com.cn/7225/"
     },
     {
@@ -2438,6 +2558,10 @@
      "price": "18.38-26.98万",
      "units": 2436,
      "series_id": "7165",
+     "global_name": "Galaxy M9",
+     "manufacturer": "吉利银河",
+     "manufacturer_ja": "Geely Galaxy（吉利銀河）",
+     "image_url": "./images/by_series/7165_ef198bf0.png",
      "link": "https://www.autohome.com.cn/7165/"
     },
     {
@@ -2803,7 +2927,7 @@
      "global_name": "ONVO L60",
      "manufacturer": "乐道",
      "manufacturer_ja": "ONVO（楽道）",
-     "image_url": "public/autohome_energy/guochan/images/4/40_39_乐道L60.png",
+     "image_url": "./images/by_series/7687_93b3e6cf.png",
      "link": "https://www.autohome.com.cn/7687/"
     },
     {
@@ -2827,7 +2951,7 @@
      "global_name": "大唐",
      "manufacturer": "比亚迪",
      "manufacturer_ja": "BYD",
-     "image_url": "public/autohome_energy/guochan/images/4/41_40_大唐.png",
+     "image_url": "./images/by_series/8102_fd596aee.png",
      "link": "https://www.autohome.com.cn/8102/"
     },
     {
@@ -2896,6 +3020,10 @@
      "price": "23.98-32.98万",
      "units": 3515,
      "series_id": "7177",
+     "global_name": "Leopard 5",
+     "manufacturer": "方程豹",
+     "manufacturer_ja": "Fangchengbao（方程豹）",
+     "image_url": "./images/by_series/7177_fea90844.png",
      "link": "https://www.autohome.com.cn/7177/"
     },
     {
@@ -2904,6 +3032,10 @@
      "price": "20.29-26.49万",
      "units": 3352,
      "series_id": "7305",
+     "global_name": "IM LS6",
+     "manufacturer": "智己汽车",
+     "manufacturer_ja": "智己汽车",
+     "image_url": "./images/by_series/7305_8808dfff.png",
      "link": "https://www.autohome.com.cn/7305/"
     },
     {
@@ -2912,6 +3044,10 @@
      "price": "24.28-27.98万",
      "units": 3232,
      "series_id": "8591",
+     "global_name": "乐道L80",
+     "manufacturer": "乐道",
+     "manufacturer_ja": "ONVO（楽道）",
+     "image_url": "./images/by_series/8591_07501e46.png",
      "link": "https://www.autohome.com.cn/8591/"
     },
     {
@@ -2920,6 +3056,10 @@
      "price": "29.29-37.99万",
      "units": 3056,
      "series_id": "8472",
+     "global_name": "岚图泰山X8",
+     "manufacturer": "岚图汽车",
+     "manufacturer_ja": "岚图汽车",
+     "image_url": "./images/by_series/8472_82cd76f6.png",
      "link": "https://www.autohome.com.cn/8472/"
     },
     {
@@ -2940,6 +3080,10 @@
      "price": "22.98-31.98万",
      "units": 2917,
      "series_id": "8554",
+     "global_name": "尚界Z7T",
+     "manufacturer": "尚界",
+     "manufacturer_ja": "尚界",
+     "image_url": "./images/by_series/8554_e88beefe.png",
      "link": "https://www.autohome.com.cn/8554/"
     },
     {
@@ -2984,6 +3128,10 @@
      "price": "18.38-26.98万",
      "units": 2436,
      "series_id": "7165",
+     "global_name": "Galaxy M9",
+     "manufacturer": "吉利银河",
+     "manufacturer_ja": "Geely Galaxy（吉利銀河）",
+     "image_url": "./images/by_series/7165_ef198bf0.png",
      "link": "https://www.autohome.com.cn/7165/"
     },
     {
@@ -3052,6 +3200,10 @@
      "price": "23.55-33.95万",
      "units": 2091,
      "series_id": "5346",
+     "global_name": "モデル3",
+     "manufacturer": "特斯拉",
+     "manufacturer_ja": "Tesla",
+     "image_url": "./images/by_series/5346_3379b3ea.png",
      "link": "https://www.autohome.com.cn/5346/"
     }
    ]
@@ -3330,6 +3482,10 @@
      "price": "46.59-59.99万",
      "units": 3403,
      "series_id": "7835",
+     "global_name": "Zeekr 9X",
+     "manufacturer": "极氪",
+     "manufacturer_ja": "极氪",
+     "image_url": "./images/by_series/7835_79c459fd.png",
      "link": "https://www.autohome.com.cn/7835/"
     },
     {
@@ -3338,6 +3494,10 @@
      "price": "29.29-37.99万",
      "units": 3056,
      "series_id": "8472",
+     "global_name": "岚图泰山X8",
+     "manufacturer": "岚图汽车",
+     "manufacturer_ja": "岚图汽车",
+     "image_url": "./images/by_series/8472_82cd76f6.png",
      "link": "https://www.autohome.com.cn/8472/"
     },
     {
@@ -3418,6 +3578,10 @@
      "price": "43.98-89.90万",
      "units": 2271,
      "series_id": "6846",
+     "global_name": "极氪009",
+     "manufacturer": "极氪",
+     "manufacturer_ja": "极氪",
+     "image_url": "./images/by_series/6846_a5056f81.png",
      "link": "https://www.autohome.com.cn/6846/"
     },
     {
@@ -3450,6 +3614,10 @@
      "price": "42.80-50.80万",
      "units": 2003,
      "series_id": "7504",
+     "global_name": "坦克700新能源",
+     "manufacturer": "坦克",
+     "manufacturer_ja": "坦克",
+     "image_url": "./images/by_series/7504_c3ffdeea.png",
      "link": "https://www.autohome.com.cn/7504/"
     },
     {
@@ -3458,6 +3626,10 @@
      "price": "33.18-38.98万",
      "units": 1855,
      "series_id": "8532",
+     "global_name": "魏牌 V9X",
+     "manufacturer": "魏牌",
+     "manufacturer_ja": "WEY（魏牌）",
+     "image_url": "./images/by_series/8532_99357b69.png",
      "link": "https://www.autohome.com.cn/8532/"
     },
     {
@@ -3478,6 +3650,10 @@
      "price": "33.50-38.50万",
      "units": 1723,
      "series_id": "6653",
+     "global_name": "Tank 500 Hi4-T",
+     "manufacturer": "坦克",
+     "manufacturer_ja": "坦克",
+     "image_url": "./images/by_series/6653_1fff6fbe.png",
      "link": "https://www.autohome.com.cn/6653/"
     },
     {
@@ -3498,6 +3674,10 @@
      "price": "26.98-36.50万",
      "units": 1580,
      "series_id": "6091",
+     "global_name": "Zeekr 001",
+     "manufacturer": "极氪",
+     "manufacturer_ja": "极氪",
+     "image_url": "./images/by_series/6091_4166e61d.png",
      "link": "https://www.autohome.com.cn/6091/"
     },
     {
@@ -3518,6 +3698,10 @@
      "price": "40.98-46.98万",
      "units": 1383,
      "series_id": "7839",
+     "global_name": "騰勢N9",
+     "manufacturer": "腾势",
+     "manufacturer_ja": "DENZA",
+     "image_url": "./images/by_series/7839_d0b63e38.png",
      "link": "https://www.autohome.com.cn/7839/"
     },
     {
@@ -3586,6 +3770,10 @@
      "price": "33.80-35.00万",
      "units": 860,
      "series_id": "4881",
+     "global_name": "NIO ES6",
+     "manufacturer": "蔚来",
+     "manufacturer_ja": "蔚来",
+     "image_url": "./images/by_series/4881_e2d331de.png",
      "link": "https://www.autohome.com.cn/4881/"
     },
     {
@@ -3594,6 +3782,10 @@
      "price": "26.99-70.00万",
      "units": 761,
      "series_id": "7126",
+     "global_name": "阿维塔12",
+     "manufacturer": "阿维塔",
+     "manufacturer_ja": "阿维塔",
+     "image_url": "./images/by_series/7126_976c58dc.png",
      "link": "https://www.autohome.com.cn/7126/"
     },
     {
@@ -3752,6 +3944,10 @@
      "price": "46.59-59.99万",
      "units": 3403,
      "series_id": "7835",
+     "global_name": "Zeekr 9X",
+     "manufacturer": "极氪",
+     "manufacturer_ja": "极氪",
+     "image_url": "./images/by_series/7835_79c459fd.png",
      "link": "https://www.autohome.com.cn/7835/"
     },
     {
@@ -3760,6 +3956,10 @@
      "price": "43.98-89.90万",
      "units": 2271,
      "series_id": "6846",
+     "global_name": "极氪009",
+     "manufacturer": "极氪",
+     "manufacturer_ja": "极氪",
+     "image_url": "./images/by_series/6846_a5056f81.png",
      "link": "https://www.autohome.com.cn/6846/"
     },
     {
@@ -3768,6 +3968,10 @@
      "price": "42.80-50.80万",
      "units": 2003,
      "series_id": "7504",
+     "global_name": "坦克700新能源",
+     "manufacturer": "坦克",
+     "manufacturer_ja": "坦克",
+     "image_url": "./images/by_series/7504_c3ffdeea.png",
      "link": "https://www.autohome.com.cn/7504/"
     },
     {
@@ -3788,6 +3992,10 @@
      "price": "26.99-70.00万",
      "units": 761,
      "series_id": "7126",
+     "global_name": "阿维塔12",
+     "manufacturer": "阿维塔",
+     "manufacturer_ja": "阿维塔",
+     "image_url": "./images/by_series/7126_976c58dc.png",
      "link": "https://www.autohome.com.cn/7126/"
     },
     {
@@ -3796,6 +4004,10 @@
      "price": "32.99-51.99万",
      "units": 673,
      "series_id": "8091",
+     "global_name": "Mengshi M817",
+     "manufacturer": "猛士",
+     "manufacturer_ja": "猛士",
+     "image_url": "./images/by_series/8091_cc2a1ce5.png",
      "link": "https://www.autohome.com.cn/8091/"
     },
     {
@@ -3828,6 +4040,10 @@
      "price": "50.98万",
      "units": 336,
      "series_id": "6939",
+     "global_name": "理想MEGA",
+     "manufacturer": "理想汽车",
+     "manufacturer_ja": "Li Auto",
+     "image_url": "./images/by_series/6939_3ffff72e.png",
      "link": "https://www.autohome.com.cn/6939/"
     },
     {
@@ -3836,6 +4052,10 @@
      "price": "32.98-53.98万",
      "units": 299,
      "series_id": "5566",
+     "global_name": "红旗H9",
+     "manufacturer": "红旗",
+     "manufacturer_ja": "紅旗",
+     "image_url": "./images/by_series/5566_702540a8.png",
      "link": "https://www.autohome.com.cn/5566/"
     },
     {
@@ -3856,6 +4076,10 @@
      "price": "33.88-53.88万",
      "units": 269,
      "series_id": "7380",
+     "global_name": "红旗HQ9 PHEV",
+     "manufacturer": "红旗",
+     "manufacturer_ja": "紅旗",
+     "image_url": "./images/by_series/7380_933da1d1.png",
      "link": "https://www.autohome.com.cn/7380/"
     },
     {
@@ -3864,6 +4088,10 @@
      "price": "37.99-50.99万",
      "units": 259,
      "series_id": "8291",
+     "global_name": "Voyah Taishan",
+     "manufacturer": "岚图汽车",
+     "manufacturer_ja": "岚图汽车",
+     "image_url": "./images/by_series/8291_7c395eb8.png",
      "link": "https://www.autohome.com.cn/8291/"
     },
     {
@@ -3872,6 +4100,10 @@
      "price": "65.80-88.80万",
      "units": 236,
      "series_id": "7391",
+     "global_name": "仰望U7",
+     "manufacturer": "仰望",
+     "manufacturer_ja": "仰望",
+     "image_url": "./images/by_series/7391_b5baf898.png",
      "link": "https://www.autohome.com.cn/7391/"
     },
     {
@@ -3883,7 +4115,7 @@
      "global_name": "Vクラス",
      "manufacturer": "奔驰",
      "manufacturer_ja": "Mercedes-Benz",
-     "image_url": "./images/by_series/3823_2e001ecf.png",
+     "image_url": "./images/by_series/3823_b1fca16a.png",
      "link": "https://www.autohome.com.cn/3823/"
     },
     {
@@ -3895,7 +4127,7 @@
      "global_name": "A7L",
      "manufacturer": "奥迪",
      "manufacturer_ja": "Audi",
-     "image_url": "./images/by_series/5998_2e001ecf.png",
+     "image_url": "./images/by_series/5998_fe486d62.png",
      "link": "https://www.autohome.com.cn/5998/"
     },
     {
@@ -3904,6 +4136,10 @@
      "price": "46.76-61.06万",
      "units": 100,
      "series_id": "6526",
+     "global_name": "Q6",
+     "manufacturer": "奥迪",
+     "manufacturer_ja": "Audi",
+     "image_url": "./images/by_series/6526_f707a81b.png",
      "link": "https://www.autohome.com.cn/6526/"
     },
     {
@@ -3912,6 +4148,10 @@
      "price": "76.80-81.80万",
      "units": 97,
      "series_id": "7546",
+     "global_name": "蔚来ET9",
+     "manufacturer": "蔚来",
+     "manufacturer_ja": "蔚来",
+     "image_url": "./images/by_series/7546_a5d23ad5.png",
      "link": "https://www.autohome.com.cn/7546/"
     },
     {
@@ -3920,6 +4160,10 @@
      "price": "44.99-50.99万",
      "units": 66,
      "series_id": "5102",
+     "global_name": "凯迪拉克XT6",
+     "manufacturer": "凯迪拉克",
+     "manufacturer_ja": "Cadillac",
+     "image_url": "./images/by_series/5102_5b30804a.png",
      "link": "https://www.autohome.com.cn/5102/"
     },
     {
@@ -3928,6 +4172,10 @@
      "price": "50.98-70.08万",
      "units": 52,
      "series_id": "5554",
+     "global_name": "飞行家",
+     "manufacturer": "林肯",
+     "manufacturer_ja": "Lincoln",
+     "image_url": "./images/by_series/5554_7172423c.png",
      "link": "https://www.autohome.com.cn/5554/"
     },
     {
@@ -3936,6 +4184,10 @@
      "price": "31.98-79.90万",
      "units": 51,
      "series_id": "6869",
+     "global_name": "传祺E9",
+     "manufacturer": "广汽传祺",
+     "manufacturer_ja": "広汽伝祺",
+     "image_url": "./images/by_series/6869_c70038a8.png",
      "link": "https://www.autohome.com.cn/6869/"
     },
     {
@@ -3944,6 +4196,10 @@
      "price": "37.88-51.88万",
      "units": 45,
      "series_id": "6342",
+     "global_name": "英菲尼迪QX60",
+     "manufacturer": "英菲尼迪",
+     "manufacturer_ja": "英菲尼迪",
+     "image_url": "./images/by_series/6342_700755e1.png",
      "link": "https://www.autohome.com.cn/6342/"
     },
     {
@@ -3952,6 +4208,10 @@
      "price": "34.88-57.88万",
      "units": 34,
      "series_id": "6726",
+     "global_name": "红旗HQ9",
+     "manufacturer": "红旗",
+     "manufacturer_ja": "紅旗",
+     "image_url": "./images/by_series/6726_98f3d3fe.png",
      "link": "https://www.autohome.com.cn/6726/"
     },
     {
@@ -3960,6 +4220,10 @@
      "price": "46.88-50.88万",
      "units": 34,
      "series_id": "8471",
+     "global_name": "凯威德",
+     "manufacturer": "凯迪拉克",
+     "manufacturer_ja": "Cadillac",
+     "image_url": "./images/by_series/8471_d22e4a16.png",
      "link": "https://www.autohome.com.cn/8471/"
     },
     {
@@ -3968,6 +4232,10 @@
      "price": "79.59-89.49万",
      "units": 17,
      "series_id": "7230",
+     "global_name": "沃尔沃EX90",
+     "manufacturer": "沃尔沃",
+     "manufacturer_ja": "Volvo",
+     "image_url": "./images/by_series/7230_8a8c1d78.png",
      "link": "https://www.autohome.com.cn/7230/"
     },
     {
@@ -3976,6 +4244,10 @@
      "price": "81.80万",
      "units": 15,
      "series_id": "7365",
+     "global_name": "沃尔沃EM90",
+     "manufacturer": "沃尔沃",
+     "manufacturer_ja": "Volvo",
+     "image_url": "./images/by_series/7365_9e1b1563.png",
      "link": "https://www.autohome.com.cn/7365/"
     },
     {
@@ -3984,6 +4256,10 @@
      "price": "48.60-63.06万",
      "units": 13,
      "series_id": "6975",
+     "global_name": "EQE SUV",
+     "manufacturer": "奔驰",
+     "manufacturer_ja": "Mercedes-Benz",
+     "image_url": "./images/by_series/6975_e0909242.png",
      "link": "https://www.autohome.com.cn/6975/"
     },
     {
@@ -3992,6 +4268,10 @@
      "price": "52.39-60.39万",
      "units": 7,
      "series_id": "4609",
+     "global_name": "沃尔沃XC60插电式混动",
+     "manufacturer": "沃尔沃",
+     "manufacturer_ja": "Volvo",
+     "image_url": "./images/by_series/4609_85d6828d.png",
      "link": "https://www.autohome.com.cn/4609/"
     },
     {
@@ -4024,6 +4304,10 @@
      "price": "37.58-68.80万",
      "units": 1,
      "series_id": "4083",
+     "global_name": "XFL",
+     "manufacturer": "捷豹",
+     "manufacturer_ja": "Jaguar",
+     "image_url": "./images/by_series/4083_97b4f44e.png",
      "link": "https://www.autohome.com.cn/4083/"
     }
    ]
@@ -4074,6 +4358,10 @@
      "price": "156.00-166.00万",
      "units": 5,
      "series_id": "6461",
+     "global_name": "红旗金葵花国耀",
+     "manufacturer": "红旗",
+     "manufacturer_ja": "紅旗",
+     "image_url": "./images/by_series/6461_21a38f34.png",
      "link": "https://www.autohome.com.cn/6461/"
     },
     {
@@ -4082,6 +4370,10 @@
      "price": "140.00-186.00万",
      "units": 5,
      "series_id": "7672",
+     "global_name": "红旗金葵花国雅",
+     "manufacturer": "红旗",
+     "manufacturer_ja": "紅旗",
+     "image_url": "./images/by_series/7672_28e871cc.png",
      "link": "https://www.autohome.com.cn/7672/"
     },
     {
@@ -4090,6 +4382,10 @@
      "price": "718.00-758.00万",
      "units": 2,
      "series_id": "3108",
+     "global_name": "红旗金葵花国礼",
+     "manufacturer": "红旗",
+     "manufacturer_ja": "紅旗",
+     "image_url": "./images/by_series/3108_84228bd0.png",
      "link": "https://www.autohome.com.cn/3108/"
     }
    ]

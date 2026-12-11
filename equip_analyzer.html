@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>装備搭載率アナライザー</title>
+<title>装備｜中国自動車販売ランキング</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -218,7 +218,7 @@ footer b{color:var(--ink2)}
 <div class="wrap">
 <header class="top">
   <div class="kicker">AUTOHOME RANKING · EQUIPMENT ADOPTION</div>
-  <h1>装備搭載率アナライザー</h1>
+  <h1>装備</h1>
   <div class="sub" id="subline">ランキング上位車種が、どの装備を標準装備しているかを集計</div>
 </header>
 <style>
@@ -1091,7 +1091,15 @@ function applyParam(){
     const hdr=document.querySelector('header.top'); if(hdr) hdr.style.display='none';
     if(ds==='energy'){state.primary='energy';document.getElementById('dsSeg').style.display='none';document.getElementById('esub').style.display='flex';}
     else if(ds==='maker'){state.primary='maker';document.getElementById('dsSeg').style.display='none';}
-    else{state.primary=(ds==='hezi')?'hezi':'overall';document.getElementById('dsbar').style.display='none';}
+    else if(ds==='hezi'){state.primary='hezi';document.getElementById('dsbar').style.display='none';}
+    else{
+      // 総合ランキングの中の表示: 「総合ランキングの車種」と「メーカー別（全車種）」をこの画面の中で切り替える
+      // （以前はメーカー別を別のページで開いていた）。メーカー別のデータがあると分かるまでは切り替えを出さない（init）
+      state.primary='overall';
+      document.querySelectorAll('#dsSeg button[data-primary="hezi"],#dsSeg button[data-primary="energy"]').forEach(b=>{b.hidden=true;});
+      const ob=document.querySelector('#dsSeg button[data-primary="overall"]'); if(ob) ob.textContent='総合ランキングの車種';
+      document.getElementById('dsbar').style.display='none';
+    }
   }
   document.querySelectorAll('#dsSeg button').forEach(x=>x.classList.toggle('on',x.dataset.primary===state.primary));
 }
@@ -1205,11 +1213,12 @@ document.addEventListener('equip-explain-ready',()=>{ if(isMaker()?LINEUP:MAIN) 
   applyParam();
   // メーカー別のデータ（equip_lineup.json）が公開されるまではボタンを出さない（404 の画面を見せないため）
   const makerBtn=document.getElementById('makerBtn');
+  const inOverall=params.get('ds')==='overall';
   if(isMaker()) makerBtn.hidden=false;
-  else if(!params.get('ds')){
+  else if(!params.get('ds')||inOverall){
     try{
       fetch(validatedDataUrl(LINEUP_URL),{method:'HEAD',cache:'no-store'})
-        .then(r=>{ if(r.ok) makerBtn.hidden=false; }).catch(()=>{});
+        .then(r=>{ if(r.ok){ makerBtn.hidden=false; if(inOverall) document.getElementById('dsbar').style.display=''; } }).catch(()=>{});
     }catch(e){}
   }
   // ランキング表示ならランキングのデータ、メーカー別なら全車種のデータを render() が読み込む

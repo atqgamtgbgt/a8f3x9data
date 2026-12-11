@@ -4048,7 +4048,7 @@ body.tray-open { padding-bottom: 105px; }
           <span class="text-muted small fw-semibold">表示：</span>
           <div class="btn-group btn-group-sm" role="group">
             <button type="button" class="btn btn-primary active" data-view="rank">📋 ランキング表</button>
-            <button type="button" class="btn btn-outline-primary" data-view="equip">📊 装備搭載率</button>
+            <button type="button" class="btn btn-outline-primary" data-view="equip">📊 装備</button>
           </div>
           <div class="rank-month">
             <label class="text-muted small fw-semibold" for="rankMonth-autohome">対象月：</label>
@@ -4071,8 +4071,7 @@ body.tray-open { padding-bottom: 105px; }
           </div>
         </div>
         <div class="equip-embed" style="display:none">
-          <div style="text-align:right"><a href="equip_analyzer.html?mode=maker" target="_blank" rel="noopener" style="font-size:12px;margin-right:12px">メーカー別（全車種・ランキング圏外も含む）↗</a><a href="equip_analyzer.html?ds=overall" target="_blank" rel="noopener" style="font-size:12px">装備アナライザーを大きく開く ↗</a></div>
-          <iframe data-src="equip_analyzer.html?ds=overall" style="width:100%;height:82vh;border:0;border-radius:12px;margin-top:.75rem;background:#f8f9fa" title="装備搭載率" loading="lazy"></iframe>
+          <iframe data-src="equip_analyzer.html?ds=overall" style="width:100%;height:82vh;border:0;border-radius:12px;margin-top:.75rem;background:#f8f9fa" title="装備" loading="lazy"></iframe>
         </div>
         <div class="rank-note-box" id="rankNote-autohome" hidden></div>
 
@@ -4089,7 +4088,7 @@ body.tray-open { padding-bottom: 105px; }
           <span class="text-muted small fw-semibold">表示：</span>
           <div class="btn-group btn-group-sm" role="group">
             <button type="button" class="btn btn-primary active" data-view="rank">📋 ランキング表</button>
-            <button type="button" class="btn btn-outline-primary" data-view="equip">📊 装備搭載率</button>
+            <button type="button" class="btn btn-outline-primary" data-view="equip">📊 装備</button>
           </div>
           <div class="rank-month">
             <label class="text-muted small fw-semibold" for="rankMonth-hezi">対象月：</label>
@@ -4097,8 +4096,7 @@ body.tray-open { padding-bottom: 105px; }
           </div>
         </div>
         <div class="equip-embed" style="display:none">
-          <div style="text-align:right"><a href="equip_analyzer.html?ds=hezi" target="_blank" rel="noopener" style="font-size:12px">装備アナライザーを大きく開く ↗</a></div>
-          <iframe data-src="equip_analyzer.html?ds=hezi" style="width:100%;height:82vh;border:0;border-radius:12px;margin-top:.75rem;background:#f8f9fa" title="装備搭載率" loading="lazy"></iframe>
+          <iframe data-src="equip_analyzer.html?ds=hezi" style="width:100%;height:82vh;border:0;border-radius:12px;margin-top:.75rem;background:#f8f9fa" title="装備" loading="lazy"></iframe>
         </div>
         <div class="rank-note-box" id="rankNote-hezi" hidden></div>
 
@@ -4115,7 +4113,7 @@ body.tray-open { padding-bottom: 105px; }
           <span class="text-muted small fw-semibold">表示：</span>
           <div class="btn-group btn-group-sm" role="group">
             <button type="button" class="btn btn-primary active" data-view="rank">📋 ランキング表</button>
-            <button type="button" class="btn btn-outline-primary" data-view="equip">📊 装備搭載率</button>
+            <button type="button" class="btn btn-outline-primary" data-view="equip">📊 装備</button>
           </div>
           <div class="rank-month">
             <label class="text-muted small fw-semibold" for="rankMonth-energy">対象月：</label>
@@ -4123,8 +4121,7 @@ body.tray-open { padding-bottom: 105px; }
           </div>
         </div>
         <div class="equip-embed" style="display:none">
-          <div style="text-align:right"><a href="equip_analyzer.html?ds=energy" target="_blank" rel="noopener" style="font-size:12px">装備アナライザーを大きく開く ↗</a></div>
-          <iframe data-src="equip_analyzer.html?ds=energy" style="width:100%;height:82vh;border:0;border-radius:12px;margin-top:.75rem;background:#f8f9fa" title="装備搭載率" loading="lazy"></iframe>
+          <iframe data-src="equip_analyzer.html?ds=energy" style="width:100%;height:82vh;border:0;border-radius:12px;margin-top:.75rem;background:#f8f9fa" title="装備" loading="lazy"></iframe>
         </div>
         <div class="rank-note-box" id="rankNote-energy" hidden></div>
 
@@ -9884,8 +9881,10 @@ body.tray-open { padding-bottom: 105px; }
 
     </div><!-- end mainTabsContent -->
 
-    <!-- 試作ページへのリンク（目立たないよう、ページのいちばん下に小さく） -->
+    <!-- サプライチェーン分析（試作）のページ（supply-chain/）は残してあるが、今はトップページからリンクしない（2026-12）。
+         見直してまた出すときは、下の p の行をコメントの外に出す（見た目は .site-footnote の CSS がそのまま使える）。
     <p class="site-footnote">試作：<a href="supply-chain/">サプライチェーン分析（なぜ中国では自動車を安く作れるのか）</a></p>
+    -->
   </div>
 
   <!-- モーダル: 仕様 -->

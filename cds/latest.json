@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-12T03:29:13+00:00",
- "total": 255,
+ "updated_at": "2026-12-12T14:24:33+00:00",
+ "total": 256,
  "articles": [
+  {
+   "id": "1113884274",
+   "title": "2026年11月汽车细分市场走势和厂家竞争表现分析",
+   "published_at": "2026-12-12T15:20+08:00",
+   "url": "https://www.sohu.com/a/1113884274_115312",
+   "topic": "segment",
+   "topic_label": "セグメント・車種",
+   "path": "cds/articles/2026/12/1113884274",
+   "image_count": 17,
+   "images_saved": 17,
+   "text_chars": 2132,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  11月车市最突出的特征是“季节性回暖受限，首购群体购买力释放不足”。11月拥有21个工作日（比10月多2天），且天气转冷与农民工返乡理论上应带动县乡市场购车释放。然而，今年支撑秋冬季车市增长的首购群体购买表现依然较差，A00级和A级市场的低迷说明政策近期主要是在",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1113884274/img/01.jpg",
+   "fetched_at": "2026-12-12T14:24:32+00:00"
+  },
   {
    "id": "1113413912",
    "title": "2026年11月全国乘用车市场运行特征分析",
@@ -951,22 +967,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1085170493/img/01.jpg",
    "fetched_at": "2026-10-10T12:59:04+00:00"
-  },
-  {
-   "id": "1084890228",
-   "title": "2026年1-8月世界新能源车分析",
-   "published_at": "2026-10-07T17:26+08:00",
-   "url": "https://www.sohu.com/a/1084890228_115312",
-   "topic": "world",
-   "topic_label": "世界市場",
-   "path": "cds/articles/2026/10/1084890228",
-   "image_count": 18,
-   "images_saved": 18,
-   "text_chars": 4656,
-   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年1-8月世界汽车销量达到6343万台，新能源汽车达到1570万台。2026年1-8月世界新能源乘用车达到1570万台，同比增15%，其中8月新能源车销量223万台增16%，增速回到历史正常水平。2026年1-8月的新能源车份额达到24.5%，其中纯电动",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/10/1084890228/img/01.jpg",
-   "fetched_at": "2026-10-10T12:58:54+00:00"
   }
  ]
 }

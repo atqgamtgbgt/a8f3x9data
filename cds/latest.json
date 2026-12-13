@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-13T03:31:16+00:00",
- "total": 256,
+ "updated_at": "2026-12-13T14:24:26+00:00",
+ "total": 257,
  "articles": [
+  {
+   "id": "1114277921",
+   "title": "2026年11月乘用车细分市场车型走势",
+   "published_at": "2026-12-13T20:51+08:00",
+   "url": "https://www.sohu.com/a/1114277921_115312",
+   "topic": "segment",
+   "topic_label": "セグメント・車種",
+   "path": "cds/articles/2026/12/1114277921",
+   "image_count": 9,
+   "images_saved": 9,
+   "text_chars": 3883,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  当前车市呈现出极度分化的“冰火两重天”格局：批发微增（环比+2%）、零售深跌（同比-23%），整体呈现“K型撕裂、哑铃型加剧”的显著特征。  2026年11月乘用车零售降23%，批发下降10%，零售大幅弱于批发增速,形成内冷外热格局。  入门级消费受冲击大。由于",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1114277921/img/01.jpg",
+   "fetched_at": "2026-12-13T14:24:25+00:00"
+  },
   {
    "id": "1113884274",
    "title": "2026年11月汽车细分市场走势和厂家竞争表现分析",
@@ -951,22 +967,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1085751082/img/01.jpg",
    "fetched_at": "2026-10-10T12:59:11+00:00"
-  },
-  {
-   "id": "1085170493",
-   "title": "2026年1-8月中国车企出口流向与海外自主品牌数据跟踪",
-   "published_at": "2026-10-08T16:26+08:00",
-   "url": "https://www.sohu.com/a/1085170493_115312",
-   "topic": "overseas",
-   "topic_label": "自主ブランド 海外販売",
-   "path": "cds/articles/2026/10/1085170493",
-   "image_count": 16,
-   "images_saved": 16,
-   "text_chars": 3238,
-   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  自2021年以来，随着世界新冠疫情的爆发，中国汽车产业链的韧性较强的优势充分体现，中国汽车出口市场近两年表现超强增长。中国自主车企在海外部分地区销量特征较强。2025年中国自主车企在海外部分能持续统计的地区的当地销量354万台，同比增长28%；2026年8月的中",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/10/1085170493/img/01.jpg",
-   "fetched_at": "2026-10-10T12:59:04+00:00"
   }
  ]
 }

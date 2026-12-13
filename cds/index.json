@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-13T03:31:16+00:00",
+ "updated_at": "2026-12-13T14:24:26+00:00",
  "articles": [
+  {
+   "id": "1114277921",
+   "title": "2026年11月乘用车细分市场车型走势",
+   "published_at": "2026-12-13T20:51+08:00",
+   "url": "https://www.sohu.com/a/1114277921_115312",
+   "topic": "segment",
+   "topic_label": "セグメント・車種",
+   "path": "cds/articles/2026/12/1114277921",
+   "image_count": 9,
+   "images_saved": 9,
+   "text_chars": 3883,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  当前车市呈现出极度分化的“冰火两重天”格局：批发微增（环比+2%）、零售深跌（同比-23%），整体呈现“K型撕裂、哑铃型加剧”的显著特征。  2026年11月乘用车零售降23%，批发下降10%，零售大幅弱于批发增速,形成内冷外热格局。  入门级消费受冲击大。由于",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1114277921/img/01.jpg",
+   "fetched_at": "2026-12-13T14:24:25+00:00"
+  },
   {
    "id": "1113884274",
    "title": "2026年11月汽车细分市场走势和厂家竞争表现分析",

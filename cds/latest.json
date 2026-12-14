@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-14T03:33:47+00:00",
- "total": 257,
+ "updated_at": "2026-12-14T14:29:07+00:00",
+ "total": 258,
  "articles": [
+  {
+   "id": "1114711902",
+   "title": "消费税后移：改的是征收环节，动的是地方促销费积极性",
+   "published_at": "2026-12-14T18:26+08:00",
+   "url": "https://www.sohu.com/a/1114711902_115312",
+   "topic": "discount",
+   "topic_label": "値引き・販促",
+   "path": "cds/articles/2026/12/1114711902",
+   "image_count": 1,
+   "images_saved": 1,
+   "text_chars": 1997,
+   "lead": "今天，三部门明确自2027年1月1日起，小汽车、摩托车、游艇等5个品目消费税征收环节由生产、进口后移至零售，小汽车税率保持不变。总体来看，这次消费税后移是一次方向正确、节奏稳妥的制度调整。它没有增加消费者负担，没有改变税率，却把资金流从生产端释放出来，把地方政府的激励从“拼招商”引向“拼消费”，这对汽车行业中长期健康发",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1114711902/img/01.jpg",
+   "fetched_at": "2026-12-14T14:29:06+00:00"
+  },
   {
    "id": "1114277921",
    "title": "2026年11月乘用车细分市场车型走势",
@@ -951,22 +967,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1085753030/img/01.jpg",
    "fetched_at": "2026-10-10T12:59:09+00:00"
-  },
-  {
-   "id": "1085751082",
-   "title": "【新能源】2026年9月新能源乘用车厂商批发销量快讯",
-   "published_at": "2026-10-09T18:34+08:00",
-   "url": "https://www.sohu.com/a/1085751082_115312",
-   "topic": "market",
-   "topic_label": "乗用車市場",
-   "path": "cds/articles/2026/10/1085751082",
-   "image_count": 1,
-   "images_saved": 1,
-   "text_chars": 942,
-   "lead": "本文全文共927字，阅读全文约需3分钟  9月新能源乘用车市场预判  2026年9月，全国新能源乘用车厂商批发销量预估达到167万辆，同比增长12%，环比增长11%，实现双位数双增，标志着新能源板块在经历前期调整后已进入强势筑底的复苏通道。新能源增速显著高于同期整体车市大盘，新能源车成为稳定乘用车市场平稳发展的核心引擎",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/10/1085751082/img/01.jpg",
-   "fetched_at": "2026-10-10T12:59:11+00:00"
   }
  ]
 }

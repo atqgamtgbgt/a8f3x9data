@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-15T03:30:18+00:00",
- "total": 258,
+ "updated_at": "2026-12-15T14:27:37+00:00",
+ "total": 259,
  "articles": [
+  {
+   "id": "1115089255",
+   "title": "2026年11月汽车增加值-2.8%、汽车生产降13%，消费降21%，新能源汽车渗透率67%",
+   "published_at": "2026-12-15T14:20+08:00",
+   "url": "https://www.sohu.com/a/1115089255_115312",
+   "topic": "stats",
+   "topic_label": "産業統計",
+   "path": "cds/articles/2026/12/1115089255",
+   "image_count": 11,
+   "images_saved": 11,
+   "text_chars": 3856,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  11月份经济运行总体平稳向新向优态势明显。今年1-11月生产供给平稳增长，市场销售规模扩大，对外贸易快速增长，就业物价总体稳定，新质生产力茁壮成长，国民经济运行延续总体平稳、向新向优发展态势。但在国际高油价冲击下，传统汽车消费压力较大。  2026年1-11月汽",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1115089255/img/01.jpg",
+   "fetched_at": "2026-12-15T14:27:36+00:00"
+  },
   {
    "id": "1114711902",
    "title": "消费税后移：改的是征收环节，动的是地方促销费积极性",
@@ -951,22 +967,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1086043839/img/01.jpg",
    "fetched_at": "2026-10-10T12:59:18+00:00"
-  },
-  {
-   "id": "1085753030",
-   "title": "【乘联分会论坛】2026年8月乘用车区域市场流向分析",
-   "published_at": "2026-10-09T18:34+08:00",
-   "url": "https://www.sohu.com/a/1085753030_115312",
-   "topic": "region",
-   "topic_label": "地域別",
-   "path": "cds/articles/2026/10/1085753030",
-   "image_count": 7,
-   "images_saved": 7,
-   "text_chars": 2187,
-   "lead": "本文全文共2275字，阅读全文约需7分钟  国内车市结构性下滑与区域消费政策启动差异化，正深刻重塑国内乘用车区域市场的发展格局。在国家“两新”政策拉动乘用车内需消费的强力调整和高油价冲击环境下，2026年8月全国乘用车零售市场呈现出低端消费萎缩、被动消费升级下的分化增长特殊走势。  各地车市运行呈现四大核心特征：一是补",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/10/1085753030/img/01.jpg",
-   "fetched_at": "2026-10-10T12:59:09+00:00"
   }
  ]
 }

@@ -1,23 +1,25 @@
 {
- "generated": "2026-12-04T06:41:23.834364+00:00",
- "month": "2026-10",
+ "generated": "2026-12-16T03:47:18.404586+00:00",
+ "month": "2026-11",
  "months_for_brand_share": [
-  "2026-08",
   "2026-09",
-  "2026-10"
+  "2026-10",
+  "2026-11"
  ],
  "brand_share": 0.95,
  "source": "汽车之家 车系月销榜（全件）+ 品牌车系一览（grade/carhtml）",
- "series_with_sales": 656,
- "series_written": 632,
+ "series_with_sales": 667,
+ "series_written": 635,
  "dropped": {
-  "停售": 24
+  "停售": 32
  },
- "brands_total": 112,
- "brands_major": 50,
- "series_major": 446,
- "major_share_pct": 95.0,
+ "brands_total": 113,
+ "brands_major": 51,
+ "series_major": 472,
+ "major_share_pct": 95.2,
  "history_months": [
+  "2025-09",
+  "2025-10",
   "2025-11",
   "2025-12",
   "2026-01",
@@ -29,6 +31,7 @@
   "2026-07",
   "2026-08",
   "2026-09",
-  "2026-10"
+  "2026-10",
+  "2026-11"
  ]
 }

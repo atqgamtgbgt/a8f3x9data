@@ -1,6 +1,7 @@
 ﻿セクション,項目,欧拉5 EV 2026款 480km Air版,欧拉5 EV 2026款 480km Pro版,欧拉5 EV 2026款 580km Max版,欧拉5 EV 2026款 480km 激光雷达版,欧拉5 EV 2026款 580km 激光雷达版
-,厂商指导价(元),9.98万 计算器,10.98万 计算器,11.98万 计算器,12.38万 计算器,13.38万 计算器
 ,经销商报价,8.98万起,9.98万起,10.98万起,11.38万起,12.38万起
+,购车优惠,"<span>拆至高<span class=""tw-font-medium tw-text-[#FF6A00]"">2000元</span>现金</span> <span class=""tw-flex tw-items-center"">盲盒<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>拆至高<span class=""tw-font-medium tw-text-[#FF6A00]"">2000元</span>现金</span> <span class=""tw-flex tw-items-center"">盲盒<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>拆至高<span class=""tw-font-medium tw-text-[#FF6A00]"">2000元</span>现金</span> <span class=""tw-flex tw-items-center"">盲盒<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>拆至高<span class=""tw-font-medium tw-text-[#FF6A00]"">2000元</span>现金</span> <span class=""tw-flex tw-items-center"">盲盒<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>","<span>拆至高<span class=""tw-font-medium tw-text-[#FF6A00]"">2000元</span>现金</span> <span class=""tw-flex tw-items-center"">盲盒<span class=""tw-gt tw-ml-1 tw-size-1.5 after:tw-bottom-0""></span></span>"
+基本参数,厂商指导价(元),9.98万 计算器,10.98万 计算器,11.98万 计算器,12.38万 计算器,13.38万 计算器
 基本参数,厂商,长城汽车,长城汽车,长城汽车,长城汽车,长城汽车
 基本参数,级别,紧凑型SUV,紧凑型SUV,紧凑型SUV,紧凑型SUV,紧凑型SUV
 基本参数,能源类型,纯电动,纯电动,纯电动,纯电动,纯电动
@@ -70,7 +71,6 @@
 车轮制动,驻车制动类型,● 电子驻车,● 电子驻车,● 电子驻车,● 电子驻车,● 电子驻车
 车轮制动,前轮胎规格,● 225/60 R18,● 225/60 R18,● 225/60 R18,● 225/60 R18,● 225/60 R18
 车轮制动,后轮胎规格,● 225/60 R18,● 225/60 R18,● 225/60 R18,● 225/60 R18,● 225/60 R18
-车轮制动,备胎规格,-,-,-,-,-
 被动安全,主/副驾驶座安全气囊,主 ● /副 ●,主 ● /副 ●,主 ● /副 ●,主 ● /副 ●,主 ● /副 ●
 被动安全,前/后排侧气囊,前 ● /后-,前 ● /后-,前 ● /后-,前 ● /后-,前 ● /后-
 被动安全,前/后排头部气囊(气帘),前 ● /后 ●,前 ● /后 ●,前 ● /后 ●,前 ● /后 ●,前 ● /后 ●
@@ -160,7 +160,7 @@
 外观/防盗,对外放电,●,●,●,●,●
 车外灯光,近光灯光源,● LED,● LED,● LED,● LED,● LED
 车外灯光,远光灯光源,● LED,● LED,● LED,● LED,● LED
-车外灯光,LED日间行车灯,-,-,-,-,-
+车外灯光,LED日间行车灯,●,●,●,●,●
 车外灯光,自适应远近光,-,●,●,●,●
 车外灯光,自动头灯,●,●,●,●,●
 车外灯光,车前雾灯,-,-,-,-,-

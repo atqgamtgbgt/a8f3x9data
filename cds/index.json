@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-16T03:23:14+00:00",
+ "updated_at": "2026-12-16T14:22:35+00:00",
  "articles": [
+  {
+   "id": "1115710261",
+   "title": "车市扫描-2026年48期（12月7日-12月13日）",
+   "published_at": "2026-12-16T17:55+08:00",
+   "url": "https://www.sohu.com/a/1115710261_115312",
+   "topic": "market_scan",
+   "topic_label": "車市スキャン（週次）",
+   "path": "cds/articles/2026/12/1115710261",
+   "image_count": 7,
+   "images_saved": 7,
+   "text_chars": 10293,
+   "lead": "主要信息源自乘联分会每日新闻等  中国汽车流通协会  乘用车市场信息联席分会（乘联分会）  网站：http://www.cpcaauto.com  一、本周车市概述1.2026年12月全国乘用车市场零售相对平稳  【2026年12月1-13日乘联会市场分析要闻】  12月1-13日全国乘用车厂家批发59.9万辆，同比去",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1115710261/img/01.jpg",
+   "fetched_at": "2026-12-16T14:22:33+00:00"
+  },
   {
    "id": "1115303073",
    "title": "合资新能源“中国创新、全球标准”的标志性突破：从“全球本土化”到“中国全球化”",

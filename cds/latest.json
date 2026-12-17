@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-16T14:22:35+00:00",
- "total": 261,
+ "updated_at": "2026-12-17T03:22:10+00:00",
+ "total": 262,
  "articles": [
+  {
+   "id": "1115997521",
+   "title": "全国乘用车行业2026年11月末库存353万辆、库存65天、满意度46%",
+   "published_at": "2026-12-17T09:25+08:00",
+   "url": "https://www.sohu.com/a/1115997521_115312",
+   "topic": "inventory",
+   "topic_label": "在庫",
+   "path": "cds/articles/2026/12/1115997521",
+   "image_count": 15,
+   "images_saved": 15,
+   "text_chars": 2912,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年11月末全国乘用车零售172万辆，我们按照PMI指数的设定方式和评价结果评价月度市场表现。根据厂家内部人员的预测汇总测算，乘联分会预测团队2025年初以来对市场预测很乐观，逐步悲观，预测团队2025年1-11月对市场预测很乐观，2025年11月开始满意",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1115997521/img/01.jpg",
+   "fetched_at": "2026-12-17T03:22:09+00:00"
+  },
   {
    "id": "1115710261",
    "title": "车市扫描-2026年48期（12月7日-12月13日）",
@@ -951,22 +967,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1087234171/img/01.jpg",
    "fetched_at": "2026-11-08T05:58:15+00:00"
-  },
-  {
-   "id": "1086885785",
-   "title": "【月度分析】2026年9月份全国乘用车市场分析",
-   "published_at": "2026-10-12T13:58+08:00",
-   "url": "https://www.sohu.com/a/1086885785_115312",
-   "topic": "market",
-   "topic_label": "乗用車市場",
-   "path": "cds/articles/2026/10/1086885785",
-   "image_count": 9,
-   "images_saved": 9,
-   "text_chars": 10359,
-   "lead": "本文全文共9357字，阅读全文约需31分钟  1.2026年9月全国乘用车市场回顾  零售：2026年9月全国乘用车市场零售161.8万辆，同比下降28.0%，环比增长5.0%；1–9月乘用车累计零售1,333.4万辆，同比下降21.7%。  综合来看，9月乘用车市场呈现五大鲜明特征：一、总量同比深度承压，环比修复但力",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/10/1086885785/img/01.jpg",
-   "fetched_at": "2026-11-08T05:58:22+00:00"
   }
  ]
 }

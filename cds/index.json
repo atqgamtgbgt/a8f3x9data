@@ -5,8 +5,24 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-16T14:22:35+00:00",
+ "updated_at": "2026-12-17T03:22:10+00:00",
  "articles": [
+  {
+   "id": "1115997521",
+   "title": "全国乘用车行业2026年11月末库存353万辆、库存65天、满意度46%",
+   "published_at": "2026-12-17T09:25+08:00",
+   "url": "https://www.sohu.com/a/1115997521_115312",
+   "topic": "inventory",
+   "topic_label": "在庫",
+   "path": "cds/articles/2026/12/1115997521",
+   "image_count": 15,
+   "images_saved": 15,
+   "text_chars": 2912,
+   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年11月末全国乘用车零售172万辆，我们按照PMI指数的设定方式和评价结果评价月度市场表现。根据厂家内部人员的预测汇总测算，乘联分会预测团队2025年初以来对市场预测很乐观，逐步悲观，预测团队2025年1-11月对市场预测很乐观，2025年11月开始满意",
+   "content_method": "pc:lxml:.content-main-detail",
+   "thumb": "cds/articles/2026/12/1115997521/img/01.jpg",
+   "fetched_at": "2026-12-17T03:22:09+00:00"
+  },
   {
    "id": "1115710261",
    "title": "车市扫描-2026年48期（12月7日-12月13日）",

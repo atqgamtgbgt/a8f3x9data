@@ -5,9 +5,25 @@
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "updated_at": "2026-12-17T14:21:58+00:00",
- "total": 262,
+ "updated_at": "2026-12-18T03:23:53+00:00",
+ "total": 263,
  "articles": [
+  {
+   "id": "1116381802",
+   "title": "“中国创新、全球标准”推动至境高端新能源走向海外",
+   "published_at": "2026-12-17T23:49+08:00",
+   "url": "https://www.sohu.com/a/1116381802_115312",
+   "topic": "overseas",
+   "topic_label": "自主ブランド 海外販売",
+   "path": "cds/articles/2026/12/1116381802",
+   "image_count": 5,
+   "images_saved": 5,
+   "text_chars": 1832,
+   "lead": "2026年12月15日 （中国·上海）今日，别克至境E7在上海南港装船启运，发往韩国市场。作为别克品牌首款走向海外的高端新能源车型，别克至境E7以韩国为首站，推动“中国创新、全球标准”的产品成果进入更广阔的海外市场，标志着上汽通用“本土创新、全球共享”战略迈出重要一步，开启合资高端新能源规模化出海的新篇章。  别克至境",
+   "content_method": "pc:lxml:#mp-editor",
+   "thumb": "cds/articles/2026/12/1116381802/img/01.jpg",
+   "fetched_at": "2026-12-18T03:23:51+00:00"
+  },
   {
    "id": "1115997521",
    "title": "全国乘用车行业2026年11月末库存353万辆、库存65天、满意度46%",
@@ -951,22 +967,6 @@
    "content_method": "pc:lxml:.content-main-detail",
    "thumb": "cds/articles/2026/10/1087749267/img/01.jpg",
    "fetched_at": "2026-11-08T05:58:06+00:00"
-  },
-  {
-   "id": "1087234171",
-   "title": "2026年9月全国乘用车市场运行特征分析",
-   "published_at": "2026-10-13T15:56+08:00",
-   "url": "https://www.sohu.com/a/1087234171_115312",
-   "topic": "market",
-   "topic_label": "乗用車市場",
-   "path": "cds/articles/2026/10/1087234171",
-   "image_count": 15,
-   "images_saved": 15,
-   "text_chars": 2150,
-   "lead": "注：本分析文章仅代表崔东树个人观点，如有异议，请留言。  2026年9月全国乘用车市场零售161.8万辆，同比下降28.0%，环比增长5.0%；1–9月乘用车累计零售1,333.4万辆，同比下降21.7%。9月车市最突出的特征是“旺季不旺”，传统“金九”成色严重不足。往年“金九”是大盘普涨、首购换购一起释放，今年则是存",
-   "content_method": "pc:lxml:.content-main-detail",
-   "thumb": "cds/articles/2026/10/1087234171/img/01.jpg",
-   "fetched_at": "2026-11-08T05:58:15+00:00"
   }
  ]
 }

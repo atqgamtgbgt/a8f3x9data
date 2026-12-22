@@ -346,6 +346,21 @@ function convertToJPY(priceStr) {
   return m[2] ? `（約${fmt(m[1])}〜${fmt(m[2])}万円）` : `（約${fmt(m[1])}万円）`;
 }
 
+// 仕様表の価格（「12.58万元」「11.58万元～」など）を、一覧と同じ書き方・同じ日のレートの円で出す。
+// 2026年12月より前の仕様表には、1元=21円の固定で計算した円が書いてある。それは捨てて計算し直す
+const SPEC_PRICE_ITEM = /メーカー希望小売価格|ディーラー販売価格|厂商指导价|经销商报价/;
+function specPriceText(cell) {
+  const s = String(cell ?? '').replace(/（[^）]*円[^）]*）/g, '').trim();
+  const nums = s.match(/\d+(?:\.\d+)?(?=\s*万)/g);
+  if (!nums) {
+    if (/预售|予約/.test(s)) return '予約販売中（価格未定）';
+    return /[\u4e00-\u9fff]/.test(s) ? '価格情報なし' : s;
+  }
+  const from = nums.length === 1 && /[～〜]$/.test(s) ? '〜' : '';   // 「この価格から」
+  const range = nums.slice(0, 2).join('-') + '万';
+  return formatCnyPrice(range) + from + '\n' + convertToJPY(range).replace('）', from + '）');
+}
+
 function imgTag(rankStr, model, imageUrl, source, originalName, row) {
   const imgBase = DATA_SOURCES[source].imgBase;
 
@@ -1200,7 +1215,10 @@ function showConfigCsv(carId, title, source, month) {
       const idxItem   = headerRow.findIndex(v => (v || "").trim() === "項目");
       const itemIdx   = (idxItemJa !== -1 ? idxItemJa : idxItem);
       const modelStart = Math.max(secIdx, itemIdx) + 1;
-      const modelHeaders = headerRow.slice(modelStart);
+      // 車名の無い列（過去の月の仕様表に残っている「Unnamed 12」など）は出さない
+      const modelCols = headerRow.map((_, i) => i).filter(i => i >= modelStart && headerRow[i] && !/^Unnamed\b/.test(headerRow[i]));
+      if (!modelCols.length) { showError("この車種の仕様表データはまだありません。"); return; }
+      const modelHeaders = modelCols.map(i => headerRow[i]);
       const dataRows = rows.slice(headerIdx + 1);
 
       const grouped = [];
@@ -1211,7 +1229,9 @@ function showConfigCsv(carId, title, source, month) {
         if (!currentSection) continue;
         const item = (r[itemIdx] || "").trim();
         if (!item || /^(セクション|セクション_ja|項目|項目_ja)$/i.test(item)) continue;
-        const cols = r.slice(modelStart);
+        // 過去の月の「購入特典」には、HTML のタグが文字のまま混ざっている
+        const cols = modelCols.map(i => SPEC_PRICE_ITEM.test(item) ? specPriceText(r[i])
+          : (r[i] || "").replace(/<\/?span\b[^>]*>/g, " ").replace(/ {2,}/g, " ").trim());
         if (!grouped.length || grouped[grouped.length - 1].section !== currentSection)
           grouped.push({ section: currentSection, rows: [] });
         grouped[grouped.length - 1].rows.push([item, ...cols]);
@@ -2451,43 +2471,17 @@ const CAAM_EXCEL_PATH_EN = `${RAW_BASE}source/caam_monthly.xlsx`;  // 英語名�
 // ---- 月次総論（綜述）パース・描画 ----
 const CAAM_COMMENTARY = {};
 
-// ---- 自動取得（stats_pipeline → cds-archive ブランチの caam/data.json） ----
-// 中国汽车工业协会の公式サイトの「产销情况简析」の本文から自動で読み取った数値。
+// ---- CAAM公式記者会見スライドから目視で照合した単月値（output/caam/official_*.json） ----
 // Excel にない月（新しい月）を加え、Excel の月は空欄だけを埋める。読めなければ Excel だけで表示する。
 var CAAM_AUTO_META = null;
-// 内訳なしの合計（自動取得の月）に付ける斜線模様
+// 内訳なしの合計（Excel にない月）に付ける斜線模様
 var CAAM_UNSPLIT_DECAL = { symbol:'rect', dashArrayX:[1,0], dashArrayY:[3,5], rotation:-Math.PI/4, color:'rgba(255,255,255,0.6)' };
 async function caamMergeAuto(allMonthly) {
   if (typeof RAW_BASE === 'undefined') return;
-  const url = RAW_BASE.replace(/\/main\/$/, '/cds-archive/') + 'caam/data.json?v=' + Date.now();
-  const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const timer = ctl ? setTimeout(() => ctl.abort(), 8000) : null;
   let auto = null;
   try {
-    const r = await fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
-    if (r.ok) auto = await r.json();
-  } catch (err) { console.info('CAAMアーカイブは利用できません:', err); }
-  finally { if (timer) clearTimeout(timer); }
-  // CAAM公式記者会見スライドから目視照合した単月値（Excel優先の補完）。
-  try {
     const r = await fetch(RAW_BASE + 'output/caam/official_2026_05_09.json', { cache:'no-store' });
-    if (r.ok) {
-      const verified = await r.json();
-      if (verified && verified.monthly) {
-        if (!auto) auto = verified;
-        else {
-          auto.monthly = auto.monthly || {};
-          for (const [ym, row] of Object.entries(verified.monthly))
-            auto.monthly[ym] = Object.assign({}, auto.monthly[ym] || {}, row);
-          auto.commentary = Object.assign({}, auto.commentary || {}, verified.commentary || {});
-          const oldMeta = auto.meta || {}, newMeta = verified.meta || {};
-          auto.meta = Object.assign({}, oldMeta, newMeta, {
-            months: Array.from(new Set([...(oldMeta.months || []), ...(newMeta.months || [])])).sort(),
-            decks: oldMeta.decks || newMeta.decks || {}
-          });
-        }
-      }
-    }
+    if (r.ok) auto = await r.json();
   } catch (err) { console.warn('CAAM公式資料データの読み込み失敗:', err); }
   if (!auto || !auto.monthly) return;
   const added = [];
@@ -2525,42 +2519,14 @@ async function caamMergeAuto(allMonthly) {
 }
 function caamShowAutoStatus() {
   const el = document.getElementById('caam-auto-status');
-  if (!el || !CAAM_AUTO_META) return;
-  const ms = CAAM_AUTO_META.months || [];
-  const decks = CAAM_AUTO_META.decks || {};
-  const deckMonths = Object.keys(decks).sort();
-  if (!ms.length && !deckMonths.length) return;
+  const ms = (CAAM_AUTO_META && CAAM_AUTO_META.months) || [];
+  if (!el || !ms.length) return;
   const fmt = ym => { const [y, m] = ym.split('-'); return `${y}年${parseInt(m, 10)}月`; };
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let html = '';
-  if (CAAM_AUTO_META.source_type === 'official_press_slides') {
-    // 補完している月の範囲（例：2026年5〜10月）
-    const a = ms[0], b = ms[ms.length - 1];
-    const span = !a ? '' : a === b ? fmt(a)
-               : a.slice(0, 4) === b.slice(0, 4) ? `${a.slice(0, 4)}年${parseInt(a.slice(5), 10)}〜${parseInt(b.slice(5), 10)}月` : `${fmt(a)}〜${fmt(b)}`;
-    html += `📊 <b>CAAM公式記者会見資料</b>：${span}の単月データを補完（万台）。Excelの既存値は優先し、未掲載の企業・セグメント等は空欄です。`;
-  } else if (ms.length) {
-    const add = CAAM_AUTO_META.added || [];
-    const span = !add.length ? `${fmt(ms[ms.length - 1])}分まで確認済み`
-               : add.length === 1 ? `${fmt(add[0])}分を追加` : `${fmt(add[0])}〜${fmt(add[add.length - 1])}分を追加`;
-    html += '🔄 <b>自動取得</b>：' + span +
-      '（中国汽车工业协会の「产销情况简析」の本文から自動で読み取り）。自動取得の月は、総体・乗用車・商用車・NEV・国内販売・輸出の数値のみで、' +
-      'ブランド系シェア・セグメント・価格帯・企業ランキング・BEV/PHEV内訳は空欄（積み上げグラフでは内訳なしの合計を斜線で表示）です。';
-  }
-  // 記者会見スライド（画像）の自動保存：最新の月の保存先と原典
-  if (deckMonths.length) {
-    const ym = deckMonths[deckMonths.length - 1];
-    const d = decks[ym] || {};
-    const repo = (typeof RAW_BASE !== 'undefined') ? RAW_BASE.match(/githubusercontent\.com\/([^/]+)\/([^/]+)\//) : null;
-    const tree = (repo && d.path) ? `https://github.com/${repo[1]}/${repo[2]}/tree/cds-archive/${d.path.split('/').map(encodeURIComponent).join('/')}` : null;
-    const links = [];
-    if (tree) links.push(`<a href="${esc(tree)}" target="_blank" rel="noopener">保存先</a>`);
-    if (d.url) links.push(`<a href="${esc(d.url)}" target="_blank" rel="noopener">原典</a>`);
-    html += (html ? '<br>' : '') + `📑 <b>記者会見スライド</b>：${fmt(ym)}分まで自動保存` +
-      (d.images ? `（${d.images}枚）` : '') + (links.length ? '・' + links.join('・') : '') +
-      '。セグメント・価格帯・企業ランキング等は、スライド（画像）からの反映待ちです。';
-  }
-  el.innerHTML = html;
+  // 補完している月の範囲（例：2026年5〜10月）
+  const a = ms[0], b = ms[ms.length - 1];
+  const span = a === b ? fmt(a)
+             : a.slice(0, 4) === b.slice(0, 4) ? `${a.slice(0, 4)}年${parseInt(a.slice(5), 10)}〜${parseInt(b.slice(5), 10)}月` : `${fmt(a)}〜${fmt(b)}`;
+  el.innerHTML = `📊 <b>CAAM公式記者会見資料</b>：${span}の単月データを補完（万台）。Excelの既存値は優先し、未掲載の企業・セグメント等は空欄です。`;
   el.style.display = '';
 }
 
@@ -2636,6 +2602,23 @@ function setupCommentaryUI() {
   renderCommentary(months[0]);
 }
 
+// Excel を読む部品（約900KB）は、CAAM統計タブを開いたときだけ読み込む
+let _xlsxLib = null;
+function loadXlsxLib() {
+  if (window.XLSX) return Promise.resolve();
+  if (!_xlsxLib) {
+    _xlsxLib = new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+      el.onload = () => resolve();
+      el.onerror = () => { _xlsxLib = null; el.remove(); reject(new Error('Excel を読む部品を読み込めませんでした')); };
+      document.head.appendChild(el);
+    });
+    _xlsxLib.catch(() => {});   // 失敗は、下の await で受けて画面に出す
+  }
+  return _xlsxLib;
+}
+
 async function loadCaamExcel() {
   const loadingEl = document.getElementById('caam-loading');
   const pillsEl   = document.getElementById('chartsPills');
@@ -2644,6 +2627,7 @@ async function loadCaamExcel() {
   if (pillsEl)   pillsEl.style.display   = 'none';
   if (contentEl) contentEl.style.display = 'none';
   try {
+    const lib = loadXlsxLib();   // データと同時に読み始める
     // 日本語ファイル名→英語名の順でフォールバック
     let res = await fetch(CAAM_EXCEL_PATH + `?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) {
@@ -2652,6 +2636,7 @@ async function loadCaamExcel() {
     }
     if (!res.ok) throw new Error(`HTTP ${res.status} — GitHubの source/ にExcelファイル（日本語名 or caam_monthly.xlsx）が配置されているか確認してください`);
     const buf = await res.arrayBuffer();
+    await lib;
     const wb  = XLSX.read(buf, { type: 'array' });
 
     // 月次シートをパース（"データ"を含むシート）
@@ -2686,8 +2671,8 @@ async function loadCaamExcel() {
     const profitSheetName = wb.SheetNames.find(n => n.includes('業界利益率'));
     window.PROFIT_DATA = profitSheetName ? parseProfitSheet(wb.Sheets[profitSheetName]) : {annual:{}, monthly:{}};
 
-    // 自動取得（caam/data.json）の新しい月を足してから組み立てる
-    try { await caamMergeAuto(allMonthly); } catch (e) { console.warn('CAAM の自動取得データを読めませんでした（Excel だけで表示します）', e); }
+    // Excel にない新しい月（公式資料の数値）を足してから組み立てる
+    try { await caamMergeAuto(allMonthly); } catch (e) { console.warn('CAAM の公式資料データを読めませんでした（Excel だけで表示します）', e); }
     // CD / SD オブジェクトを組み立て
     buildCdSd(allMonthly);
     CAAM_EXCEL_LOADED = true;
@@ -4482,86 +4467,6 @@ document.querySelectorAll('#cccmPills .nav-link').forEach(btn => {
     }, 50);
   });
 });
-
-// ====== CCCM 自動取得（stats_pipeline → cds-archive ブランチの cccm/data.json） ======
-// 中国摩托车商会の公式サイト（统计数据）の速報本文から自動で読み取った数値を CCCM_RAW に足す。
-// 手入力のある月は手入力を優先し、空いている項目だけを埋める。手入力のない月（新しい月）はそのまま加える。
-var CCCM_AUTO = { loaded: false, meta: null, promise: null };
-var CCCM_AUTO_SECS = ['prod_sales','bike_type','trike','export','export_cc','econ_cumul','econ_monthly',
-  'fuel_makers_cumul','fuel_makers_monthly','ev_makers_cumul','ev_makers_monthly','balance',
-  'export_companies','sub_export','export_cc_yoy'];
-function cccmMonthRange(a, b) {
-  const out = [];
-  let [y, m] = a.split('-').map(Number);
-  const [y2, m2] = b.split('-').map(Number);
-  while ((y < y2 || (y === y2 && m <= m2)) && out.length < 600) {
-    out.push(`${y}-${String(m).padStart(2, '0')}`);
-    m++; if (m > 12) { m = 1; y++; }
-  }
-  return out;
-}
-function cccmMergeAuto(auto) {
-  CCCM_AUTO_SECS.forEach(sec => {
-    const src = auto[sec] || {};
-    const dst = CCCM_RAW[sec] = CCCM_RAW[sec] || {};
-    Object.keys(src).forEach(ym => {
-      const s = src[ym];
-      if (!s || typeof s !== 'object') return;
-      const d = dst[ym];
-      if (!d || (typeof d === 'object' && Object.keys(d).length === 0)) { dst[ym] = s; return; }
-      if (Array.isArray(d.companies)) return;  // 企業ランキングは手入力を優先
-      Object.keys(s).forEach(k => { if (d[k] == null) d[k] = s[k]; });
-    });
-  });
-  // 月の並び：手入力＋自動取得の最初の月から最後の月まで（抜けた月も空欄として並べる）
-  const ms = new Set(CCCM_RAW.meta.months);
-  ((auto.meta && auto.meta.months) || []).forEach(m => ms.add(m));
-  const sorted = [...ms].sort();
-  if (sorted.length) CCCM_RAW.meta.months = cccmMonthRange(sorted[0], sorted[sorted.length - 1]);
-  // 総論：手入力（日本語）のない月だけ、原文（中国語）を表示する
-  Object.entries(auto.commentary || {}).forEach(([ym, c]) => { if (!CCCM_COMMENTARY[ym]) CCCM_COMMENTARY[ym] = c; });
-}
-function cccmRedraw() {
-  Object.keys(CCCM_EC).forEach(id => { try { CCCM_EC[id].dispose(); } catch (e) {} delete CCCM_EC[id]; });
-  const tab = document.getElementById('cccm-super-tab');
-  if (!tab || !tab.classList.contains('active')) return;  // まだ開いていなければ、開いたときに新しい数値で描く
-  const sel = document.getElementById('cccm-commentary-month-select');
-  if (sel) delete sel.dataset.ready;
-  cccmSetupCommentary();
-  const act = document.querySelector('#cccmPills .nav-link.active');
-  const id = act ? (act.getAttribute('data-bs-target') || '').replace('#', '') : 'cccm-overview';
-  (CCCM_FNS[id] || cccmInitOverview)();
-}
-function cccmShowAutoStatus() {
-  const el = document.getElementById('cccm-auto-status');
-  const ms = (CCCM_AUTO.meta && CCCM_AUTO.meta.months) || [];
-  if (!el || !ms.length) return;
-  const last = ms[ms.length - 1].split('-');
-  const pub = (CCCM_AUTO.meta.latest_published_at || '').slice(0, 10);
-  el.innerHTML = `🔄 <b>自動取得</b>：${last[0]}年${parseInt(last[1], 10)}月分まで（中国摩托车商会 公式サイトの速報本文から自動で読み取り` +
-    (pub ? `・最新の公表 ${pub}` : '') + '）。手入力の月は手入力の値を優先しています。';
-  el.style.display = '';
-}
-function cccmLoadAuto() {
-  if (CCCM_AUTO.promise) return CCCM_AUTO.promise;
-  if (typeof RAW_BASE === 'undefined') return (CCCM_AUTO.promise = Promise.resolve(false));
-  const url = RAW_BASE.replace(/\/main\/$/, '/cds-archive/') + 'cccm/data.json?v=' + Date.now();
-  CCCM_AUTO.promise = fetch(url, { cache: 'no-store' })
-    .then(r => (r.ok ? r.json() : null))
-    .then(auto => {
-      if (!auto || !auto.meta) return false;
-      cccmMergeAuto(auto);
-      CCCM_AUTO.loaded = true;
-      CCCM_AUTO.meta = auto.meta;
-      cccmDerive();
-      cccmShowAutoStatus();
-      cccmRedraw();
-      return true;
-    })
-    .catch(e => { console.warn('CCCM の自動取得データを読めませんでした（手入力の数値だけで表示します）', e); return false; });
-  return CCCM_AUTO.promise;
-}
-cccmLoadAuto();
 
 // ===== メーカー販売ランキング =====
 // 以前の cnsuv.com＋汽车之家のメーカー別グラフは、易車の全メーカー統計（js/maker-stats.js）に置き換えた。

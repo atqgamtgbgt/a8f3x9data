@@ -28,3 +28,26 @@ if (matches.length !== 2) {
   throw new Error('Expected two ranking price renderers to use formatter; found ' + matches.length);
 }
 console.log('Japanese CNY formatting validated for main rankings:', cases.length, 'cases');
+
+// Spec tables: yen must follow the same live rate as the ranking, also for files
+// written before 2026-12 that carry yen computed at a fixed 21 JPY/CNY.
+const parts = [/function convertToJPY\(priceStr\) \{[\s\S]*?\n\}/, /function specPriceText\(cell\) \{[\s\S]*?\n\}/]
+  .map(re => js.match(re)?.[0]);
+if (parts.some(part => !part)) throw new Error('Expected spec price helpers not found');
+const specPrice = vm.runInNewContext(['let cnyToJpy = 24;', source, ...parts, 'specPriceText'].join('\n'), { Intl });
+const specCases = [
+  ['12.58万元', '125,800元\n（約301.9万円）'],
+  ['11.58万元～', '115,800元〜\n（約277.9万円〜）'],
+  ['12.38万元～14.58万元', '123,800〜145,800元\n（約297.1〜349.9万円）'],
+  ['6.48万元（日本円 約1,360,800円）', '64,800元\n（約155.5万円）'],
+  ['暂无', '価格情報なし'],
+  ['予約販売中（価格未定）', '予約販売中（価格未定）'],
+  ['-', '-'],
+  ['', '']
+];
+for (const [input, expected] of specCases) {
+  if (specPrice(input) !== expected) {
+    throw new Error(JSON.stringify({input, expected, actual: specPrice(input)}));
+  }
+}
+console.log('Spec table prices follow the live rate:', specCases.length, 'cases');

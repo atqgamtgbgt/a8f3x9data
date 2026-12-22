@@ -53,7 +53,7 @@ category_id,category,month,rank,series_id,name,global_name,units,price,link,imag
 456,新能源,2026-01,2,7806,星愿,Geely Xingyuan,29007.0,6.88-8.78万,https://www.autohome.com.cn/7806/#pvareaid=6861512,./images/by_series/7806_b7d9a6e2.png,https://www.autohome.com.cn/7806/#pvareaid=6861512,吉利银河,Geely Galaxy（吉利銀河）
 456,新能源,2026-01,3,6643,问界M7,Wenjie M7,26454.0,24.98-38.98万,https://www.autohome.com.cn/6643/#pvareaid=6861512,./images/by_series/6643_17dcbdeb.png,https://www.autohome.com.cn/6643/#pvareaid=6861512,AITO 问界,AITO（問界）
 456,新能源,2026-01,4,4427,蔚来ES8,NIO ES8,17645.0,40.68-45.68万,https://www.autohome.com.cn/4427/#pvareaid=6861512,./images/by_series/4427_fc798676.png,https://www.autohome.com.cn/4427/#pvareaid=6861512,蔚来,蔚来
-456,新能源,2026-01,5,8171,钛7,レオパード7 (Leopard 7),17116.0,17.98-23.98万,https://www.autohome.com.cn/8171/#pvareaid=6861512,./images/by_series/8171_b4f4db30.png,https://www.autohome.com.cn/8171/#pvareaid=6861512,方程豹,Fangchengbao（方程豹）
+456,新能源,2026-01,5,8171,钛7,Ti7,17116.0,17.98-23.98万,https://www.autohome.com.cn/8171/#pvareaid=6861512,./images/by_series/8171_b4f4db30.png,https://www.autohome.com.cn/8171/#pvareaid=6861512,方程豹,Fangchengbao（方程豹）
 456,新能源,2026-01,6,8183,理想i6,Li Xiang i6,16883.0,24.98-26.98万,https://www.autohome.com.cn/8183/#pvareaid=6861512,./images/by_series/8183_54dc76da.png,https://www.autohome.com.cn/8183/#pvareaid=6861512,理想汽车,Li Auto
 456,新能源,2026-01,7,5769,Model Y,モデルY,16845.0,26.35-31.35万,https://www.autohome.com.cn/5769/#pvareaid=6861512,./images/by_series/5769_29287643.png,https://www.autohome.com.cn/5769/#pvareaid=6861512,特斯拉,Tesla
 456,新能源,2026-01,8,6651,MG4,MG4,10007.0,6.88-10.28万,https://www.autohome.com.cn/6651/#pvareaid=6861512,./images/by_series/6651_b983bc42.png,https://www.autohome.com.cn/6651/#pvareaid=6861512,名爵,MG（名爵）
@@ -149,7 +149,7 @@ category_id,category,month,rank,series_id,name,global_name,units,price,link,imag
 4,纯电动,2026-01,48,8205,尚界H5,Shangjie H5,1798.0,15.98-19.98万,https://www.autohome.com.cn/8205/#pvareaid=6861512,./images/by_series/8205_7cdc3703.png,https://www.autohome.com.cn/8205/#pvareaid=6861512,尚界,尚界
 4,纯电动,2026-01,49,5964,秦PLUS,Qin PLUS,1675.0,7.98-17.98万,https://www.autohome.com.cn/5964/#pvareaid=6861512,./images/by_series/5964_f0d2ce56.png,https://www.autohome.com.cn/5964/#pvareaid=6861512,比亚迪,BYD
 4,纯电动,2026-01,50,7364,纳米01,Nami 01,1675.0,5.98-13.98万,https://www.autohome.com.cn/7364/#pvareaid=6861512,./images/by_series/7364_cdb332aa.png,https://www.autohome.com.cn/7364/#pvareaid=6861512,东风奕派,東風奕派
-5,插电混动,2026-01,1,8171,钛7,レオパード7 (Leopard 7),17116.0,17.98-23.98万,https://www.autohome.com.cn/8171/#pvareaid=6861512,./images/by_series/8171_591f5a63.png,https://www.autohome.com.cn/8171/#pvareaid=6861512,方程豹,Fangchengbao（方程豹）
+5,插电混动,2026-01,1,8171,钛7,Ti7,17116.0,17.98-23.98万,https://www.autohome.com.cn/8171/#pvareaid=6861512,./images/by_series/8171_591f5a63.png,https://www.autohome.com.cn/8171/#pvareaid=6861512,方程豹,Fangchengbao（方程豹）
 5,插电混动,2026-01,2,5279,宋Pro新能源,Sealion 5 DM-i,7481.0,10.28-13.38万,https://www.autohome.com.cn/5279/#pvareaid=6861512,./images/by_series/5279_6b583f23.png,https://www.autohome.com.cn/5279/#pvareaid=6861512,比亚迪,BYD
 5,插电混动,2026-01,3,7076,魏牌 高山,Gaoshan,6707.0,27.28-35.38万,https://www.autohome.com.cn/7076/#pvareaid=6861512,./images/by_series/7076_f28d5471.png,https://www.autohome.com.cn/7076/#pvareaid=6861512,魏牌,WEY（魏牌）
 5,插电混动,2026-01,4,7835,极氪9X,Zeekr 9X,6603.0,46.59-59.99万,https://www.autohome.com.cn/7835/#pvareaid=6861512,./images/by_series/7835_df7221ff.png,https://www.autohome.com.cn/7835/#pvareaid=6861512,极氪,极氪

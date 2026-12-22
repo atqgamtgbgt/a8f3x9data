@@ -52,7 +52,7 @@ category_id,category,month,rank,series_id,name,global_name,units,price,link,imag
 456,新能源,2026-11,1,7806,星愿,Geely Xingyuan,58527,6.48-9.48万,https://www.autohome.com.cn/7806/,./images/by_series/7806_8b6617d4.png,https://www.autohome.com.cn/7806/,吉利银河,575,Geely Galaxy（吉利銀河）
 456,新能源,2026-11,2,7538,元UP,Atto 2,35836,7.48-11.98万,https://www.autohome.com.cn/7538/,./images/by_series/7538_94cc1f50.png,https://www.autohome.com.cn/7538/,比亚迪,75,BYD
 456,新能源,2026-11,3,5714,宏光MINIEV,ウーリンMINIEV,28711,3.58-5.58万,https://www.autohome.com.cn/5714/,./images/by_series/5714_edb5c2a7.png,https://www.autohome.com.cn/5714/,五菱汽车,114,Wuling（五菱）
-456,新能源,2026-11,4,8171,钛7,レオパード7 (Leopard 7),25266,17.98-23.98万,https://www.autohome.com.cn/8171/,./images/by_series/8171_ba42161e.png,https://www.autohome.com.cn/8171/,方程豹,577,Fangchengbao（方程豹）
+456,新能源,2026-11,4,8171,钛7,Ti7,25266,17.98-23.98万,https://www.autohome.com.cn/8171/,./images/by_series/8171_ba42161e.png,https://www.autohome.com.cn/8171/,方程豹,577,Fangchengbao（方程豹）
 456,新能源,2026-11,5,8433,零跑A10,Leapmotor A10,24036,6.58-9.28万,https://www.autohome.com.cn/8433/,./images/by_series/8433_76208aca.png,https://www.autohome.com.cn/8433/,零跑汽车,318,Leapmotor
 456,新能源,2026-11,6,8183,理想i6,Li Xiang i6,21854,24.98-26.98万,https://www.autohome.com.cn/8183/,./images/by_series/8183_6337be0c.png,https://www.autohome.com.cn/8183/,理想汽车,345,Li Auto
 456,新能源,2026-11,7,8241,长安启源Q05,Qiyuan Q05,20384,7.99-11.49万,https://www.autohome.com.cn/8241/,./images/by_series/8241_b2dbc300.png,https://www.autohome.com.cn/8241/,长安启源,582,長安啓源
@@ -117,7 +117,7 @@ category_id,category,month,rank,series_id,name,global_name,units,price,link,imag
 4,纯电动,2026-11,16,8086,极狐贝塔T1,极狐贝塔T1,13144,5.20-13.58万,https://www.autohome.com.cn/8086/,./images/by_series/8086_fa3a0662.png,https://www.autohome.com.cn/8086/,ARCFOX极狐,272,ARCFOX（極狐）
 4,纯电动,2026-11,17,8305,小鹏MONA L03,小鹏MONA L03,12905,12.38-15.68万,https://www.autohome.com.cn/8305/,./images/by_series/8305_c4ce2a82.png,https://www.autohome.com.cn/8305/,小鹏,275,Xpeng
 4,纯电动,2026-11,18,7231,奔腾小马,Pony,12522,3.79-5.49万,https://www.autohome.com.cn/7231/,./images/by_series/7231_443f2b72.png,https://www.autohome.com.cn/7231/,奔腾,95,Bestune（奔騰）
-4,纯电动,2026-11,19,8171,钛7,レオパード7 (Leopard 7),12234,17.98-23.98万,https://www.autohome.com.cn/8171/,./images/by_series/8171_ba42161e.png,https://www.autohome.com.cn/8171/,方程豹,577,Fangchengbao（方程豹）
+4,纯电动,2026-11,19,8171,钛7,Ti7,12234,17.98-23.98万,https://www.autohome.com.cn/8171/,./images/by_series/8171_ba42161e.png,https://www.autohome.com.cn/8171/,方程豹,577,Fangchengbao（方程豹）
 4,纯电动,2026-11,20,8563,MG 07,MG 07,11743,10.89-15.99万,https://www.autohome.com.cn/8563/,./images/by_series/8563_528b0d1e.png,https://www.autohome.com.cn/8563/,MG,20,MG
 4,纯电动,2026-11,21,6762,海鸥,シーガル (Seagull),11695,6.59-9.99万,https://www.autohome.com.cn/6762/,./images/by_series/6762_899b7230.png,https://www.autohome.com.cn/6762/,比亚迪,75,BYD
 4,纯电动,2026-11,22,6962,小米SU7,SU7,11605,21.99-30.39万,https://www.autohome.com.cn/6962/,./images/by_series/6962_bce23756.png,https://www.autohome.com.cn/6962/,小米汽车,489,Xiaomi（小米）
@@ -151,7 +151,7 @@ category_id,category,month,rank,series_id,name,global_name,units,price,link,imag
 4,纯电动,2026-11,50,7327,极狐 阿尔法S5,ARCFOX Alpha S5,4084,10.48-17.38万,https://www.autohome.com.cn/7327/,./images/by_series/7327_c638a8df.png,https://www.autohome.com.cn/7327/,ARCFOX极狐,272,ARCFOX（極狐）
 5,插电混动,2026-11,1,8586,长城H10,長城H10,16820,20.98-23.18万,https://www.autohome.com.cn/8586/,./images/by_series/8586_fd268a56.png,https://www.autohome.com.cn/8586/,哈弗,181,Haval（哈弗）
 5,插电混动,2026-11,2,5279,宋Pro新能源,Sealion 5 DM-i,14896,10.29-13.38万,https://www.autohome.com.cn/5279/,./images/by_series/5279_4c680b4e.png,https://www.autohome.com.cn/5279/,比亚迪,75,BYD
-5,插电混动,2026-11,3,8171,钛7,レオパード7 (Leopard 7),13032,17.98-23.98万,https://www.autohome.com.cn/8171/,./images/by_series/8171_ba42161e.png,https://www.autohome.com.cn/8171/,方程豹,577,Fangchengbao（方程豹）
+5,插电混动,2026-11,3,8171,钛7,Ti7,13032,17.98-23.98万,https://www.autohome.com.cn/8171/,./images/by_series/8171_ba42161e.png,https://www.autohome.com.cn/8171/,方程豹,577,Fangchengbao（方程豹）
 5,插电混动,2026-11,4,8511,宋Ultra,宋Ultra,8802,12.99-17.99万,https://www.autohome.com.cn/8511/,./images/by_series/8511_1e6b5ff8.png,https://www.autohome.com.cn/8511/,比亚迪,75,BYD
 5,插电混动,2026-11,5,7807,海狮05,海獅05,8230,9.79-16.38万,https://www.autohome.com.cn/7807/,./images/by_series/7807_fce7c44d.png,https://www.autohome.com.cn/7807/,比亚迪,75,BYD
 5,插电混动,2026-11,6,5964,秦PLUS,Qin PLUS,7671,7.98-17.98万,https://www.autohome.com.cn/5964/,./images/by_series/5964_8ab0a826.png,https://www.autohome.com.cn/5964/,比亚迪,75,BYD

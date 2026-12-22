@@ -11,11 +11,12 @@
   <title>中国自動車販売ランキングや関連データ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- 文字の書体は後から読み込む（届くまでは端末の書体で先に表示する） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <script>
 // ===== 追加: グラフ（canvas）の解像度を最大2倍に抑える =====
@@ -3011,8 +3012,9 @@ img.car-thumb {
 .ms-sharebar { display: inline-block; width: 36px; height: 6px; background: #f1f3f5; border-radius: 3px; margin-right: .35rem; vertical-align: middle; overflow: hidden; }
 .ms-sharebar i { display: block; height: 100%; background: #257de0; border-radius: 3px; }
 .ms-delta { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .8rem; }
-.ms-up { color: #006c10; }
-.ms-down { color: #b42318; }
+/* 上昇=赤・下降=青（車種ランキングの .rank-up / .rank-down と同じ） */
+.ms-up { color: #dc3545; }
+.ms-down { color: #0d6efd; }
 .ms-d0 { color: #9ca3af; }
 .ms-spark { display: block; }
 .ms-cmp { text-align: center; }
@@ -3925,11 +3927,11 @@ body.tray-open { padding-bottom: 105px; }
 .cds-feed-item + .cds-feed-item { border-top: 1px solid #eef2f7; }
 .cds-feed-open {
   display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline;
-  width: 100%; padding: 8px 6px; border: 0; border-radius: 6px; background: none;
-  text-align: left; color: #1e293b; cursor: pointer;
+  padding: 8px 6px; border-radius: 6px; color: #1e293b; text-decoration: none;
 }
 .cds-feed-open:hover { background: #f1f5f9; }
-.cds-feed-open:focus-visible, .cds-feed-chip:focus-visible, .cds-ai-toggle:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+.cds-feed-open:hover .cds-feed-title { text-decoration: underline; }
+.cds-feed-open:focus-visible, .cds-feed-chip:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
 .cds-feed-date { font-size: 11.5px; color: #64748b; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cds-feed-item.is-new .cds-feed-date { color: #dc2626; font-weight: 700; }
 .cds-feed-topic {
@@ -3939,7 +3941,7 @@ body.tray-open { padding-bottom: 105px; }
 .cds-feed-title { font-size: 13px; font-weight: 600; line-height: 1.5; }
 .cds-feed-sub { display: block; margin-top: 1px; font-size: 11px; color: #94a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cds-feed-badges { font-size: 10.5px; color: #64748b; white-space: nowrap; }
-.cds-feed-badge-ai { color: #047857; font-weight: 600; }
+.cds-feed-summary { display: block; margin-top: 2px; font-size: 12px; line-height: 1.6; color: #475569; }
 .cds-feed-empty { padding: 10px 6px; font-size: 12px; color: #64748b; }
 .cds-feed-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .cds-feed-more { padding: 3px 14px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; }
@@ -3949,39 +3951,6 @@ body.tray-open { padding-bottom: 105px; }
   .cds-feed-open { grid-template-columns: 40px minmax(0, 1fr); }
   .cds-feed-badges { grid-column: 2; }
 }
-/* 記事の詳細（モーダル） */
-.cds-art-sub { margin-top: 2px; font-size: 12px; color: #64748b; }
-.cds-art-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 12px; font-size: 12px; color: #64748b; }
-.cds-art-links { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-.cds-art-ai { margin-bottom: 16px; padding: 12px 14px; border: 1px solid #bbf7d0; border-radius: 8px; background: #f0fdf4; }
-.cds-art-ai h6 { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #047857; }
-.cds-art-ai p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.75; color: #1e293b; }
-.cds-art-ai ul { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.75; color: #1e293b; }
-.cds-art-ai-note, .cds-ai-note { margin-top: 6px; font-size: 11px; color: #64748b; }
-.cds-art-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
-.cds-art-figs.single { grid-template-columns: minmax(0, 760px); }
-@media (max-width: 768px) { .cds-art-figs { grid-template-columns: minmax(0, 1fr); } }
-.cds-art-figure { margin: 0; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
-.cds-art-figure img { display: block; width: 100%; height: auto; background: #f8fafc; }
-.cds-art-figure figcaption {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 6px 10px; border-top: 1px solid #f1f5f9; font-size: 12px; color: #475569;
-}
-.cds-ai-toggle { flex: none; padding: 2px 9px; font-size: 11.5px; border: 1px solid #a7f3d0; border-radius: 5px; background: #ecfdf5; color: #047857; }
-.cds-ai-toggle:hover { background: #d1fae5; }
-.cds-ai-panel { padding: 8px 10px 10px; border-top: 1px dashed #cbd5e1; }
-.cds-ai-head { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; font-size: 11px; color: #64748b; }
-.cds-ai-conf { padding: 0 6px; border-radius: 4px; font-weight: 600; }
-.cds-ai-conf.high { background: #dcfce7; color: #166534; }
-.cds-ai-conf.medium { background: #fef9c3; color: #854d0e; }
-.cds-ai-conf.low { background: #fee2e2; color: #991b1b; }
-.cds-ai-chart { height: 280px; }
-.cds-ai-table { margin: 6px 0 0; font-size: 11.5px; }
-.cds-ai-table th, .cds-ai-table td { white-space: nowrap; }
-.cds-art-text { margin-top: 16px; }
-.cds-art-text > summary { cursor: pointer; padding: 6px 10px; font-size: 12.5px; font-weight: 600; border: 1px solid #e2e8f0; border-radius: 6px; background: #f8fafc; }
-.cds-art-text-body { padding: 10px 4px 0; }
-.cds-art-text-body p { margin: 0 0 8px; font-size: 13px; line-height: 1.85; color: #334155; }
 @media print { .cds-feed { display: none !important; } }
 </style>
 </head>
@@ -4762,7 +4731,7 @@ body.tray-open { padding-bottom: 105px; }
             <div class="text-muted" style="font-size:13px">Excelデータを読み込み中…</div>
           </div>
 
-          <!-- 自動取得の状況（stats_pipeline の caam/data.json を読めたときだけ表示） -->
+          <!-- 公式資料から補完した月の説明（output/caam/official_*.json を読めたときだけ表示） -->
           <div id="caam-auto-status" style="display:none;font-size:12px;line-height:1.6;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;margin:0 0 10px"></div>
 
           <!-- グラフサブタブ (pill style) -->
@@ -4877,8 +4846,6 @@ body.tray-open { padding-bottom: 105px; }
       <!-- ===== CCCM統計グラフ 大タブ ===== -->
       <div class="tab-pane fade" id="cccm-super-content" role="tabpanel" data-print-title="CCCM統計グラフ（二輪車）">
         <div class="mt-3">
-          <!-- 自動取得の状況（stats_pipeline の cccm/data.json を読めたときだけ表示） -->
-          <div id="cccm-auto-status" style="display:none;font-size:12px;line-height:1.6;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;margin:0 0 10px"></div>
           <ul class="nav charts-pills mb-3" id="cccmPills" role="tablist">
             <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#cccm-overview" type="button" role="tab">📊 総合概要</button></li>
             <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#cccm-fuel-ev" type="button" role="tab">🔥 ICE・EV内訳</button></li>
@@ -4962,7 +4929,7 @@ body.tray-open { padding-bottom: 105px; }
       <div class="tab-pane cds-pane" id="cds-super-content" role="tabpanel" data-print-title="崔東樹（輸出分析）">
         <div class="container-fluid py-3">
 
-          <!-- ========== 最新記事（自動取得）: cds_pipeline が cds-archive ブランチに保存した記事 ========== -->
+          <!-- ========== 最新記事（自動取得）: output/cds/latest.json の見出しと元記事へのリンク ========== -->
           <section id="cds-feed" class="cds-info-panel cds-feed" hidden aria-label="崔東樹 最新記事">
             <div class="cds-info-header" role="button" tabindex="0" aria-expanded="false" aria-controls="cds-feed-body">
               <span class="cds-info-icon">🆕</span>
@@ -9947,22 +9914,6 @@ body.tray-open { padding-bottom: 105px; }
   </div>
 
   <!-- トップへ戻るボタン -->
-  <!-- 崔東樹 最新記事の詳細（自動取得データ） -->
-  <div class="modal fade" id="cdsFeedModal" tabindex="-1" aria-labelledby="cdsFeedModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div style="min-width:0;flex:1">
-            <h5 class="modal-title" id="cdsFeedModalLabel">記事</h5>
-            <div class="cds-art-sub" id="cdsFeedModalSub"></div>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
-        </div>
-        <div class="modal-body" id="cdsFeedModalBody"></div>
-      </div>
-    </div>
-  </div>
-
   <button id="backToTop" aria-label="トップへ戻る">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
@@ -18190,17 +18141,13 @@ window.addEventListener('resize', __rafThrottle(function(){
 <script>
 // ============================================================
 //  崔東樹 最新記事（自動取得）
-//  GitHub Actions（cds_pipeline/）が cds-archive ブランチに保存した記事を表示する。
-//  データがまだ無い（自動取得を始めていない）場合は、パネルごと非表示のまま。
+//  output/cds/latest.json（非公開リポの cds_archive が作り、同期で届く）の見出しを出し、搜狐の元記事へつなぐ。
+//  本文と図は公開側に置かない。一覧がまだ無い場合は、パネルごと非表示のまま。
 // ============================================================
 (function () {
   var panel = document.getElementById('cds-feed');
-  var modalEl = document.getElementById('cdsFeedModal');
-  if (!panel || !modalEl || typeof RAW_BASE === 'undefined') return;
+  if (!panel || typeof RAW_BASE === 'undefined') return;
   var esc = window.escHtml;
-  var BASE = RAW_BASE.replace(/\/main\/$/, '/cds-archive/');
-  var repo = RAW_BASE.match(/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\//);
-  var TREE = repo ? 'https://github.com/' + repo[1] + '/' + repo[2] + '/tree/cds-archive/' : null;
   var PAGE = 6;
   var LS_SEEN = 'cdsFeedLastSeen', LS_OPEN = 'cdsFeedOpen';
   var st = { all: [], filter: 'all', limit: PAGE, newIds: {}, loaded: false };
@@ -18220,9 +18167,12 @@ window.addEventListener('resize', __rafThrottle(function(){
     var p = iso.slice(0, 10).split('-');
     return p.length === 3 ? (+p[1]) + '/' + (+p[2]) : '';
   }
-  function fullDate(iso) {
-    if (!iso) return '';
-    return iso.slice(0, 10).replace(/-/g, '/') + (iso.length >= 16 ? ' ' + iso.slice(11, 16) : '');
+  // 更新時刻は世界標準時で入っているので、日本時間に直して出す
+  function jst(iso) {
+    var t = new Date(iso);
+    if (!iso || isNaN(t)) return '';
+    return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t);
   }
 
   function setOpen(open, remember) {
@@ -18262,36 +18212,28 @@ window.addEventListener('resize', __rafThrottle(function(){
   function renderList() {
     var items = filtered();
     listEl.innerHTML = items.slice(0, st.limit).map(function (a) {
-      var ai = a.ai || null;
-      var title = (ai && ai.title_ja) || a.title;
-      var sub = (ai && ai.title_ja) ? a.title : '';
-      var badges = [];
-      if (a.image_count) badges.push('図' + a.image_count);
-      if (ai) badges.push('<span class="cds-feed-badge-ai">AI要約</span>');
+      var ai = a.ai || {};   // 日本語の見出しと要約（有料のAI要約を有効にしたときだけ入る）
       return '<li class="cds-feed-item' + (st.newIds[a.id] ? ' is-new' : '') + '">' +
-        '<button type="button" class="cds-feed-open" data-id="' + esc(a.id) + '">' +
+        '<a class="cds-feed-open" href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener">' +
           '<span class="cds-feed-date">' + esc(mmdd(a.published_at)) + '</span>' +
           '<span class="cds-feed-main">' +
             (a.topic_label ? '<span class="cds-feed-topic">' + esc(a.topic_label) + '</span>' : '') +
-            '<span class="cds-feed-title">' + esc(title) + '</span>' +
-            (sub ? '<span class="cds-feed-sub">' + esc(sub) + '</span>' : '') +
+            '<span class="cds-feed-title"' + (ai.title_ja ? '' : ' lang="zh-CN"') + '>' + esc(ai.title_ja || a.title) + '</span>' +
+            (ai.title_ja ? '<span class="cds-feed-sub" lang="zh-CN">' + esc(a.title) + '</span>' : '') +
+            (ai.summary_ja ? '<span class="cds-feed-summary">' + esc(ai.summary_ja) + '（AI要約）</span>' : '') +
           '</span>' +
-          '<span class="cds-feed-badges">' + badges.join(' ') + '</span>' +
-        '</button></li>';
+          '<span class="cds-feed-badges">' + (a.image_count ? '図' + (+a.image_count) + '枚 ' : '') + '搜狐 ↗</span>' +
+        '</a></li>';
     }).join('') || '<li class="cds-feed-empty">該当する記事はありません。</li>';
     moreBtn.hidden = items.length <= st.limit;
   }
   moreBtn.addEventListener('click', function () { st.limit += PAGE * 2; renderList(); });
-  listEl.addEventListener('click', function (e) {
-    var b = e.target.closest('.cds-feed-open');
-    if (b) openArticle(b.getAttribute('data-id'));
-  });
 
   function load() {
     if (st.loaded) return;
     st.loaded = true;
     // raw.githubusercontent.com は数分キャッシュされるため、10分単位でURLを変えて最新を取りにいく
-    fetch(BASE + 'cds/latest.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
+    fetch(RAW_BASE + 'output/cds/latest.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         st.all = (data && data.articles) || [];
@@ -18306,7 +18248,7 @@ window.addEventListener('resize', __rafThrottle(function(){
         var nNew = Object.keys(st.newIds).length;
         newEl.textContent = nNew ? '新着 ' + nNew : '';
         panel.classList.toggle('has-new', nNew > 0);
-        metaEl.textContent = fullDate(data.updated_at) + ' 更新（全' + (data.total || st.all.length) + '件）';
+        metaEl.textContent = jst(data.updated_at) + ' 更新（日本時間・新しい' + st.all.length + '件）';
         renderChips();
         renderList();
         panel.hidden = false;
@@ -18314,156 +18256,8 @@ window.addEventListener('resize', __rafThrottle(function(){
         setOpen(pref === null ? window.innerWidth > 768 : pref === '1', false);
       })
       .catch(function (err) {
-        console.info('崔東樹 最新記事: 自動取得データがまだ無いか、読み込めませんでした（' + (err && err.message) + '）');
+        console.info('崔東樹 最新記事: 一覧がまだ無いか、読み込めませんでした（' + (err && err.message) + '）');
       });
-  }
-
-  // ---------- 記事の詳細モーダル ----------
-  var aiCharts = [];
-  var openToken = 0;
-  function disposeAiCharts() {
-    aiCharts.forEach(function (c) { try { c.dispose(); } catch (e) {} });
-    aiCharts = [];
-  }
-  modalEl.addEventListener('hidden.bs.modal', disposeAiCharts);
-
-  function getJson(url) {
-    return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-  }
-
-  function openArticle(id) {
-    var a = st.all.find(function (x) { return x.id === id; });
-    if (!a) return;
-    var token = ++openToken;
-    disposeAiCharts();
-    var ai = a.ai || null;
-    document.getElementById('cdsFeedModalLabel').textContent = (ai && ai.title_ja) || a.title;
-    document.getElementById('cdsFeedModalSub').textContent = (ai && ai.title_ja) ? a.title : '';
-    var links = '<a class="cds-info-article-link" href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener">原文（搜狐）</a>';
-    if (TREE && a.path) links += '<a class="cds-info-article-link" href="' + esc(TREE + a.path) + '" target="_blank" rel="noopener">保存データ（GitHub）</a>';
-    var html = '<div class="cds-art-meta">' +
-      (a.published_at ? '<span>' + esc(fullDate(a.published_at)) + '（北京時間）</span>' : '') +
-      (a.topic_label ? '<span>' + esc(a.topic_label) + '</span>' : '') +
-      (a.image_count ? '<span>図 ' + a.image_count + '枚</span>' : '') +
-      '<span class="cds-art-links">' + links + '</span></div>';
-    if (ai) {
-      html += '<section class="cds-art-ai"><h6>AIによる日本語要約' + (ai.period ? '（' + esc(ai.period) + '）' : '') + '</h6>' +
-        (ai.summary_ja ? '<p>' + esc(ai.summary_ja) + '</p>' : '') +
-        ((ai.highlights_ja || []).length ? '<ul>' + ai.highlights_ja.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
-        '<div class="cds-art-ai-note">AIが自動で作成した要約です。数値は必ず原文で確認してください。</div></section>';
-    }
-    html += '<div class="cds-art-figs" id="cdsFeedFigs"><div class="text-muted small py-3">図を読み込み中…</div></div>' +
-            '<details class="cds-art-text"><summary>本文（中国語・原文）</summary><div class="cds-art-text-body" id="cdsFeedText"></div></details>';
-    document.getElementById('cdsFeedModalBody').innerHTML = html;
-    bootstrap.Modal.getOrCreateInstance(modalEl).show();
-
-    var dir = BASE + a.path + '/';
-    Promise.all([
-      getJson(dir + 'article.json'),
-      ai ? getJson(dir + 'ai.json').catch(function () { return null; }) : Promise.resolve(null)
-    ]).then(function (res) {
-      if (token !== openToken) return;
-      renderArticle(res[0], res[1], dir);
-    }).catch(function (err) {
-      if (token !== openToken) return;
-      document.getElementById('cdsFeedFigs').innerHTML =
-        '<div class="text-danger small py-3">記事データを読み込めませんでした（' + esc(err && err.message) + '）。</div>';
-    });
-  }
-
-  function renderArticle(rec, aiData, dir) {
-    var charts = {};
-    ((aiData && aiData.charts) || []).forEach(function (c) { if (c && c.figure != null) charts[c.figure] = c; });
-    var figHtml = '', textHtml = '', n = 0;
-    (rec.blocks || []).forEach(function (b) {
-      if (b.type === 'image') {
-        n++;
-        if (!b.file) return;
-        var c = charts[n];
-        var usable = c && c.readable && c.series && c.series.length;
-        var src = esc(dir + b.file);
-        figHtml += '<figure class="cds-art-figure" data-fig="' + n + '">' +
-          '<a href="' + src + '" target="_blank" rel="noopener"><img loading="lazy" src="' + src + '" alt="図' + n + '"' +
-          (b.width && b.height ? ' width="' + (+b.width) + '" height="' + (+b.height) + '"' : '') + '></a>' +
-          '<figcaption><span>図' + n + (c && c.title_ja ? '　' + esc(c.title_ja) : '') + '</span>' +
-          (usable ? '<button type="button" class="cds-ai-toggle" data-fig="' + n + '" aria-expanded="false">数値を表示</button>' : '') +
-          '</figcaption><div class="cds-ai-panel" hidden></div></figure>';
-      } else if (b.type === 'text' && b.text) {
-        textHtml += '<p>' + esc(b.text).replace(/\n/g, '<br>') + '</p>';
-      }
-    });
-    var figsEl = document.getElementById('cdsFeedFigs');
-    figsEl.innerHTML = figHtml || '<div class="text-muted small py-3">この記事には図がありません。</div>';
-    figsEl.classList.toggle('single', figsEl.querySelectorAll('.cds-art-figure').length <= 1);
-    document.getElementById('cdsFeedText').innerHTML = textHtml || '<p class="text-muted">本文はありません。</p>';
-    figsEl.onclick = function (e) {
-      var t = e.target.closest('.cds-ai-toggle');
-      if (!t) return;
-      var panelEl = t.closest('.cds-art-figure').querySelector('.cds-ai-panel');
-      var open = panelEl.hidden;
-      panelEl.hidden = !open;
-      t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      t.textContent = open ? '数値を閉じる' : '数値を表示';
-      if (open && !panelEl.getAttribute('data-ready')) {
-        panelEl.setAttribute('data-ready', '1');
-        renderAiChart(panelEl, charts[+t.getAttribute('data-fig')]);
-      }
-    };
-  }
-
-  var CONF = { high: ['high', '読み取り精度: 高'], medium: ['medium', '読み取り精度: 中'], low: ['low', '読み取り精度: 低（目盛りからの推定）'] };
-  function renderAiChart(panelEl, c) {
-    var conf = CONF[c.confidence] || null;
-    var unit = c.unit || '';
-    var cats = c.categories || [];
-    var ser = (c.series || []).filter(function (s) { return s && s.values; });
-    var table = '<div class="table-responsive"><table class="table table-sm cds-ai-table"><thead><tr><th></th>' +
-      ser.map(function (s) {
-        return '<th>' + esc(s.name_ja || s.name_cn || '') + (s.unit && s.unit !== unit ? '（' + esc(s.unit) + '）' : '') + '</th>';
-      }).join('') + '</tr></thead><tbody>' +
-      cats.map(function (cat, i) {
-        return '<tr><th>' + esc(cat) + '</th>' + ser.map(function (s) {
-          var v = s.values[i];
-          return '<td>' + (v == null ? '–' : esc(v)) + '</td>';
-        }).join('') + '</tr>';
-      }).join('') + '</tbody></table></div>';
-    panelEl.innerHTML =
-      '<div class="cds-ai-head">' + (conf ? '<span class="cds-ai-conf ' + conf[0] + '">' + conf[1] + '</span>' : '') +
-        (unit ? '<span>単位: ' + esc(unit) + '</span>' : '') + '</div>' +
-      (c.kind === 'table' ? '' : '<div class="cds-ai-chart"></div>') + table +
-      (c.notes_ja ? '<div class="cds-ai-note">' + esc(c.notes_ja) + '</div>' : '') +
-      '<div class="cds-ai-note">AIが図から読み取った数値です。元の図と照らし合わせて確認してください。</div>';
-    if (c.kind === 'table' || !window.echarts) return;
-    var inst = echarts.init(panelEl.querySelector('.cds-ai-chart'));
-    aiCharts.push(inst);
-    var opt;
-    if (c.kind === 'pie') {
-      var s0 = ser[0] || { values: [] };
-      opt = {
-        tooltip: { trigger: 'item' },
-        legend: { type: 'scroll', top: 0 },
-        series: [{ type: 'pie', radius: ['35%', '65%'], top: 24,
-                   data: cats.map(function (cat, i) { return { name: cat, value: s0.values[i] }; }) }]
-      };
-    } else {
-      var hasRight = ser.some(function (s) { return s.unit && s.unit !== unit; });
-      opt = {
-        tooltip: { trigger: 'axis' },
-        legend: { type: 'scroll', top: 0 },
-        grid: { top: 36, left: 8, right: 16, bottom: 8, containLabel: true },
-        xAxis: { type: 'category', data: cats, axisLabel: { fontSize: 10 } },
-        yAxis: [{ type: 'value', name: unit, nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } }]
-          .concat(hasRight ? [{ type: 'value', position: 'right', splitLine: { show: false }, axisLabel: { fontSize: 10 } }] : []),
-        series: ser.map(function (s) {
-          var right = !!(s.unit && s.unit !== unit);
-          var type = c.kind === 'line' ? 'line' : (c.kind === 'combo' && right ? 'line' : 'bar');
-          return { name: s.name_ja || s.name_cn || '', type: type, data: s.values, yAxisIndex: right ? 1 : 0,
-                   stack: c.kind === 'stacked_bar' ? 'total' : undefined, connectNulls: true, barMaxWidth: 28 };
-        })
-      };
-    }
-    inst.setOption(opt);
-    requestAnimationFrame(function () { window.__ecResize(inst); });
   }
 
   var tab = document.getElementById('cds-super-tab');

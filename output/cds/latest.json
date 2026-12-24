@@ -1,12 +1,21 @@
 {
- "updated_at": "2026-12-22T14:20:33+00:00",
+ "updated_at": "2026-12-24T14:19:55+00:00",
  "source": {
   "name": "崔东树（搜狐号）",
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "total": 267,
+ "total": 268,
  "articles": [
+  {
+   "id": "1119284076",
+   "title": "12月第二批新能源新品与技术线路跟踪",
+   "published_at": "2026-12-24T15:45+08:00",
+   "url": "https://www.sohu.com/a/1119284076_115312",
+   "topic": "nev_products",
+   "topic_label": "NEV新製品・技術",
+   "image_count": 5
+  },
   {
    "id": "1118266007",
    "title": "中国汽车全球销量剑指 5000 万辆：低成本重构全球汽车消费格局",
@@ -537,15 +546,6 @@
    "topic": "stats",
    "topic_label": "産業統計",
    "image_count": 10
-  },
-  {
-   "id": "1089384727",
-   "title": "2026年9月乘用车市场价格段跟踪",
-   "published_at": "2026-10-18T19:02+08:00",
-   "url": "https://www.sohu.com/a/1089384727_115312",
-   "topic": "price",
-   "topic_label": "価格帯",
-   "image_count": 7
   }
  ]
 }

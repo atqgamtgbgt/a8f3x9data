@@ -1,12 +1,21 @@
 {
- "updated_at": "2026-12-24T14:19:55+00:00",
+ "updated_at": "2026-12-26T03:21:01+00:00",
  "source": {
   "name": "崔东树（搜狐号）",
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "total": 268,
+ "total": 269,
  "articles": [
+  {
+   "id": "1119931313",
+   "title": "1-11月中国汽车出口1092万辆增49%，全年预计超1200万辆",
+   "published_at": "2026-12-25T18:40+08:00",
+   "url": "https://www.sohu.com/a/1119931313_115312",
+   "topic": "export",
+   "topic_label": "輸出",
+   "image_count": 37
+  },
   {
    "id": "1119284076",
    "title": "12月第二批新能源新品与技术线路跟踪",
@@ -537,15 +546,6 @@
    "topic": "segment",
    "topic_label": "セグメント・車種",
    "image_count": 9
-  },
-  {
-   "id": "1089669092",
-   "title": "2026年9月汽车增加值6.7%、汽车生产降6%，消费降21%，新能源汽车渗透率61%",
-   "published_at": "2026-10-19T13:30+08:00",
-   "url": "https://www.sohu.com/a/1089669092_115312",
-   "topic": "stats",
-   "topic_label": "産業統計",
-   "image_count": 10
   }
  ]
 }

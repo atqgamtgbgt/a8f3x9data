@@ -1,12 +1,21 @@
 {
- "updated_at": "2026-12-26T14:19:54+00:00",
+ "updated_at": "2026-12-27T14:19:56+00:00",
  "source": {
   "name": "崔东树（搜狐号）",
   "profile_url": "https://mp.sohu.com/profile?xpt=Y3VpZG9uZ3NodUBzb2h1LmNvbQ==",
   "author_id": "115312"
  },
- "total": 270,
+ "total": 271,
  "articles": [
+  {
+   "id": "1120479782",
+   "title": "1-11月汽车业利润率3.1%，利润降28.5%",
+   "published_at": "2026-12-27T14:26+08:00",
+   "url": "https://www.sohu.com/a/1120479782_115312",
+   "topic": "profit",
+   "topic_label": "利益・収益",
+   "image_count": 12
+  },
   {
    "id": "1120180953",
    "title": "2026年1-11月中国汽车进口33万辆降25%",
@@ -537,15 +546,6 @@
    "topic": "inventory",
    "topic_label": "在庫",
    "image_count": 15
-  },
-  {
-   "id": "1090800001",
-   "title": "车市扫描-2026年40期（10月12日-10月18日）",
-   "published_at": "2026-10-21T18:39+08:00",
-   "url": "https://www.sohu.com/a/1090800001_115312",
-   "topic": "market_scan",
-   "topic_label": "車市スキャン（週次）",
-   "image_count": 9
   }
  ]
 }
